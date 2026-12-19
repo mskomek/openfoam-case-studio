@@ -1,0 +1,13 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+application simpleFoam;
+startFrom startTime;
+stopAt endTime;
+endTime 20;
+deltaT 1;
+writeControl timeStep;

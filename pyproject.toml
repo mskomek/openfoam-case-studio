@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openfoam-case-studio"
+version = "0.4.0"
+description = "An unofficial offline OpenFOAM case editor and linter"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = []
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["wxPython>=4.3.1"]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[project.scripts]
+openfoam-case-studio-lint = "openfoam_case_studio.cli:main"
+
+[project.gui-scripts]
+openfoam-case-studio = "openfoam_case_studio.gui.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+openfoam_case_studio = ["data/*.json", "locales/*.json", "templates/*.json", "templates/*.tpl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["unit: deterministic offline unit and regression tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

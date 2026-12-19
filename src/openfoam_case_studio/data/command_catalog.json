@@ -1,0 +1,67 @@
+[
+  {
+    "name": "blockMesh",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "checkMesh",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "decomposePar",
+    "category": "Parallel",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "splitMeshRegions",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "icoFoam",
+    "category": "Solver",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "chtMultiRegionSimpleFoam",
+    "category": "Solver",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "reconstructPar",
+    "category": "Parallel",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "postProcess",
+    "category": "Postprocessing",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  }
+]
+
