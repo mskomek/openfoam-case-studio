@@ -19,6 +19,7 @@ from .frame_preferences import FramePreferencesMixin
 from .details import RuleDetailsPane
 from .diagnostics import DiagnosticsPane
 from .editor import CaseEditor
+from .frame_documents import FrameDocumentsMixin
 from .job_dialog import JobScriptDialog
 from .preferences import read_preferences, write_preferences
 from .project_tree import CaseTree
@@ -27,7 +28,7 @@ from .welcome import WelcomePanel
 from .workflow_pane import WorkflowPane
 
 
-class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
+class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
     """Main case editor with background scanning and local-only workflow writes."""
 
     def __init__(self, parent=None, initial_path: str | Path | None = None):
@@ -114,6 +115,9 @@ class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
         self.welcome.set_recent(self._recent)
 
     def _on_close(self, event):
+        if not self._confirm_discard_changes():
+            event.Veto()
+            return
         self.cancel_work()
         self.case_tree.cancel()
         self.diagnostics._save_widths()
@@ -149,6 +153,8 @@ class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
         self.open_case(path) if path.is_dir() else self.open_file(path)
 
     def open_case(self, folder: str | Path):
+        if not self._confirm_discard_changes():
+            return
         self._root = Path(folder).resolve()
         self.case_tree.scan(self._root)
         self.workflow_pane.set_case(self._root)
@@ -156,6 +162,8 @@ class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
         self.SetStatusText(f"{self._root.name} · {i18n.text('status.case')}", 1)
 
     def open_file(self, path: str | Path, content: str | None = None):
+        if not self._confirm_discard_changes():
+            return
         file_path = Path(path).resolve()
         for index in range(self.notebook.GetPageCount()):
             editor = self.notebook.GetPage(index)
@@ -176,6 +184,7 @@ class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
                             theme=self._preferences["theme"])
         editor.file_path = file_path
         editor.SetText(value)
+        editor.SetSavePoint()
         self.notebook.AddPage(editor, file_path.name, select=True)
         self.center_book.SetSelection(1)
         if self._root is None:
@@ -184,10 +193,6 @@ class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
             self.workflow_pane.set_case(self._root)
         self._remember(file_path)
         self._update_context(editor)
-
-    def _close_page(self, event):
-        event.Skip()
-        wx.CallAfter(self._sync_center)
 
     def _page_changed(self, event):
         event.Skip()
@@ -204,26 +209,6 @@ class OpenFoamFrame(FramePreferencesMixin, wx.Frame):
     def _active_editor(self):
         page = self.notebook.GetCurrentPage()
         return page if isinstance(page, CaseEditor) else None
-
-    def save_current(self):
-        editor = self._active_editor()
-        if not editor:
-            return
-        path = getattr(editor, "file_path", None)
-        if path is None:
-            with wx.FileDialog(self, i18n.text("action.save"),
-                               style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT) as dialog:
-                if dialog.ShowModal() != wx.ID_OK:
-                    return
-                path = Path(dialog.GetPath())
-                editor.file_path = path
-        try:
-            path.write_text(editor.GetText(), encoding="utf-8", newline="")
-        except OSError as exc:
-            wx.MessageBox(str(exc), i18n.text("action.save"), wx.OK | wx.ICON_ERROR, self)
-            return
-        editor.SetSavePoint()
-        self.notebook.SetPageText(self.notebook.GetSelection(), path.name)
 
     def find_text(self):
         editor = self._active_editor()

@@ -1,9 +1,11 @@
-"""Bounded, local-only case file access helpers."""
+"""Bounded, local-only case file access and atomic writes."""
 
 from __future__ import annotations
 
-import os
+import contextlib
 import hashlib
+import os
+import tempfile
 from pathlib import Path, PurePosixPath
 
 MAX_DICTIONARY_BYTES = 2 * 1024 * 1024
@@ -51,24 +53,68 @@ def read_dictionary(path: str | Path) -> str:
     return data.decode("utf-8-sig", errors="replace")
 
 
+def _atomic_write_bytes(target: Path, content: bytes) -> None:
+    """Write via a sibling temp file and replace; never leave a half-written target."""
+    fd, temp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp",
+                                     dir=str(target.parent))
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, target)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(temp_name)
+        raise
+
+
+def _check_existing(target: Path, overwrite: bool, expected_sha256: str | None) -> None:
+    if target.is_symlink():
+        raise ValueError("symbolic link targets are not written")
+    if not target.exists():
+        return
+    if not overwrite:
+        raise FileExistsError(target)
+    if expected_sha256 is not None:
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual != expected_sha256:
+            raise ValueError("case file changed since its preview was built")
+
+
+def _check_size(content: bytes) -> None:
+    if len(content) > MAX_DICTIONARY_BYTES:
+        raise ValueError(f"dictionary exceeds {MAX_DICTIONARY_BYTES} bytes")
+
+
+def atomic_write_text(path: str | Path, content: str, *, overwrite: bool = True,
+                      expected_sha256: str | None = None) -> Path:
+    """Atomically write UTF-8 text to an explicit local path, refusing symlinks."""
+    file_path = Path(path).resolve(strict=False)
+    _check_existing(file_path, overwrite, expected_sha256)
+    data = content.encode("utf-8")
+    _check_size(data)
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_bytes(file_path, data)
+    return file_path
+
+
 def write_case_file(root: str | Path, relative: str, content: bytes, *, overwrite: bool = False,
                     expected_sha256: str | None = None) -> Path:
     base = Path(root).resolve(strict=True)
-    target = (base / safe_relative_path(relative)).resolve(strict=False)
+    relative_path = safe_relative_path(relative)
+    current = base
+    for part in relative_path.parts[:-1]:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError("symbolic link directories are not written")
+    target = (base / relative_path).resolve(strict=False)
     try:
         target.relative_to(base)
     except ValueError as exc:
         raise ValueError("target escapes the selected case directory") from exc
-    if target.is_symlink():
-        raise ValueError("symbolic link targets are not written")
-    if target.exists():
-        if not overwrite:
-            raise FileExistsError(target)
-        if expected_sha256 is not None:
-            actual = hashlib.sha256(target.read_bytes()).hexdigest()
-            if actual != expected_sha256:
-                raise ValueError("case file changed since its preview was built")
+    _check_existing(target, overwrite, expected_sha256)
+    _check_size(content)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(content)
+    _atomic_write_bytes(target, content)
     return target
-

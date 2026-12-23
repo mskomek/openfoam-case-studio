@@ -9,7 +9,9 @@ from . import i18n
 
 def build_toolbar(frame):
     toolbar = frame.CreateToolBar(wx.TB_HORIZONTAL | wx.TB_FLAT)
-    groups = ((('action.open', wx.ART_FILE_OPEN, frame._open_file_dialog),
+    groups = ((('action.new_dictionary', wx.ART_NEW, frame.new_dictionary),
+               ('action.new_case', wx.ART_FOLDER, frame.new_case),
+               ('action.open', wx.ART_FILE_OPEN, frame._open_file_dialog),
                ('action.open_case', wx.ART_FOLDER_OPEN, frame._open_case_dialog)),
               (('action.save', wx.ART_FILE_SAVE, frame.save_current),
                ('action.lint_file', wx.ART_TICK_MARK, frame.lint_current),
@@ -59,6 +61,8 @@ def _add_item(frame, menu, key, callback, accelerator="", check=False):
 def build_menus(frame):
     bar = wx.MenuBar()
     file_menu = wx.Menu()
+    _add_item(frame, file_menu, "action.new_dictionary", frame.new_dictionary, "Ctrl+N")
+    _add_item(frame, file_menu, "action.new_case", frame.new_case)
     _add_item(frame, file_menu, "action.open", frame._open_file_dialog, "Ctrl+O")
     _add_item(frame, file_menu, "action.open_case", frame._open_case_dialog)
     frame.recent_menu = wx.Menu()

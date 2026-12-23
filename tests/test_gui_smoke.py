@@ -93,6 +93,7 @@ def test_markers_details_welcome_setup_catalog_and_preferences(wx_app, tmp_path)
                           "verification_status": "source-inventory", "source": "ESI v2312"}])
     assert frame._aui.GetPane("catalog").IsShown()
     assert frame.catalog_pane.list.GetItemCount() == 1
+    frame._confirm_discard_changes = lambda: True
     frame.Close()
     wx_app.Yield()
 

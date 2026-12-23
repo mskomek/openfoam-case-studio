@@ -1,12 +1,12 @@
 # Wave durum defteri (OpenFOAM Case Studio)
 
-Başlangıç: paket oluşturuldu; kod/araştırma/test uygulanmadı. Başlangıç referansı `main` HEAD `1d0bea8`. Luna her wave sonrası durum, commit SHA ve rapor yolu ekleyecek. Bu tablo plan durumudur, repo test sonucu değildir.
+Başlangıç referansı `main` HEAD `1d0bea8`; çalışma HEAD'i `e78c108` (wave paketi). R1 (HY4 Flash) W00–W02'yi yerel worktree'de uyguladı; kanıt `reports/case-builder/W00..W02/`. Son tam test: 168 passed (159 baseline + 9 yeni), Ruff temiz. Commit, loop kapısı yeşil olduktan sonra loop betiği tarafından alınır.
 
 | Wave | Görev | Başlangıç bağımlılığı | Durum |
 |---|---|---|---|
-| W00 | Baseline, kapsam ve araç hazırlığı | Yok | NOT_STARTED |
-| W01 | New Case / New Dictionary ve güvenli belge yaşam döngüsü | W00 yerel baseline | NOT_STARTED |
-| W02 | Project Tree ve Command/Dictionary Browser context menu | W00 | NOT_STARTED |
+| W00 | Baseline, kapsam ve araç hazırlığı | Yok | PASS — reports/case-builder/W00/ |
+| W01 | New Case / New Dictionary ve güvenli belge yaşam döngüsü | W00 yerel baseline | PASS — reports/case-builder/W01/ |
+| W02 | Project Tree ve Command/Dictionary Browser context menu | W00 | PASS — reports/case-builder/W02/ |
 | W03 | OpenFOAM Registry v2 şeması (ESI/Foundation) ve migration | W00 | NOT_STARTED |
 | W04 | Sözlük, CLI ve Allrun render motoru | W03 | NOT_STARTED |
 | W05 | Insert Entry/Command ve Insert with Edit GUI | W01,W02,W03,W04 | NOT_STARTED |

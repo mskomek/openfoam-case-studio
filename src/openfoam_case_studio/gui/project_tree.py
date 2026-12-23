@@ -9,6 +9,7 @@ import wx
 
 from openfoam_case_studio.core.case_io import discover_case_files
 from . import i18n
+from .tree_support import TreeContextMenu, TreeExpansionMemory
 
 
 class CaseTree(wx.Panel):
@@ -26,6 +27,8 @@ class CaseTree(wx.Panel):
         self.tree = wx.TreeCtrl(self, style=wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT)
         self.tree.SetName(i18n.text("access.case_tree"))
         self.tree.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self._activate)
+        self.context_menu = TreeContextMenu(self.tree)
+        self.expansion = TreeExpansionMemory(self.tree)
         self.tree.SetDropTarget(_FileDrop(self))
         self._images = wx.ImageList(self.FromDIP(16), self.FromDIP(16))
         self._icon = {}
@@ -67,6 +70,8 @@ class CaseTree(wx.Panel):
     def _populate(self, base: Path, paths):
         if base != self.root_path:
             return
+        expanded = self.expansion.capture()
+        was_empty = not self.tree.GetRootItem().IsOk()
         self.tree.DeleteAllItems()
         root = self.tree.AddRoot(base.name or str(base), self._icon["folder"])
         nodes = {(): root}
@@ -81,9 +86,12 @@ class CaseTree(wx.Panel):
                     image = self._icon["file"] if index == len(parts) - 1 else self._icon["folder"]
                     nodes[walked] = self.tree.AppendItem(parent, part, image)
                 parent = nodes[walked]
-            self._paths[parent.GetID()] = Path(path)
+            self._paths[parent] = Path(path)
             self._items[Path(path).resolve()] = parent
-        self.tree.Expand(root)
+        self.expansion.apply(expanded)
+        if was_empty:
+            self.tree.Expand(root)
+            self.expansion.keys.add(())
         self._on_status(i18n.text("tree.files_found").format(count=len(paths)))
 
     def set_diagnostics(self, diagnostics):
@@ -114,7 +122,7 @@ class CaseTree(wx.Panel):
             self.scan(self.root_path)
 
     def _activate(self, event):
-        path = self._paths.get(event.GetItem().GetID())
+        path = self._paths.get(event.GetItem())
         if path:
             self._on_open(path)
 
