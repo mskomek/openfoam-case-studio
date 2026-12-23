@@ -251,5 +251,20 @@
   "details.summary_1_error_1_warning_1_info": "1 error, 1 warning, 1 info message",
   "catalog.verified_documented": "Documented in official sources",
   "catalog.verified_draft": "Draft only: not verified against official sources",
-  "catalog.parameters": "Parameters"
+  "catalog.parameters": "Parameters",
+  "catalog.filter_view": "View",
+  "catalog.filter_edition": "Distribution",
+  "catalog.filter_release": "Release",
+  "catalog.filter_category": "Category",
+  "catalog.view_workflow": "Workflow",
+  "catalog.view_dictionary": "Dictionary Tree",
+  "catalog.view_az": "A-Z",
+  "catalog.edition_esi": "ESI",
+  "catalog.edition_foundation": "Foundation",
+  "catalog.edition_release": "Distribution / Release",
+  "catalog.unclassified": "Unclassified",
+  "access.catalog_filter_view": "Browser view",
+  "access.catalog_filter_edition": "Filter by distribution",
+  "access.catalog_filter_release": "Filter by OpenFOAM release",
+  "access.catalog_filter_category": "Filter by category"
 }

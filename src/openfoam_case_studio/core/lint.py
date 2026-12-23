@@ -6,11 +6,19 @@ import argparse
 import json
 import re
 import sys
-from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .case_io import MAX_CASE_FILES, discover_case_files, read_dictionary
 from .cluster_paths import path_warnings
+from .lint_checks import (
+    check_control_dict, check_decompose, check_fv_schemes, check_fv_solution,
+    cross_file_diagnostics,
+)
+from .lint_model import (
+    OFFICIAL_DOCS, RULES, Diagnostic, FileResult, LintRunResult, _boundary_diag,
+    _diag, _line_for, dimension_exponents, rule_catalog,
+)
+from .ontology import source_url
 from .openfoam_core import FIELD_DIMS, lex, parse_text
 from .version_facts import (
     ESI_ORDER, FOUNDATION_ORDER, distribution_conflicts,
@@ -20,92 +28,15 @@ from .version_facts import (
 KNOWN_V2312_SOLVERS = frozenset(load_version_facts()["esi_v2312_solvers"])
 MAX_FILES = MAX_CASE_FILES
 SUPPORTED_RELEASES = ESI_ORDER + FOUNDATION_ORDER
-RULES = {
-    "OF-DICT-001": ("error", "OpenFOAM dictionary structure is malformed."),
-    "OF-CASE-001": ("warning", "The case is missing a required top-level directory or dictionary."),
-    "OF-CTRL-001": ("warning", "The controlDict is missing a required run control."),
-    "OF-SOLVER-001": ("warning", "Solver settings and case dictionaries are inconsistent."),
-    "OF-BC-001": ("warning", "A field file or boundary condition needs review."),
-    "OF-MESH-001": ("warning", "Mesh dictionary structure is incomplete."),
-    "OF-CROSS-001": ("warning", "Cross-file solver and field checks found a mismatch."),
-    "OF-PAR-001": ("info", "Parallel decomposition settings need review."),
-    "OF-HPC-001": ("info", "This static check cannot validate a site-specific environment."),
-    "OF-SEC-001": ("error", "Executable directives and unsafe include paths are never evaluated."),
-}
-OFFICIAL_DOCS = "https://doc.openfoam.com/2312/"
+__all__ = [
+    "OFFICIAL_DOCS", "RULES", "Diagnostic", "FileResult", "LintRunResult",
+    "dimension_exponents", "lint_case", "lint_paths", "lint_text", "main",
+    "rule_catalog",
+]
 
 
 def _edition_for(release: str) -> str:
     return "esi" if release in ESI_ORDER else "foundation"
-
-
-def _boundary_diag(message: str, file_name: str, release: str,
-                   url: str | None = None) -> Diagnostic:
-    item = _diag("OF-CROSS-001", message, file_name)
-    if url:
-        item = Diagnostic(item.rule_id, item.severity, item.message, item.file,
-                          item.line, item.column, item.certainty, item.explanation,
-                          item.suggested_fix, url)
-    return item
-
-
-@dataclass(frozen=True)
-class Diagnostic:
-    rule_id: str
-    severity: str
-    message: str
-    file: str = ""
-    line: int = 1
-    column: int = 1
-    certainty: str = "high"
-    explanation: str = ""
-    suggested_fix: str = ""
-    source_url: str = OFFICIAL_DOCS
-
-    @property
-    def rule(self) -> str:
-        return self.rule_id
-
-    @property
-    def path(self) -> str:
-        return self.file
-
-    def to_dict(self) -> dict[str, str | int]:
-        return asdict(self)
-
-
-@dataclass
-class FileResult:
-    file: str
-    diagnostics: list[Diagnostic] = field(default_factory=list)
-
-
-@dataclass
-class LintRunResult:
-    files: list[FileResult] = field(default_factory=list)
-    scanned_files: int = 0
-    cancelled: bool = False
-
-    @property
-    def diagnostics(self) -> list[Diagnostic]:
-        return [item for result in self.files for item in result.diagnostics]
-
-    @property
-    def summary(self) -> dict[str, int]:
-        return {level: sum(d.severity == level for d in self.diagnostics)
-                for level in ("error", "warning", "info")}
-
-
-def rule_catalog() -> dict[str, dict[str, str]]:
-    return {key: {"severity": severity, "summary": summary}
-            for key, (severity, summary) in RULES.items()}
-
-
-def _diag(rule: str, message: str, file: str, line: int = 1,
-          severity: str | None = None, fix: str = "") -> Diagnostic:
-    default, summary = RULES[rule]
-    return Diagnostic(rule, severity or default, message, file, max(1, line), 1,
-                      explanation=summary, suggested_fix=fix)
 
 
 def _value(entries: dict, key: str) -> str:
@@ -115,30 +46,6 @@ def _value(entries: dict, key: str) -> str:
     if isinstance(value, list):
         return " ".join(str(item) for item in value)
     return str(value)
-
-
-def _line_for(text: str, token: str) -> int:
-    for number, line in enumerate(text.splitlines(), 1):
-        if token in line:
-            return number
-    return 1
-
-
-def dimension_exponents(value: str) -> tuple[int, ...] | None:
-    """Parse the seven numeric exponents of a dimensionSet, ignoring whitespace/comments."""
-    clean = re.sub(r"//[^\n]*|/\*.*?\*/", " ", value, flags=re.S).strip()
-    if not (clean.startswith("[") and clean.endswith("]")):
-        return None
-    tokens = clean[1:-1].split()
-    if len(tokens) != 7:
-        return None
-    try:
-        numbers = [float(token) for token in tokens]
-    except ValueError:
-        return None
-    if not all(number.is_integer() for number in numbers):
-        return None
-    return tuple(int(number) for number in numbers)
 
 
 def lint_text(text: str, file_name: str = "", options=None,
@@ -174,6 +81,11 @@ def lint_text(text: str, file_name: str = "", options=None,
 
     name = Path(result.file).name
     entries = parsed.entries
+    case_url = source_url("w13-esi-case" if edition == "esi" else "w13-f12-case")
+    ctrl_url = source_url("w13-esi-controldict" if edition == "esi" else "w13-f12-controldict")
+    fvsch_url = source_url("w13-esi-fvschemes" if edition == "esi" else "w13-f12-case")
+    fvsol_url = source_url("w13-esi-fvsolution" if edition == "esi" else "w13-f12-pitz-fvsol")
+    boundary_url = source_url("w13-f12-boundaries" if edition == "foundation" else "w13-esi-case")
     if name == "controlDict":
         solver_key = "solver" if edition == "foundation" else "application"
         required = (solver_key, "startFrom", "stopAt", "endTime", "deltaT",
@@ -181,23 +93,34 @@ def lint_text(text: str, file_name: str = "", options=None,
         for key in required:
             if not _value(entries, key).strip():
                 result.diagnostics.append(_diag("OF-CTRL-001", f"controlDict is missing '{key}'.",
-                                                result.file, 1, fix=f"Add a valid {key} entry."))
+                                                result.file, 1, fix=f"Add a valid {key} entry.",
+                                                url=ctrl_url))
         application = _value(entries, "application").strip().strip('"')
         if application and application not in KNOWN_V2312_SOLVERS:
             result.diagnostics.append(_diag("OF-SOLVER-001", f"Solver '{application}' is outside the v2312 static profile.",
-                                            result.file, _line_for(text, "application"), "info"))
+                                            result.file, _line_for(text, "application"), "info",
+                                            url=ctrl_url))
+        result.diagnostics.extend(check_control_dict(text, result.file, edition, release))
     elif name == "fvSchemes":
-        for key in ("ddtSchemes", "gradSchemes", "divSchemes", "laplacianSchemes", "interpolationSchemes", "snGradSchemes"):
+        for key in ("ddtSchemes", "gradSchemes", "divSchemes", "laplacianSchemes",
+                    "interpolationSchemes", "snGradSchemes"):
             if key not in entries:
                 result.diagnostics.append(_diag("OF-SOLVER-001", f"fvSchemes is missing '{key}'.", result.file,
-                                                fix=f"Review the {key} scheme for the selected solver."))
+                                                fix=f"Review the {key} scheme for the selected solver.",
+                                                url=fvsch_url))
+        result.diagnostics.extend(check_fv_schemes(text, result.file, edition))
     elif name == "fvSolution":
         if not any(key in entries for key in ("solvers", "SIMPLE", "PIMPLE", "PISO")):
-            result.diagnostics.append(_diag("OF-SOLVER-001", "fvSolution has no solver or algorithm block.", result.file))
+            result.diagnostics.append(_diag("OF-SOLVER-001", "fvSolution has no solver or algorithm block.",
+                                            result.file, url=fvsol_url))
+        result.diagnostics.extend(check_fv_solution(text, result.file, edition))
+    elif name == "decomposeParDict":
+        result.diagnostics.extend(check_decompose(text, result.file, edition, release))
     elif name == "blockMeshDict":
         for key in ("vertices", "blocks", "boundary"):
             if key not in entries:
-                result.diagnostics.append(_diag("OF-MESH-001", f"blockMeshDict is missing '{key}'.", result.file))
+                result.diagnostics.append(_diag("OF-MESH-001", f"blockMeshDict is missing '{key}'.",
+                                                result.file, url=case_url))
     elif name in FIELD_DIMS or (name == "p" and isinstance(options, dict)
                                 and options.get("pressure") == "absolute"):
         expected = dimension_exponents(_value(entries, "dimensions")) if "dimensions" in entries else None
@@ -206,12 +129,15 @@ def lint_text(text: str, file_name: str = "", options=None,
         reference = dimension_exponents(ref_text) if ref_text else None
         if expected is not None and expected != reference:
             result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' dimensions differ from the v2312 reference.",
-                                            result.file, _line_for(text, "dimensions"), "info"))
+                                            result.file, _line_for(text, "dimensions"), "info",
+                                            url=boundary_url))
         elif "dimensions" in entries and expected is None:
             result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' has an unreadable dimensions entry.",
-                                            result.file, _line_for(text, "dimensions"), "info"))
+                                            result.file, _line_for(text, "dimensions"), "info",
+                                            url=boundary_url))
         if "boundaryField" not in entries:
-            result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' has no boundaryField block.", result.file))
+            result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' has no boundaryField block.",
+                                            result.file, url=boundary_url))
     return result
 
 
@@ -242,6 +168,7 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
         except (OSError, ValueError):
             control_spec = None
     lint_options = ({"pressure": control_spec["pressure"]} if control_spec else None)
+    texts: dict[str, str] = {}
     for index, path in enumerate(paths, 1):
         if cancel_event is not None and cancel_event.is_set():
             run.cancelled = True
@@ -249,6 +176,7 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
         rel = path.relative_to(root).as_posix()
         try:
             text = read_dictionary(path)
+            texts[rel] = text
             item = lint_text(text, rel, lint_options, release=release)
         except (OSError, ValueError) as exc:
             item = FileResult(rel, [_diag("OF-DICT-001", f"Cannot read dictionary: {exc}", rel)])
@@ -259,6 +187,20 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
     if run.cancelled:
         return run
 
+    allrun = root / "Allrun"
+    if allrun.is_file() and not allrun.is_symlink():
+        try:
+            texts["Allrun"] = read_dictionary(allrun)
+        except (OSError, ValueError):
+            pass
+    for finding in cross_file_diagnostics(texts, edition=edition, release=release,
+                                          spec=control_spec):
+        target = next((item for item in run.files if item.file == finding.file), None)
+        if target is None:
+            target = FileResult(finding.file)
+            run.files.append(target)
+        target.diagnostics.append(finding)
+
     for required in ("system/controlDict", "constant", "0"):
         has_item = (required in relative) if "/" not in required else required in relative
         if required == "constant":
@@ -266,7 +208,9 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
         elif required == "0":
             has_item = any(path.startswith("0/") or path.startswith("0.orig/") for path in relative)
         if not has_item:
-            run.files.append(FileResult(required, [_diag("OF-CASE-001", f"Case is missing '{required}'.", required)]))
+            run.files.append(FileResult(required, [_diag(
+                "OF-CASE-001", f"Case is missing '{required}'.", required,
+                url=source_url("w13-esi-case" if edition == "esi" else "w13-f12-case"))]))
 
     control = root / "system" / "controlDict"
     if control.is_file() and not control.is_symlink():

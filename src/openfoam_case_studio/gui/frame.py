@@ -12,6 +12,7 @@ import wx.aui as aui
 
 from openfoam_case_studio.core.case_io import read_text_info
 from openfoam_case_studio.core.lint import Diagnostic, lint_case, lint_text
+from openfoam_case_studio.core.ontology import build_records
 from openfoam_case_studio.core.registry import load_registry
 from openfoam_case_studio.core.text_encoding import TextInfo
 from . import i18n
@@ -24,7 +25,8 @@ from .editor import CaseEditor
 from .frame_documents import FrameDocumentsMixin
 from .frame_insert import FrameInsertMixin
 from .frame_run import FrameRunMixin
-from .preferences import read_preferences, write_preferences
+from .preferences import (read_catalog_preferences, read_preferences,
+                          write_catalog_preferences, write_preferences)
 from .project_tree import CaseTree
 from .reports import allowed_documentation_url
 from .welcome import WelcomePanel
@@ -83,8 +85,10 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
         self.diagnostics = DiagnosticsPane(self, self._on_diagnostic)
         self.details = RuleDetailsPane(self, self._open_doc_item, self._apply_fix)
         self.workflow_pane = WorkflowPane(self, None)
-        self.catalog_pane = CatalogPane(self, self._insert_command,
-                                        self._insert_command_with_edit)
+        self.catalog_pane = CatalogPane(
+            self, self._insert_command, self._insert_command_with_edit,
+            initial_state=read_catalog_preferences(self._config),
+            on_state_change=self._save_catalog_state)
         self._view_panes = (("case", "pane.case"), ("diagnostics", "pane.diagnostics"),
                             ("details", "pane.details"), ("workflow", "pane.workflow"),
                             ("catalog", "pane.catalog"))
@@ -411,19 +415,29 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
         self.toggle_pane("details", False)
         self.toggle_pane("workflow", True)
 
+    def _save_catalog_state(self, state):
+        write_catalog_preferences(self._config, state)
+        self._config.Flush()
+
     def command_catalog(self):
         data_path = Path(__file__).resolve().parents[1] / "data" / "command_catalog.json"
 
         def load():
             try:
                 raw = json.loads(data_path.read_text(encoding="utf-8"))
-                commands = raw if isinstance(raw, list) else raw.get("commands", [])
+                legacy = raw if isinstance(raw, list) else raw.get("commands", [])
             except (OSError, ValueError) as exc:
                 wx.CallAfter(self._work_failed, exc)
             else:
-                wx.CallAfter(self._show_catalog, commands)
+                records = build_records(self._registry, legacy)
+                wx.CallAfter(self._show_browser_records, records)
 
         threading.Thread(target=load, daemon=True, name="openfoam-command-catalog").start()
+
+    def _show_browser_records(self, records):
+        self._catalog_commands = list(records)
+        self.catalog_pane.set_records(self._catalog_commands)
+        self.toggle_pane("catalog", True)
 
     def _show_catalog(self, commands):
         self._catalog_commands = list(commands)

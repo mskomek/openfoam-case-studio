@@ -1,25 +1,33 @@
-"""Dockable, searchable OpenFOAM command catalog with a category tree."""
+"""Dockable, searchable OpenFOAM browser with workflow/tree/A-Z views (W14)."""
 
 from __future__ import annotations
 
 import wx
 
+from openfoam_case_studio.core.ontology import filter_records, group_records, stage_label
 from . import i18n
+from .catalog_filters import CatalogFilterBar
 from .tree_support import TreeContextMenu, TreeExpansionMemory, tree_path
 
 
 class CatalogPane(wx.Panel):
-    def __init__(self, parent, on_insert, on_insert_with_edit=None):
+    def __init__(self, parent, on_insert, on_insert_with_edit=None,
+                 initial_state=None, on_state_change=None):
         super().__init__(parent)
         self._on_insert = on_insert
         self._on_insert_with_edit = on_insert_with_edit
-        self._commands = []
-        self._matched = []
-        self._visible = []
-        self._category_filter: str | None = None
-        self._tree_commands = {}
-        self._tree_categories = {}
+        self._on_state_change = on_state_change
+        self._records: list[dict] = []
+        self._filtered: list[dict] = []
+        self._visible: list[dict] = []
+        self._group_filter: str | None = None
+        self._legacy_grouping = False
+        self._tree_commands: dict = {}
+        self._tree_groups: dict = {}
         self._updating_tree = False
+        self.filters = CatalogFilterBar(self, self._on_filters_changed)
+        if initial_state:
+            self.filters.set_state(initial_state)
         self.search = wx.SearchCtrl(self, style=wx.TE_PROCESS_ENTER)
         self.search.SetName(i18n.text("field.command_search"))
         self.search.SetDescriptiveText(i18n.text("field.command_search"))
@@ -29,8 +37,8 @@ class CatalogPane(wx.Panel):
         self.expansion = TreeExpansionMemory(self.tree)
         self.list = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
         self.list.SetName(i18n.text("access.catalog"))
-        self.list.InsertColumn(0, i18n.text("catalog.command"))
-        self.list.InsertColumn(1, i18n.text("catalog.category"))
+        for index, key in enumerate(("catalog.command", "catalog.category", "catalog.edition_release")):
+            self.list.InsertColumn(index, i18n.text(key))
         self.detail_label = wx.StaticText(self, label=i18n.text("catalog.select_hint"))
         self.detail = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY)
         self.insert_button = wx.Button(self, label=i18n.text("button.insert"))
@@ -40,6 +48,7 @@ class CatalogPane(wx.Panel):
         buttons.Add(self.insert_button, 0, wx.RIGHT, self.FromDIP(6))
         buttons.Add(self.insert_edit_button)
         layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(self.filters, 0, wx.EXPAND | wx.TOP | wx.LEFT | wx.RIGHT, self.FromDIP(6))
         layout.Add(self.search, 0, wx.EXPAND | wx.ALL, self.FromDIP(6))
         layout.Add(self.tree, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, self.FromDIP(6))
         layout.Add(self.detail_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(6))
@@ -55,43 +64,144 @@ class CatalogPane(wx.Panel):
         self.insert_button.Bind(wx.EVT_BUTTON, self._insert)
         self.insert_edit_button.Bind(wx.EVT_BUTTON, self._insert_with_edit)
 
+    def set_records(self, records: list[dict]):
+        self._legacy_grouping = False
+        self._records = list(records)
+        categories = sorted({str(item.get("category", "")) for item in self._records
+                             if item.get("category")})
+        self.filters.set_categories(categories)
+        self._refresh()
+
     def set_commands(self, commands):
-        self._commands = list(commands)
-        self._filter()
+        """Legacy command-list entry point; keeps category-tree compatibility."""
+        self._legacy_grouping = True
+        records = []
+        for item in commands or []:
+            record = dict(item)
+            record.setdefault("category", str(record.get("category", "") or "Unclassified"))
+            record.setdefault("edition", "")
+            record.setdefault("release", "")
+            record.setdefault("stage_id", "Unclassified")
+            record.setdefault("branch", "Unclassified")
+            record.setdefault("stage_order", 99)
+            record.setdefault("target_file", "")
+            record.setdefault("unclassified", True)
+            record.setdefault("source_url", str(record.get("source_url")
+                                                or record.get("url") or record.get("source") or ""))
+            record.setdefault("description", str(record.get("description", "")))
+            record.setdefault("parameters", [])
+            records.append(record)
+        self._records = records
+        self.filters.set_categories(sorted({str(item.get("category", ""))
+                                            for item in records if item.get("category")}))
+        self._refresh()
 
     def set_language(self):
+        state = self.filters.state()
+        self.filters.set_language()
+        self.filters.set_state(state)
         self.search.SetName(i18n.text("field.command_search"))
         self.search.SetDescriptiveText(i18n.text("field.command_search"))
         self.tree.SetName(i18n.text("access.catalog_tree"))
-        root = self.tree.GetRootItem()
-        if root.IsOk():
-            self.tree.SetItemText(root, i18n.text("catalog.all_categories"))
         self.list.SetName(i18n.text("access.catalog"))
-        for index, key in enumerate(("catalog.command", "catalog.category")):
+        for index, key in enumerate(("catalog.command", "catalog.category", "catalog.edition_release")):
             column = wx.ListItem()
             column.SetId(index)
             column.SetText(i18n.text(key))
-            self.list.SetColumn(index, column)
+            if index < self.list.GetColumnCount():
+                self.list.SetColumn(index, column)
+            else:
+                self.list.InsertColumn(index, i18n.text(key))
         self.insert_button.SetLabel(i18n.text("button.insert"))
         self.insert_edit_button.SetLabel(i18n.text("button.insert_with_edit"))
         self.detail_label.SetLabel(i18n.text("catalog.select_hint"))
+        self._refresh(select_name=self.selected_name())
+
+    @property
+    def _category_filter(self):
+        """Legacy compatibility alias for the tree category/group filter."""
+        return self._group_filter
+
+    @_category_filter.setter
+    def _category_filter(self, value):
+        self._group_filter = value
+
+    def selected_name(self) -> str | None:
+        index = self.list.GetFirstSelected()
+        return str(self._visible[index].get("name", "")) if 0 <= index < len(self._visible) else None
 
     def selected_command(self):
         index = self.list.GetFirstSelected()
         return self._visible[index] if 0 <= index < len(self._visible) else None
 
-    def _filter(self, _event=None):
-        query = self.search.GetValue().casefold()
-        self._matched = [item for item in self._commands
-                         if query in str(item.get("name", "")).casefold()
-                         or query in str(item.get("category", "")).casefold()]
-        categories = {str(item.get("category", "")) for item in self._matched}
-        if self._category_filter is not None and self._category_filter not in categories:
-            self._category_filter = None
-        self._populate_tree()
-        self._refresh_list()
+    def _on_filters_changed(self, state):
+        self._group_filter = None
+        if self._on_state_change:
+            self._on_state_change(state)
+        self._refresh()
 
-    def _populate_tree(self):
+    def _filter(self, _event=None):
+        self._refresh(select_name=self.selected_name())
+
+    def _group_label(self, view: str, key: str) -> str:
+        if key == "Unclassified":
+            return i18n.text("catalog.unclassified")
+        if view == "workflow":
+            stage = stage_by_id_safe(key)
+            return f"{stage['order']} · {stage_label(key, i18n.language())}" if stage else key
+        return key
+
+    def _refresh(self, select_name: str | None = None):
+        state = self.filters.state()
+        view = state["view"]
+        self._filtered = filter_records(
+            self._records, view=view, edition=state["edition"],
+            release=state["release"], category=state["category"],
+            query=self.search.GetValue().casefold())
+        if self._group_filter is not None:
+            if self._legacy_grouping:
+                keys = {self._group_field(view, item) for item in self._filtered}
+            else:
+                keys = {key for key, _items in group_records(self._filtered, view)}
+            if self._group_filter not in keys:
+                self._group_filter = None
+        self._populate_tree(view)
+        self._visible = [item for item in self._filtered
+                         if self._group_filter is None
+                         or self._group_field(view, item) == self._group_filter]
+        self.list.DeleteAllItems()
+        for row, item in enumerate(self._visible):
+            index = self.list.InsertItem(row, str(item.get("name", "")))
+            self.list.SetItem(index, 1, str(item.get("category", "")))
+            edition = str(item.get("edition", ""))
+            release = str(item.get("release", ""))
+            label = (f"{i18n.text('catalog.edition_' + edition)} {release}"
+                     if edition else i18n.text("status.unknown"))
+            self.list.SetItem(index, 2, label)
+        for column in range(3):
+            self.list.SetColumnWidth(column, wx.LIST_AUTOSIZE_USEHEADER)
+        self.detail.SetValue("")
+        self.detail_label.SetLabel(i18n.text("catalog.select_hint"))
+        self.detail_label.Show()
+        self.Layout()
+        if select_name is not None:
+            for row, item in enumerate(self._visible):
+                if str(item.get("name", "")) == select_name:
+                    self.list.Select(row)
+                    self._show_detail(item)
+                    break
+
+    def _group_field(self, view: str, item: dict) -> str:
+        if self._legacy_grouping:
+            return str(item.get("category") or "Unclassified")
+        if view == "workflow":
+            return str(item.get("stage_id") or "Unclassified")
+        if view == "dictionary":
+            return str(item.get("branch") or "Unclassified")
+        name = str(item.get("name", ""))
+        return name[0].upper() if name and name[0].isalpha() else "Unclassified"
+
+    def _populate_tree(self, view: str):
         expanded = self.expansion.capture()
         was_empty = not self.tree.GetRootItem().IsOk()
         selected = tree_path(self.tree, self.tree.GetSelection())
@@ -99,17 +209,33 @@ class CatalogPane(wx.Panel):
         try:
             self.tree.DeleteAllItems()
             self._tree_commands.clear()
-            self._tree_categories.clear()
+            self._tree_groups.clear()
             root = self.tree.AddRoot(i18n.text("catalog.all_categories"))
-            categories: dict[str, wx.TreeItemId] = {}
-            for item in self._matched:
-                category = str(item.get("category", ""))
-                if category not in categories:
-                    categories[category] = self.tree.AppendItem(root, category)
-                node = self.tree.AppendItem(categories[category], str(item.get("name", "")))
-                self._tree_commands[node] = item
-            for category, node in categories.items():
-                self._tree_categories[node] = category
+            if self._legacy_grouping:
+                categories = sorted({self._group_field(view, item) for item in self._filtered})
+                groups = [(key, [item for item in self._filtered
+                                 if self._group_field(view, item) == key])
+                          for key in categories]
+            elif view == "az":
+                keys = sorted({self._group_field(view, item) for item in self._filtered
+                               if self._group_field(view, item) != "Unclassified"})
+                groups = [(key, [item for item in self._filtered
+                                 if self._group_field(view, item) == key])
+                          for key in keys]
+                leftovers = [item for item in self._filtered
+                             if self._group_field(view, item) == "Unclassified"]
+                if leftovers:
+                    groups.append(("Unclassified", leftovers))
+            else:
+                groups = group_records(self._filtered, view)
+            group_nodes: dict[str, wx.TreeItemId] = {}
+            for key, items in groups:
+                node = self.tree.AppendItem(root, self._group_label(view, key))
+                group_nodes[key] = node
+                self._tree_groups[node] = key
+                for item in items:
+                    child = self.tree.AppendItem(node, str(item.get("name", "")))
+                    self._tree_commands[child] = item
             self.expansion.apply(expanded)
             if was_empty:
                 self.tree.Expand(root)
@@ -117,8 +243,8 @@ class CatalogPane(wx.Panel):
             target = self._find_tree_item(selected)
             if target.IsOk():
                 self.tree.SelectItem(target)
-            elif self._category_filter in categories:
-                self.tree.SelectItem(categories[self._category_filter])
+            elif self._group_filter in group_nodes:
+                self.tree.SelectItem(group_nodes[self._group_filter])
             else:
                 self.tree.SelectItem(root)
         finally:
@@ -139,27 +265,6 @@ class CatalogPane(wx.Panel):
             item = found
         return item
 
-    def _refresh_list(self, select_name: str | None = None):
-        self._visible = [item for item in self._matched
-                         if self._category_filter is None
-                         or str(item.get("category", "")) == self._category_filter]
-        self.list.DeleteAllItems()
-        for row, item in enumerate(self._visible):
-            index = self.list.InsertItem(row, str(item.get("name", "")))
-            self.list.SetItem(index, 1, str(item.get("category", "")))
-        self.list.SetColumnWidth(0, wx.LIST_AUTOSIZE_USEHEADER)
-        self.list.SetColumnWidth(1, wx.LIST_AUTOSIZE_USEHEADER)
-        self.detail.SetValue("")
-        self.detail_label.SetLabel(i18n.text("catalog.select_hint"))
-        self.detail_label.Show()
-        self.Layout()
-        if select_name is not None:
-            for row, item in enumerate(self._visible):
-                if str(item.get("name", "")) == select_name:
-                    self.list.Select(row)
-                    self._show_detail(item)
-                    break
-
     def _tree_selected(self, event):
         if self._updating_tree:
             return
@@ -167,15 +272,15 @@ class CatalogPane(wx.Panel):
         if not item.IsOk():
             return
         if item in self._tree_commands:
-            command = self._tree_commands[item]
-            self._category_filter = str(command.get("category", ""))
-            self._refresh_list(select_name=str(command.get("name", "")))
-        elif item in self._tree_categories:
-            self._category_filter = self._tree_categories[item]
-            self._refresh_list()
+            record = self._tree_commands[item]
+            self._group_filter = self._group_field(self.filters.state()["view"], record)
+            self._refresh(select_name=str(record.get("name", "")))
+        elif item in self._tree_groups:
+            self._group_filter = self._tree_groups[item]
+            self._refresh()
         elif tree_path(self.tree, item) == ():
-            self._category_filter = None
-            self._refresh_list()
+            self._group_filter = None
+            self._refresh()
 
     def _tree_activated(self, event):
         item = event.GetItem()
@@ -225,3 +330,8 @@ class CatalogPane(wx.Panel):
         item = self.selected_command()
         if item and self._on_insert_with_edit:
             self._on_insert_with_edit(str(item.get("name", "")))
+
+
+def stage_by_id_safe(stage_id: str):
+    from openfoam_case_studio.core.ontology import stage_by_id
+    return stage_by_id(stage_id)

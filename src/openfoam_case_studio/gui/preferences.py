@@ -25,6 +25,19 @@ def write_preferences(config, values, prefix="preferences"):
     config.WriteInt(f"{prefix}/debounce_ms", int(values["debounce_ms"]))
 
 
+CATALOG_KEYS = ("view", "edition", "release", "category")
+
+
+def read_catalog_preferences(config, prefix="catalog"):
+    """Read persisted browser view/filter state without changing core preferences."""
+    return {key: config.Read(f"{prefix}/{key}", "") for key in CATALOG_KEYS}
+
+
+def write_catalog_preferences(config, values, prefix="catalog"):
+    for key in CATALOG_KEYS:
+        config.Write(f"{prefix}/{key}", str(values.get(key, "")))
+
+
 class PreferencesDialog(wx.Dialog):
     def __init__(self, parent, values):
         super().__init__(parent, title=i18n.text("dialog.preferences"),

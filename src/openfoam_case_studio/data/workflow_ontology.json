@@ -1,0 +1,399 @@
+{
+  "schema_version": 2,
+  "accessed_utc": "2026-12-23",
+  "licence_note": "Facts and short own-words summaries from official documentation; no GPLv3 source or manual text copied.",
+  "sources": {
+    "w13-esi-case": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/",
+      "locator": "Case structure: system, constant/polyMesh, initial time directory",
+      "summary": "Cases are configured by plain-text files in system, constant (including polyMesh) and an initial time directory with field files.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-controldict": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/controldict/",
+      "locator": "Example controlDict dictionary",
+      "summary": "ESI v2312 controlDict uses application plus startFrom, startTime, stopAt, endTime, deltaT, writeControl and writeInterval.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-fvschemes": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvschemes/",
+      "locator": "Example fvSchemes dictionary",
+      "summary": "ESI v2312 example fvSchemes contains ddtSchemes, gradSchemes, divSchemes, laplacianSchemes, interpolationSchemes and snGradSchemes.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-fvsolution": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvsolution/",
+      "locator": "Example fvSolution dictionary",
+      "summary": "ESI v2312 example fvSolution contains solvers and an algorithm block such as PISO.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-pitz-fvsol": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSolution",
+      "locator": "solvers subdictionary; SIMPLE block",
+      "summary": "Tutorial fvSolution uses GAMG for pressure, smoothSolver for other fields and a SIMPLE algorithm block.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-pitz-fvsch": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSchemes",
+      "locator": "ddtSchemes; divSchemes",
+      "summary": "Steady tutorial uses ddtSchemes default steadyState and bounded Gauss divSchemes entries.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-pitz-U": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/0/U",
+      "locator": "0/U boundaryField",
+      "summary": "Initial field 0/U defines boundary conditions per mesh patch, e.g. fixedValue at inlet and zeroGradient at outlet.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-snappy": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/",
+      "locator": "Meshing process",
+      "summary": "Meshing process creates a background blockMesh, extracts surface features with surfaceFeatureExtract, sets up snappyHexMeshDict and runs snappyHexMesh.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-geometry": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/geometry/",
+      "locator": "Triangulated surfaces",
+      "summary": "Triangulated surface geometry belongs in constant/triSurface; each surface or region becomes a separate mesh patch.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-toposet": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/topoSet/",
+      "locator": "topoSet utility",
+      "summary": "topoSet is documented in the mesh manipulation section of the ESI v2312 tool tree.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-cmdline": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/fundamentals/command-line/",
+      "locator": "Tab completion: checkMesh",
+      "summary": "checkMesh is documented as a utility with command-line options such as -case, -time, -region and -parallel.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-parallel": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/tools/parallel/",
+      "locator": "The decomposeParDict; Utilities",
+      "summary": "system/decomposeParDict requires numberOfSubdomains and method; decomposePar decomposes geometry and fields, reconstructPar reconstructs a single domain.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-post": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/utilities/postProcess/",
+      "locator": "Overview; Command line",
+      "summary": "postProcess evaluates functionObjects supplied in a dictionary or through -func options; controlDict lists run-time functions.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-esi-simplefoam": {
+      "edition": "esi",
+      "release": "v2312",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/simpleFoam/",
+      "locator": "simpleFoam solver page",
+      "summary": "simpleFoam is the incompressible steady-state solver in ESI v2312.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-case": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+      "locator": "4.1 File structure of OpenFOAM cases",
+      "summary": "Foundation cases have constant/polyMesh plus physicalProperties and momentumTransport; system holds controlDict, fvSchemes and fvSolution; time directories hold fields.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-controldict": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+      "locator": "4.4 Time and data input/output control",
+      "summary": "Foundation controlDict uses application foamRun with a solver module such as incompressibleFluid, plus time control and writeInterval.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-turbulence": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/turbulence",
+      "locator": "8.2 Turbulence models",
+      "summary": "Foundation configures momentumTransport with mandatory simulationType (laminar, RAS, LES) and a matching subdictionary.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-boundaries": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/boundaries",
+      "locator": "5.3 Mesh boundary; 5.3.6 Patch groups",
+      "summary": "The boundary mesh file lists patch names with type, nFaces and startFace; optional inGroups groups may be used as field boundary condition names.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-running": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications",
+      "locator": "3.3 Running applications",
+      "summary": "Applications such as foamRun are run from the case directory with output redirected to a log file.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-parallel": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+      "locator": "How are applications run in parallel",
+      "summary": "Parallel runs use mpirun with -np <nProcs> and a parallel-capable executable such as foamRun -parallel.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-post": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-cli",
+      "locator": "post-processing CLI",
+      "summary": "Foundation post-processing uses the function object framework via foamPostProcess and foamToC listing.",
+      "accessed_utc": "2026-12-23"
+    },
+    "w13-f12-pitz-fvsol": {
+      "edition": "foundation",
+      "release": "12",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/fvSolution",
+      "locator": "solvers subdictionary; PIMPLE block",
+      "summary": "Foundation 12 tutorial fvSolution uses GAMG for p and smoothSolver for other fields with a PIMPLE block.",
+      "accessed_utc": "2026-12-23"
+    }
+  },
+  "stages": [
+    {
+      "stage_id": "geometry",
+      "order": 1,
+      "en": "Geometry and preparation",
+      "tr": "Geometri ve hazırlık",
+      "requires": [],
+      "commands": [
+        "surfaceFeatureExtract"
+      ],
+      "files": [
+        "constant/triSurface",
+        "system/surfaceFeatureExtractDict"
+      ],
+      "sources": [
+        "w13-esi-geometry",
+        "w13-esi-snappy"
+      ]
+    },
+    {
+      "stage_id": "mesh",
+      "order": 2,
+      "en": "Mesh generation and check",
+      "tr": "Ağ oluşturma ve kontrol",
+      "requires": [
+        "geometry"
+      ],
+      "commands": [
+        "blockMesh",
+        "snappyHexMesh",
+        "topoSet",
+        "checkMesh"
+      ],
+      "files": [
+        "system/blockMeshDict",
+        "system/snappyHexMeshDict",
+        "constant/polyMesh/boundary"
+      ],
+      "sources": [
+        "w13-esi-snappy",
+        "w13-esi-toposet",
+        "w13-esi-cmdline",
+        "w13-esi-case",
+        "w13-f12-case",
+        "w13-f12-boundaries"
+      ]
+    },
+    {
+      "stage_id": "fields",
+      "order": 3,
+      "en": "Initial and boundary conditions",
+      "tr": "Başlangıç ve sınır koşulları",
+      "requires": [
+        "geometry",
+        "mesh"
+      ],
+      "commands": [],
+      "files": [
+        "0/U",
+        "0/p",
+        "boundaryField"
+      ],
+      "sources": [
+        "w13-esi-case",
+        "w13-esi-pitz-U",
+        "w13-f12-case",
+        "w13-f12-boundaries"
+      ]
+    },
+    {
+      "stage_id": "physics",
+      "order": 4,
+      "en": "Physics, turbulence and numerics",
+      "tr": "Fizik, türbülans ve sayısal yöntemler",
+      "requires": [
+        "geometry",
+        "mesh",
+        "fields"
+      ],
+      "commands": [],
+      "files": [
+        "system/controlDict",
+        "system/fvSchemes",
+        "system/fvSolution",
+        "constant/transportProperties",
+        "constant/turbulenceProperties",
+        "constant/physicalProperties",
+        "constant/momentumTransport"
+      ],
+      "sources": [
+        "w13-esi-case",
+        "w13-esi-controldict",
+        "w13-esi-fvschemes",
+        "w13-esi-fvsolution",
+        "w13-esi-pitz-fvsol",
+        "w13-esi-pitz-fvsch",
+        "w13-f12-case",
+        "w13-f12-controldict",
+        "w13-f12-turbulence",
+        "w13-f12-pitz-fvsol"
+      ]
+    },
+    {
+      "stage_id": "parallel",
+      "order": 5,
+      "en": "Parallel decomposition",
+      "tr": "Paralel ayrıştırma",
+      "requires": [
+        "geometry",
+        "mesh",
+        "fields",
+        "physics"
+      ],
+      "commands": [
+        "decomposePar"
+      ],
+      "files": [
+        "system/decomposeParDict"
+      ],
+      "sources": [
+        "w13-esi-parallel",
+        "w13-f12-parallel"
+      ]
+    },
+    {
+      "stage_id": "solve",
+      "order": 6,
+      "en": "Solution",
+      "tr": "Çözüm",
+      "requires": [
+        "geometry",
+        "mesh",
+        "fields",
+        "physics",
+        "parallel"
+      ],
+      "commands": [
+        "simpleFoam",
+        "icoFoam",
+        "pimpleFoam",
+        "interFoam",
+        "foamRun"
+      ],
+      "files": [
+        "system/controlDict"
+      ],
+      "sources": [
+        "w13-esi-simplefoam",
+        "w13-esi-controldict",
+        "w13-f12-running",
+        "w13-f12-controldict",
+        "w13-f12-parallel"
+      ]
+    },
+    {
+      "stage_id": "post",
+      "order": 7,
+      "en": "Reconstruction and post-processing",
+      "tr": "Birleştirme ve son işleme",
+      "requires": [
+        "geometry",
+        "mesh",
+        "fields",
+        "physics",
+        "parallel",
+        "solve"
+      ],
+      "commands": [
+        "reconstructPar",
+        "postProcess",
+        "foamPostProcess"
+      ],
+      "files": [
+        "system/functions",
+        "postProcessing"
+      ],
+      "sources": [
+        "w13-esi-parallel",
+        "w13-esi-post",
+        "w13-f12-post",
+        "w13-esi-case"
+      ]
+    }
+  ],
+  "edition_contracts": {
+    "esi": {
+      "release": "v2312",
+      "solver_key": "application",
+      "transport_file": "constant/transportProperties",
+      "turbulence_file": "constant/turbulenceProperties",
+      "post_utility": "postProcess",
+      "sources": [
+        "w13-esi-controldict",
+        "w13-esi-case",
+        "w13-esi-post"
+      ]
+    },
+    "foundation": {
+      "release": "12",
+      "solver_key": "solver",
+      "transport_file": "constant/physicalProperties",
+      "turbulence_file": "constant/momentumTransport",
+      "post_utility": "foamPostProcess",
+      "sources": [
+        "w13-f12-controldict",
+        "w13-f12-case",
+        "w13-f12-turbulence",
+        "w13-f12-post"
+      ]
+    }
+  },
+  "unresolved": [
+    "createPatch, setFields and renumberMesh have no exact-version v2312 dedicated documentation page found; named as workflow hints only, with no invented parameters or defaults.",
+    "checkMesh appears on the v2312 command-line tab-completion page with its option list, but no dedicated v2312 page was found.",
+    "surfaceFeatureExtract is cited by the snappyHexMesh meshing process, but no dedicated v2312 page was found."
+  ]
+}

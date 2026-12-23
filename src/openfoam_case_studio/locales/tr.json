@@ -251,5 +251,20 @@
   "details.summary_1_error_1_warning_1_info": "1 hata, 1 uyarı, 1 bilgi iletisi",
   "catalog.verified_documented": "Resmî kaynaklarda belgelenmiş",
   "catalog.verified_draft": "Yalnızca taslak: resmî kaynaklarla doğrulanmamış",
-  "catalog.parameters": "Parametreler"
+  "catalog.parameters": "Parametreler",
+  "catalog.filter_view": "Görünüm",
+  "catalog.filter_edition": "Dağıtım",
+  "catalog.filter_release": "Sürüm",
+  "catalog.filter_category": "Kategori",
+  "catalog.view_workflow": "İş akışı",
+  "catalog.view_dictionary": "Sözlük ağacı",
+  "catalog.view_az": "A-Z",
+  "catalog.edition_esi": "ESI",
+  "catalog.edition_foundation": "Foundation",
+  "catalog.edition_release": "Dağıtım / Sürüm",
+  "catalog.unclassified": "Sınıflandırılmamış",
+  "access.catalog_filter_view": "Tarayıcı görünümü",
+  "access.catalog_filter_edition": "Dağıtıma göre filtrele",
+  "access.catalog_filter_release": "OpenFOAM sürümüne göre filtrele",
+  "access.catalog_filter_category": "Kategoriye göre filtrele"
 }
