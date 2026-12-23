@@ -57,6 +57,7 @@ class FrameDocumentsMixin:
                           i18n.text("action.save"), wx.OK | wx.ICON_ERROR, self)
             return False
         editor.SetSavePoint()
+        self.SetStatusText(i18n.text("status.saved").format(name=path.name), 0)
         index = self.notebook.GetPageIndex(editor)
         if index != wx.NOT_FOUND:
             self.notebook.SetPageText(index, path.name)

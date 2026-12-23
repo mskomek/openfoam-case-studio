@@ -426,6 +426,166 @@
       "locator": "Version 13 header; solver entry",
       "summary": "Foundation 13 tutorial controlDict uses solver incompressibleFluid without a version field in FoamFile.",
       "accessed_utc": "2026-12-23"
+    },
+    "r7-esi-v2312-release": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2312",
+      "edition": "esi",
+      "release": "v2312",
+      "locator": "Release announcement heading and edition",
+      "summary": "Official release announcement identifies the ESI OpenCFD v2312 release.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2406-release": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+      "edition": "esi",
+      "release": "v2406",
+      "locator": "Release announcement heading and edition",
+      "summary": "Official release announcement identifies the ESI OpenCFD v2406 release.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2412-release": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "edition": "esi",
+      "release": "v2412",
+      "locator": "Release announcement heading and edition",
+      "summary": "Official release announcement identifies the ESI OpenCFD v2412 release.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2506-release": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2506",
+      "edition": "esi",
+      "release": "v2506",
+      "locator": "Release announcement heading and edition",
+      "summary": "Official release announcement identifies the Keysight OpenCFD v2506 release.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2312-fvschemes": {
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvschemes/",
+      "edition": "esi",
+      "release": "v2312",
+      "locator": "Example dictionary sections and default entries",
+      "summary": "The exact-version page shows the fvSchemes structure and an example with an Euler ddt default and divSchemes default none.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2312-simplefoam": {
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/simpleFoam/",
+      "edition": "esi",
+      "release": "v2312",
+      "locator": "Input requirements and solution controls",
+      "summary": "The page describes simpleFoam as steady incompressible and lists its required fields and steadyState time scheme.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2312-quickstart": {
+      "url": "https://doc.openfoam.com/2312/quickstart/",
+      "edition": "esi",
+      "release": "v2312",
+      "locator": "Mesh generation and run process",
+      "summary": "The quickstart uses blockMesh with system/blockMeshDict and describes generating the mesh before running a solver.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2312-snappy": {
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/",
+      "edition": "esi",
+      "release": "v2312",
+      "locator": "Meshing process and command options",
+      "summary": "The exact-version page describes the snappyHexMesh process and its command options.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2406-pre-processing": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2406/pre-processing",
+      "edition": "esi",
+      "release": "v2406",
+      "locator": "New createViewFactors application",
+      "summary": "The v2406 release feature page announces createViewFactors.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2406-post-processing": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2406/post-processing",
+      "edition": "esi",
+      "release": "v2406",
+      "locator": "New viewFactorHeatFlux function object",
+      "summary": "The v2406 release feature page announces viewFactorHeatFlux.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2406-solvers-physics": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2406/solvers-and-physics",
+      "edition": "esi",
+      "release": "v2406",
+      "locator": "New FreezeParticles cloud function object",
+      "summary": "The v2406 release feature page announces FreezeParticles.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2412-numerics": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2412/numerics",
+      "edition": "esi",
+      "release": "v2412",
+      "locator": "New zoneBlended scheme",
+      "summary": "The v2412 release feature page describes zoneBlended scheme configuration.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2412-solvers-physics": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2412/solvers-and-physics",
+      "edition": "esi",
+      "release": "v2412",
+      "locator": "Improved simpleFoam dynamicMesh support",
+      "summary": "The v2412 release feature page describes dynamic mesh support in simpleFoam.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2412-post-processing": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "edition": "esi",
+      "release": "v2412",
+      "locator": "Post-processing release summary",
+      "summary": "The v2412 release summary lists surfaceCourantNumber as a new finite-area function object.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2412-usability": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2412/usability",
+      "edition": "esi",
+      "release": "v2412",
+      "locator": "Updated to C++17",
+      "summary": "The v2412 usability page states the minimum C++ standard was increased to C++17.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-esi-v2506-post-processing": {
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2506/post-processing",
+      "edition": "esi",
+      "release": "v2506",
+      "locator": "New fieldStatistics function object",
+      "summary": "The v2506 release feature page describes the fieldStatistics function object.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-f12-case": {
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+      "edition": "foundation",
+      "release": "12",
+      "locator": "4.1 Case directory structure",
+      "summary": "The guide lists Foundation 12 case directories and required solution dictionaries and initialized fields.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-f12-controldict": {
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+      "edition": "foundation",
+      "release": "12",
+      "locator": "4.4 Required controls and solver module example",
+      "summary": "The guide identifies time control and writeInterval as mandatory and shows foamRun with a solver module.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-f12-turbulence": {
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/turbulence",
+      "edition": "foundation",
+      "release": "12",
+      "locator": "8.2 momentumTransport settings",
+      "summary": "The guide requires simulationType in momentumTransport and describes laminar, RAS and LES selections.",
+      "accessed_utc": "2026-12-24"
+    },
+    "r7-f12-parallel": {
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+      "edition": "foundation",
+      "release": "12",
+      "locator": "3.4 Decomposition, parallel execution and reconstruction workflow",
+      "summary": "The guide describes decomposeParDict and the decompose, parallel-run, and post-process sequence.",
+      "accessed_utc": "2026-12-24"
     }
   },
   "esi_v2312_solvers": {

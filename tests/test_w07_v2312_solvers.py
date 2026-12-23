@@ -46,7 +46,9 @@ def test_w07_version_evidence_urls_are_exact_version_and_https():
     facts = load_version_facts()
     for sid, source in facts["sources"].items():
         assert source["url"].startswith("https://")
-        assert source["locator"] and source["summary"] and source["accessed_utc"] == "2026-12-23"
+        expected_access = "2026-12-24" if sid.startswith("r7-") else "2026-12-23"
+        assert source["locator"] and source["summary"]
+        assert source["accessed_utc"] == expected_access
         if sid == "doc-root":
             assert source["url"] == "https://doc.openfoam.com/"
             continue

@@ -15,9 +15,11 @@ class RuleDetailsPane(wx.Panel):
         self._diagnostic = None
         root = wx.BoxSizer(wx.VERTICAL)
         self.placeholder = wx.StaticText(self, label="")
+        self.placeholder.SetName(i18n.text("access.details"))
         self.card = wx.Panel(self)
         card = wx.BoxSizer(wx.VERTICAL)
         self.badge = wx.StaticText(self.card, label="")
+        self.badge.SetName(i18n.text("access.severity"))
         self.rule = wx.StaticText(self.card, label="")
         self.title = wx.StaticText(self.card, label="")
         self.message = wx.StaticText(self.card, label="")
@@ -33,6 +35,8 @@ class RuleDetailsPane(wx.Panel):
         self.copy_button = wx.Button(self.card, label=i18n.text("button.copy_fix"))
         self.apply_button = wx.Button(self.card, label=i18n.text("button.apply_fix"))
         self.docs_button = wx.Button(self.card, label=i18n.text("button.open_docs"))
+        for button in (self.copy_button, self.apply_button, self.docs_button):
+            button.SetName(button.GetLabel())
         for button in (self.copy_button, self.apply_button, self.docs_button):
             actions.Add(button, 0, wx.EXPAND | wx.BOTTOM, self.FromDIP(4))
         card.Add(actions, 0, wx.ALL, self.FromDIP(5))
@@ -94,7 +98,8 @@ class RuleDetailsPane(wx.Panel):
             return " ".join(text.strip(" .!?:").lower().split())
         self.title.SetLabel("" if _plain(title) == _plain(message) else title)
         self.message.SetLabel(message)
-        self.explanation.SetLabel(getattr(item, "explanation", "") or message)
+        self.explanation.SetLabel(i18n.text(f"rule.{code}.summary")
+                                  or getattr(item, "explanation", "") or message)
         fix_text = getattr(item, "suggested_fix", "") or ""
         self.fix.ChangeValue(fix_text)
         self.fix.SetMinSize(wx.Size(-1, self.FromDIP(56)))
@@ -121,6 +126,8 @@ class RuleDetailsPane(wx.Panel):
         self.copy_button.SetLabel(i18n.text("button.copy_fix"))
         self.apply_button.SetLabel(i18n.text("button.apply_fix"))
         self.docs_button.SetLabel(i18n.text("button.open_docs"))
+        for button in (self.copy_button, self.apply_button, self.docs_button):
+            button.SetName(button.GetLabel())
 
     def copy_fix(self, _event=None):
         if self.fix.GetValue() and wx.TheClipboard.Open():
@@ -137,8 +144,7 @@ class RuleDetailsPane(wx.Panel):
 
 
 def _severity_colour(severity):
-    dark = sum(wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW).Get()) < 384
-    return {"error": wx.Colour(255, 125, 120) if dark else wx.Colour(175, 35, 35),
-            "warning": wx.Colour(255, 205, 100) if dark else wx.Colour(150, 95, 0),
-            "info": wx.Colour(135, 185, 255) if dark else wx.Colour(35, 90, 155)}.get(
+    return {"error": wx.Colour(135, 20, 20),
+            "warning": wx.Colour(105, 62, 0),
+            "info": wx.Colour(55, 55, 55)}.get(
                 severity, wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOWTEXT))

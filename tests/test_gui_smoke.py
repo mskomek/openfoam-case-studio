@@ -244,3 +244,54 @@ def test_gui_review_diagnostics_details_welcome_and_catalog(wx_app, tmp_path):
     frame._confirm_discard_changes = lambda: True
     frame.Close()
     wx_app.Yield()
+
+
+def test_round7_severity_contrast_and_localized_rule(wx_app):
+    from openfoam_case_studio.core.lint import Diagnostic
+
+    def luminance(colour):
+        channels = [value / 255 for value in colour.Get()[:3]]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+                  for value in channels]
+        return sum(weight * value for weight, value in zip((0.2126, 0.7152, 0.0722), linear))
+
+    def contrast(left, right):
+        first, second = sorted((luminance(left), luminance(right)), reverse=True)
+        return (first + 0.05) / (second + 0.05)
+
+    frame = OpenFoamFrame()
+    frame.SetSize((1024, 700))
+    frame.Show()
+    item = Diagnostic("OF-CTRL-001", "warning", "controlDict is missing 'writeInterval'.",
+                      "system/controlDict", explanation="The controlDict is missing a required run control.")
+    frame.details.show_diagnostic(item)
+    warning = frame.details.badge.GetForegroundColour()
+    assert contrast(warning, wx.Colour(255, 255, 255)) >= 4.5
+    assert contrast(warning, wx.Colour(220, 220, 220)) >= 4.5
+    assert frame.details.badge.GetLabel() == "Warning"
+    assert all(frame.details.card.FindWindowById(button.GetId()) for button in (
+        frame.details.copy_button, frame.details.apply_button, frame.details.docs_button))
+    frame.set_language("tr")
+    frame.details.show_diagnostic(item)
+    assert frame.details.explanation.GetLabel() == "controlDict içinde gerekli bir çalıştırma denetimi eksik."
+    info_item = Diagnostic("OF-HPC-001", "info", "Site settings need review.", "Allrun")
+    frame.details.show_diagnostic(info_item)
+    info = frame.details.badge.GetForegroundColour()
+    assert info.Red() == info.Green() == info.Blue()
+    frame._confirm_discard_changes = lambda: True
+    frame.Close()
+    wx_app.Yield()
+
+
+def test_frame_app_fallback_is_reused(monkeypatch):
+    from openfoam_case_studio.gui import frame as frame_module
+
+    class FakeApp:
+        pass
+
+    monkeypatch.setattr(frame_module, "_fallback_app", None)
+    monkeypatch.setattr(frame_module.wx, "GetApp", lambda: None)
+    monkeypatch.setattr(frame_module.wx, "App", FakeApp)
+    app = frame_module._ensure_wx_app()
+    assert isinstance(app, FakeApp)
+    assert frame_module._ensure_wx_app() is app

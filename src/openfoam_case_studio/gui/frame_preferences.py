@@ -48,6 +48,9 @@ class FramePreferencesMixin:
         self.welcome.set_language()
         self.welcome.set_recent(self._recent)
         self.details.set_language()
+        selected_diagnostic = self.diagnostics.selected()
+        if selected_diagnostic:
+            self.details.show_diagnostic(selected_diagnostic)
         self.workflow_pane.set_language()
         self.catalog_pane.set_language()
         self.diagnostics.set_language()

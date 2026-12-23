@@ -36,6 +36,7 @@ def test_cp1254_open_save_status_and_readonly(wx_app, tmp_path, monkeypatch):
     assert "LF" in frame.GetStatusBar().GetStatusText(1)
     editor.AddText("// güncellendi\n")
     frame.save_current()
+    assert "Saved" in frame.GetStatusBar().GetStatusText(0)
     assert not editor.GetModify()
     saved = path.read_bytes()
     assert saved.startswith(original)

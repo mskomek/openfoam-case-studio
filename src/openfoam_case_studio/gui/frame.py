@@ -23,6 +23,7 @@ from .details import RuleDetailsPane
 from .diagnostics import DiagnosticsPane
 from .editor import CaseEditor
 from .frame_documents import FrameDocumentsMixin
+from .frame_editing import FrameEditingMixin
 from .frame_insert import FrameInsertMixin
 from .frame_run import FrameRunMixin
 from .preferences import (read_catalog_preferences, read_preferences,
@@ -33,11 +34,26 @@ from .welcome import WelcomePanel
 from .workflow_pane import WorkflowPane
 
 
-class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin,
+_fallback_app = None
+
+
+def _ensure_wx_app():
+    """Keep an app available when the frame is embedded outside the CLI."""
+    global _fallback_app
+    app = wx.GetApp()
+    if app is None:
+        if _fallback_app is None:
+            _fallback_app = wx.App()
+        app = _fallback_app
+    return app
+
+
+class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixin, FrameInsertMixin,
                     FrameRunMixin, wx.Frame):
     """Main case editor with background scanning and local-only workflow writes."""
 
     def __init__(self, parent=None, initial_path: str | Path | None = None):
+        _ensure_wx_app()
         super().__init__(parent, title=i18n.text("app.title"), size=wx.Size(1280, 820))
         self.SetName(i18n.text("access.main_window"))
         self._aui = aui.AuiManager(self)
@@ -101,7 +117,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
                           .Caption(i18n.text("pane.details")).BestSize(self.FromDIP(wx.Size(320, 420))))
         self._aui.AddPane(self.workflow_pane, aui.AuiPaneInfo().Right().Position(1).Name("workflow")
                           .Caption(i18n.text("pane.workflow")).BestSize(self.FromDIP(wx.Size(500, 520)))
-                          .MinSize(self.FromDIP(wx.Size(500, 350))).Hide())
+                          .MinSize(self.FromDIP(wx.Size(390, 320))).Hide())
         self._aui.AddPane(self.catalog_pane, aui.AuiPaneInfo().Left().Position(2).Name("catalog")
                           .Caption(i18n.text("pane.catalog")).BestSize(self.FromDIP(wx.Size(350, 480))).Hide())
         self._aui.Update()
@@ -226,38 +242,6 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
     def _active_editor(self):
         page = self.notebook.GetCurrentPage()
         return page if isinstance(page, CaseEditor) else None
-
-    def find_text(self):
-        editor = self._active_editor()
-        if editor:
-            with wx.TextEntryDialog(self, i18n.text("dialog.find"), i18n.text("action.find")) as dialog:
-                if dialog.ShowModal() == wx.ID_OK:
-                    value = dialog.GetValue()
-                    position = editor.FindText(editor.GetCurrentPos(), editor.GetTextLength(), value)
-                    if position >= 0:
-                        editor.SetSelection(position, position + len(value))
-
-    def replace_text(self):
-        editor = self._active_editor()
-        if not editor:
-            return
-        with wx.TextEntryDialog(self, i18n.text("dialog.find"), i18n.text("action.replace")) as find:
-            if find.ShowModal() != wx.ID_OK:
-                return
-            old = find.GetValue()
-        with wx.TextEntryDialog(self, i18n.text("dialog.replace"), i18n.text("action.replace")) as replace:
-            if replace.ShowModal() == wx.ID_OK and old:
-                editor.SetText(editor.GetText().replace(old, replace.GetValue()))
-
-    def goto_line(self):
-        editor = self._active_editor()
-        if editor:
-            with wx.TextEntryDialog(self, i18n.text("dialog.goto"), i18n.text("action.goto")) as dialog:
-                if dialog.ShowModal() == wx.ID_OK:
-                    try:
-                        editor.goto_line(int(dialog.GetValue()))
-                    except ValueError:
-                        return
 
     def lint_current(self):
         editor = self._active_editor()

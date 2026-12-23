@@ -13,6 +13,7 @@ from openfoam_case_studio.core.studio.readiness import case_is_ready, case_readi
 from openfoam_case_studio.core.studio.starter_cases import (  # noqa: E402
     build_starter_case, default_patches, parse_mesh_patches,
 )
+from openfoam_case_studio.gui import i18n  # noqa: E402
 from openfoam_case_studio.gui.frame import OpenFoamFrame  # noqa: E402
 
 
@@ -68,6 +69,10 @@ def test_ho3_starter_case_writes_every_required_file_and_patch():
     }
     patches = parse_mesh_patches(files["system/blockMeshDict"])
     assert len(patches) == 3
+    block_mesh = files["system/blockMeshDict"]
+    assert "FoamFile\n{" in block_mesh
+    assert "boundary\n(\n" in block_mesh and "inlet\n    {" in block_mesh
+    assert "faces\n        (\n            (0 4 7 3)" in block_mesh
     for name in ("U", "p", "k", "epsilon"):
         assert all(f"    {patch.name}\n    {{" in files[f"0/{name}"] for patch in patches)
 
@@ -83,9 +88,9 @@ def test_ho2_ho3_gui_step_status_and_starter_case_loader(wx_app, tmp_path, monke
     frame.open_case(case)
     frame.show_workflow()
     pane = frame.workflow_pane
-    assert "missing" in pane.steps.GetStrings()[6]
-    assert "warning" in pane.steps.GetStrings()[0]
-    assert "warning" in pane.steps.GetStrings()[4]
+    assert i18n.text("workflow.status.empty") in pane.steps.GetStrings()[6]
+    assert i18n.text("workflow.status.warning") in pane.steps.GetStrings()[0]
+    assert i18n.text("workflow.status.warning") in pane.steps.GetStrings()[4]
     pane.load_starter_case(None)
     assert frames and "simpleFoam" in frames[-1]
     assert case_is_ready(case, edition="esi", release="v2312")
@@ -96,6 +101,38 @@ def test_ho2_ho3_gui_step_status_and_starter_case_loader(wx_app, tmp_path, monke
     assert all("ready" in label for label in pane.steps.GetStrings())
     evidence = Path(__file__).resolve().parents[1] / "src/openfoam_case_studio/data/version_evidence.json"
     assert json.loads(evidence.read_text(encoding="utf-8"))["accessed_utc"] == "2026-12-23"
+    frame._confirm_discard_changes = lambda: True
+    frame.Close()
+    wx_app.Yield()
+
+
+def test_round7_empty_case_to_runnable_then_edit_existing_file(wx_app, tmp_path, monkeypatch):
+    import openfoam_case_studio.gui.workflow_pane as workflow_pane
+
+    case = _empty_case(tmp_path)
+    frame = OpenFoamFrame()
+    frame.Show()
+    monkeypatch.setattr(workflow_pane.wx, "MessageBox", lambda *_a, **_k: wx.YES)
+    frame.open_case(case)
+    frame.show_workflow()
+    pane = frame.workflow_pane
+    pane.load_starter_case(None)
+    assert case_is_ready(case, edition="esi", release="v2312")
+
+    field = case / "0" / "U"
+    field.write_text(field.read_text(encoding="utf-8").replace(
+        "boundaryField\n{", "boundaryField\n{\n    // keep reviewer note"), encoding="utf-8")
+    pane.steps.SetSelection(2)
+    pane._select_step(None)
+    assert pane.form_controls["form.velocity"].GetValue() == "(1 0 0)"
+    pane.form_controls["form.velocity"].SetValue("(4 0 0)")
+    pane._apply_form(None)
+    pane.build_preview()
+    pane.apply_changes(None)
+    saved = field.read_text(encoding="utf-8")
+    assert "// keep reviewer note" in saved
+    assert "outlet" in saved and "walls" in saved
+    assert "value uniform (4 0 0);" in saved
     frame._confirm_discard_changes = lambda: True
     frame.Close()
     wx_app.Yield()
