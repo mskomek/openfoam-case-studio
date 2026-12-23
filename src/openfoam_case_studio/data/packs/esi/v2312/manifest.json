@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "pack_id": "esi.v2312",
+  "edition": "esi",
+  "release": "v2312",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "02228e2a2f89bb6fb3b6cae6e84ac48d7d222443665e1ade23b36b29318f6cc2"
+  },
+  "entry_count": 8,
+  "provenance": [
+    {
+      "source_id": "esi-v2312-download",
+      "url": "https://dl.openfoam.com/source/v2312/",
+      "locator": "OpenFOAM-v2312 source release directory",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Official ESI OpenFOAM v2312 source archive directory (release identity only)."
+    }
+  ]
+}

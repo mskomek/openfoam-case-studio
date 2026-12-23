@@ -1,0 +1,154 @@
+[
+  {
+    "entry_id": "esi.v2312.utility.blockMesh",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "blockMesh",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Mesh",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.checkMesh",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "checkMesh",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Mesh",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.decomposePar",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "decomposePar",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Parallel",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.splitMeshRegions",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "splitMeshRegions",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Mesh",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.solver.icoFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "icoFoam",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Solver",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.solver.chtMultiRegionSimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "chtMultiRegionSimpleFoam",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Solver",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.reconstructPar",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "reconstructPar",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Parallel",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.postProcess",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "postProcess",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Postprocessing",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  }
+]

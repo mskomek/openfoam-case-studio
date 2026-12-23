@@ -1,14 +1,14 @@
 # Wave durum defteri (OpenFOAM Case Studio)
 
-Başlangıç referansı `main` HEAD `1d0bea8`; çalışma HEAD'i `e78c108` (wave paketi). R1 (HY4 Flash) W00–W02'yi yerel worktree'de uyguladı; kanıt `reports/case-builder/W00..W02/`. Son tam test: 168 passed (159 baseline + 9 yeni), Ruff temiz. Commit, loop kapısı yeşil olduktan sonra loop betiği tarafından alınır.
+Başlangıç referansı `main` HEAD `1d0bea8`; çalışma HEAD'i `5672684` (R1 sonrası). R1 (HY4 Flash) W00–W02'yi, R2 (HY4 Flash) W03–W04'ü yerel worktree'de uyguladı; kanıt `reports/case-builder/W00..W04/`. R1 son tam test: 168 passed (159 baseline + 9 yeni), Ruff temiz. Commit, loop kapısı yeşil olduktan sonra loop betiği tarafından alınır.
 
 | Wave | Görev | Başlangıç bağımlılığı | Durum |
 |---|---|---|---|
 | W00 | Baseline, kapsam ve araç hazırlığı | Yok | PASS — reports/case-builder/W00/ |
 | W01 | New Case / New Dictionary ve güvenli belge yaşam döngüsü | W00 yerel baseline | PASS — reports/case-builder/W01/ |
 | W02 | Project Tree ve Command/Dictionary Browser context menu | W00 | PASS — reports/case-builder/W02/ |
-| W03 | OpenFOAM Registry v2 şeması (ESI/Foundation) ve migration | W00 | NOT_STARTED |
-| W04 | Sözlük, CLI ve Allrun render motoru | W03 | NOT_STARTED |
+| W03 | OpenFOAM Registry v2 şeması (ESI/Foundation) ve migration | W00 | PASS — reports/case-builder/W03/ |
+| W04 | Sözlük, CLI ve Allrun render motoru | W03 | PASS — reports/case-builder/W04/ |
 | W05 | Insert Entry/Command ve Insert with Edit GUI | W01,W02,W03,W04 | NOT_STARTED |
 | W06 | ESI OpenFOAM v2312 ön-işleme ve ağ (mesh) envanteri | W03,W04; GUI W05 ile entegrasyon | NOT_STARTED |
 | W07 | ESI OpenFOAM v2312 çözücüler, fizik ve nümerik envanteri | W03,W04 | NOT_STARTED |

@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "pack_id": "foundation.12",
+  "edition": "foundation",
+  "release": "12",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "998cd2782a9e1bfa43210b22e8653cb0ee49f162e35506699722f17a188a1738"
+  },
+  "entry_count": 16,
+  "provenance": [
+    {
+      "source_id": "f12-file-format",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/basic-file-format",
+      "locator": "4.2 Basic input/output file format",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation OpenFOAM v12 header and syntax rules."
+    },
+    {
+      "source_id": "f12-controldict",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+      "locator": "4.4 Time and data input/output control",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation OpenFOAM v12 controlDict keywords, choices and documented defaults."
+    },
+    {
+      "source_id": "f12-running",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications",
+      "locator": "3.3 Running applications - foamRun -help",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation OpenFOAM v12 command-line invocation options."
+    },
+    {
+      "source_id": "f12-case-structure",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+      "locator": "4.1 File structure of OpenFOAM cases",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation OpenFOAM v12 case directory layout."
+    },
+    {
+      "source_id": "f12-pitzdaily",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+      "locator": "FoamFile header; Version: 12",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation OpenFOAM version 12 tutorial controlDict example."
+    }
+  ]
+}

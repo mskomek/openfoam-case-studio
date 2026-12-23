@@ -18,6 +18,7 @@ dev = ["pytest>=8.0", "ruff>=0.9"]
 
 [project.scripts]
 openfoam-case-studio-lint = "openfoam_case_studio.cli:main"
+openfoam-case-studio-registry = "openfoam_case_studio.core.registry_cli:main"
 
 [project.gui-scripts]
 openfoam-case-studio = "openfoam_case_studio.gui.app:main"
@@ -29,7 +30,13 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-openfoam_case_studio = ["data/*.json", "locales/*.json", "templates/*.json", "templates/*.tpl"]
+openfoam_case_studio = [
+    "data/*.json",
+    "data/packs/*/*/*.json",
+    "locales/*.json",
+    "templates/*.json",
+    "templates/*.tpl",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
