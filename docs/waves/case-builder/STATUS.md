@@ -14,9 +14,9 @@ Başlangıç referansı `main` HEAD `1d0bea8`; R2 sonrası çalışma HEAD'i `a3
 | W07 | ESI OpenFOAM v2312 çözücüler, fizik ve nümerik envanteri | W03,W04 | PASS — reports/case-builder/W07/ |
 | W08 | ESI OpenFOAM sürüm farkları (v2312, v2406, v2412, v2506) | W06,W07 | PASS (release-note kapsamı) — reports/case-builder/W08/ |
 | W09 | OpenFOAM Foundation sürümleri (11, 12, 13) ve dağıtım farkları | W03,W04 | PASS (incompressibleFluid starter) — reports/case-builder/W09/ |
-| W10 | Sınır koşulları (`0/` alanları ve duvar fonksiyonları) envanteri | W03,W04 | NOT_STARTED |
-| W11 | FunctionObjects ve son-işleme (`postProcess`) envanteri | W03,W04 | NOT_STARTED |
-| W12 | Paralel ayrıştırma, dinamik ağ, `fvOptions`/`fvModels` ve `Allrun` | W03,W04 | NOT_STARTED |
+| W10 | Sınır koşulları (`0/` alanları ve duvar fonksiyonları) envanteri | W03,W04 | PASS (documented ESI/Foundation BC contracts) — reports/case-builder/W10/ |
+| W11 | FunctionObjects ve son-işleme (`postProcess`) envanteri | W03,W04 | PASS (documented ESI/Foundation contracts) — reports/case-builder/W11/ |
+| W12 | Paralel ayrıştırma, dinamik ağ, `fvOptions`/`fvModels` ve `Allrun` | W03,W04 | PASS (documented contracts, safe Allrun) — reports/case-builder/W12/ |
 | W13 | OpenFOAM vaka iş akışı ontolojisi ve kullanım sırası motoru | W03,W06–W12 | NOT_STARTED |
 | W14 | Workflow / Dictionary Tree / A–Z ve dağıtım/sürüm filtre arayüzü | W02,W05,W13 | NOT_STARTED |
 | W15 | Çapraz dosya tutarlılığı ve parametre linter entegrasyonu | W04,W13 | NOT_STARTED |

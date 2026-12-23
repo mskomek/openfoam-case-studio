@@ -38,7 +38,7 @@ def _catalog():
 
 def test_w06_esi_v2312_pack_render_and_inventory():
     registry = load_registry()
-    assert len(registry.find(edition="esi", release="v2312")) == 48
+    assert len(registry.find(edition="esi", release="v2312")) == 72
     block = render_cli_command("esi", "v2312", "blockMesh", registry,
                                options={"-case": "demo", "-no-clean": None})
     assert block.text == "blockMesh -case demo -no-clean"

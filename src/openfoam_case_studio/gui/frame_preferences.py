@@ -53,14 +53,19 @@ class FramePreferencesMixin:
         self.diagnostics.set_language()
         if hasattr(self, "release_label"):
             self.release_label.SetLabel(i18n.text("label.release"))
+        shortcuts = getattr(self, "_tool_shortcuts", {})
         for ident, key in self._tool_items if hasattr(self, "_tool_items") else []:
+            shortcut = shortcuts.get(ident, "")
             tool = self.GetToolBar().FindById(ident)
-            tool.SetLabel(i18n.text(key))
-            tool.SetShortHelp(i18n.text(key))
-            tool.SetLongHelp(i18n.text(key))
+            label = i18n.text(key)
+            tip = f"{label} ({shortcut})" if shortcut else label
+            tool.SetLabel(label)
+            tool.SetShortHelp(tip)
+            tool.SetLongHelp(tip)
         if hasattr(self, "lint_button"):
             self.lint_button.SetLabel(i18n.text("toolbar.lint"))
         build_menus(self)
+        self._set_status_counts(self.diagnostics.counts())
         self._update_context(self._active_editor())
         self._aui.Update()
 
@@ -106,8 +111,7 @@ class FramePreferencesMixin:
         self.SetStatusText(i18n.text("status.cursor").format(line=line, column=column), 2)
 
     def _set_status_counts(self, counts):
-        self.SetStatusText(i18n.text("status.summary").format(
-            errors=counts["error"], warnings=counts["warning"], info=counts["info"]), 3)
+        self.SetStatusText(i18n.summary(counts), 3)
 
     def _set_status(self, message):
         self.SetStatusText(message, 0)

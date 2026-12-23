@@ -7,8 +7,10 @@
 #SBATCH --error=slurm-%j.err
 
 # Draft only. Review local cluster policy, module names, and account limits.
-# Uncomment a site-approved module load command after checking local documentation.
-# module load openfoam/v2312
+# TODO: set site values below after checking local cluster documentation:
+# #SBATCH --account=<SITE_ACCOUNT>
+# #SBATCH --partition=<SITE_PARTITION>
+# module load <SITE_APPROVED_OPENFOAM_MODULE>
 set -eo pipefail
 
 if [[ -z "${WM_PROJECT_DIR:-}" ]]; then

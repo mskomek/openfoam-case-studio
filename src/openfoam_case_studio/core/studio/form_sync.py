@@ -180,6 +180,10 @@ def load_form_values(index: int, text: str) -> dict[str, str]:
             match = re.search(pattern, text)
             if match:
                 values[key] = match.group(1)
+        if "form.ranks" in values and values["form.ranks"] == "1":
+            match = re.search(r"(?m)^mpirun\s+-np\s+(\d+)", text)
+            if match:
+                values["form.ranks"] = match.group(1)
     return values
 
 
@@ -250,7 +254,10 @@ def _replace_entry(index: int, text: str, key: str, new: str, loaded: dict[str, 
                 return "".join(lines)
             return text
         if key == "form.module":
-            return _sub_once(text, r"(?m)^(module load\s+)\S+", rf"\g<1>{new or 'none'}")
+            if not new:
+                return re.sub(r"(?m)^module load\s+\S+\s*$",
+                              "# TODO: module load <SITE_APPROVED_OPENFOAM_MODULE>", text)
+            return _sub_once(text, r"(?m)^(module load\s+)\S+", rf"\g<1>{_lit(new)}")
         if key == "form.ranks":
             text = _sub_once(text, r"(?m)^(# ranks:\s*)\d+", rf"\g<1>{_lit(new)}")
             return _sub_once(text, r"(?m)^(mpirun -np\s+)\d+", rf"\g<1>{_lit(new)}")

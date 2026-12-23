@@ -23,7 +23,7 @@ from .diagnostics import DiagnosticsPane
 from .editor import CaseEditor
 from .frame_documents import FrameDocumentsMixin
 from .frame_insert import FrameInsertMixin
-from .job_dialog import JobScriptDialog
+from .frame_run import FrameRunMixin
 from .preferences import read_preferences, write_preferences
 from .project_tree import CaseTree
 from .reports import allowed_documentation_url
@@ -31,7 +31,8 @@ from .welcome import WelcomePanel
 from .workflow_pane import WorkflowPane
 
 
-class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin, wx.Frame):
+class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin,
+                    FrameRunMixin, wx.Frame):
     """Main case editor with background scanning and local-only workflow writes."""
 
     def __init__(self, parent=None, initial_path: str | Path | None = None):
@@ -68,7 +69,8 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
         self.center_book = wx.Simplebook(self.center)
         self.welcome = WelcomePanel(self.center_book, self._open_file_dialog,
                                     self._open_case_dialog, self.show_workflow,
-                                    self.open_recent)
+                                    self.open_recent, self.new_case, self.new_dictionary,
+                                    self._remove_recent)
         self.notebook = aui.AuiNotebook(
             self.center_book, style=aui.AUI_NB_DEFAULT_STYLE | aui.AUI_NB_CLOSE_ON_ACTIVE_TAB)
         self.notebook.SetName(i18n.text("access.editor"))
@@ -269,8 +271,9 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
             self._open_case_dialog()
             return
         root = self._root
+        release = self.active_release()
         self._start_work(lambda cancel, progress: lint_case(
-            root, release=self.release_choice.GetValue(), cancel_event=cancel,
+            root, release=release, cancel_event=cancel,
             progress_callback=progress).diagnostics)
 
     def _start_work(self, operation):
@@ -375,6 +378,11 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
         self.welcome.set_recent(self._recent)
         self._refresh_recent_menu()
 
+    def _remove_recent(self, raw):
+        self._recent = [item for item in self._recent if item != str(raw)]
+        self.welcome.set_recent(self._recent)
+        self._refresh_recent_menu()
+
     def _refresh_recent_menu(self):
         if not hasattr(self, "recent_menu"):
             return
@@ -421,12 +429,3 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin
         self._catalog_commands = list(commands)
         self.catalog_pane.set_commands(self._catalog_commands)
         self.toggle_pane("catalog", True)
-
-    def generate_job_script(self):
-        if self._root is None:
-            self._open_case_dialog()
-            return
-        dialog = JobScriptDialog(self, self._root)
-        dialog.ShowModal()
-        dialog.Destroy()
-

@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .case_io import MAX_CASE_FILES, discover_case_files, read_dictionary
+from .cluster_paths import path_warnings
 from .openfoam_core import FIELD_DIMS, lex, parse_text
 from .version_facts import (
     ESI_ORDER, FOUNDATION_ORDER, distribution_conflicts,
@@ -166,6 +167,10 @@ def lint_text(text: str, file_name: str = "", options=None,
             result.diagnostics.append(_diag(
                 "OF-SEC-001", "Include path escapes the case directory.", result.file,
                 text.count("\n", 0, match.start()) + 1, fix="Use a relative include within the case."))
+    for warning in path_warnings(text):
+        result.diagnostics.append(_diag(
+            "OF-SEC-001", warning, result.file, 1, "warning",
+            fix="Use relative, ASCII paths without spaces inside the case folder."))
 
     name = Path(result.file).name
     entries = parsed.entries

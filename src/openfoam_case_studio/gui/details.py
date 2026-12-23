@@ -43,16 +43,29 @@ class RuleDetailsPane(wx.Panel):
         self.copy_button.Bind(wx.EVT_BUTTON, self.copy_fix)
         self.apply_button.Bind(wx.EVT_BUTTON, self._apply_selected_fix)
         self.docs_button.Bind(wx.EVT_BUTTON, self._open_selected_docs)
+        self.Bind(wx.EVT_SIZE, self._on_resize)
         self.show_summary({"error": 0, "warning": 0, "info": 0}, "")
+
+    def _wrap_width(self) -> int:
+        return max(self.FromDIP(180), self.GetClientSize().width - self.FromDIP(24))
+
+    def _on_resize(self, event):
+        width = self._wrap_width()
+        for control in (self.placeholder, self.badge, self.rule, self.title,
+                        self.message, self.explanation):
+            if control.GetLabel():
+                control.Wrap(width)
+        self.Layout()
+        event.Skip()
 
     def show_summary(self, counts, context):
         self._diagnostic = None
         self.card.Hide()
         self.placeholder.SetLabel(
-            f"{context}\n\n{i18n.text('details.file_summary').format(**counts)}"
+            f"{context}\n\n{i18n.summary(counts, prefix='details')}"
             f"\n\n{i18n.text('details.select_hint')}"
         )
-        self.placeholder.Wrap(max(self.FromDIP(180), self.GetClientSize().width - self.FromDIP(24)))
+        self.placeholder.Wrap(self._wrap_width())
         self.placeholder.Show()
         self.copy_button.Disable()
         self.apply_button.Disable()
@@ -74,15 +87,25 @@ class RuleDetailsPane(wx.Panel):
         self.badge.SetLabel(i18n.text(f"severity.{severity}"))
         self.badge.SetForegroundColour(_severity_colour(severity))
         self.rule.SetLabel(str(code))
-        title = getattr(item, "source_title", "") or getattr(item, "title", "")
-        self.title.SetLabel(str(title or message.split(".", 1)[0] or code))
+        title = str(getattr(item, "source_title", "") or getattr(item, "title", "")
+                    or message.split(".", 1)[0] or code)
+        # O8: avoid showing the same wording twice as title and message.
+        def _plain(text: str) -> str:
+            return " ".join(text.strip(" .!?:").lower().split())
+        self.title.SetLabel("" if _plain(title) == _plain(message) else title)
         self.message.SetLabel(message)
         self.explanation.SetLabel(getattr(item, "explanation", "") or message)
-        self.fix.ChangeValue(getattr(item, "suggested_fix", "") or "")
+        fix_text = getattr(item, "suggested_fix", "") or ""
+        self.fix.ChangeValue(fix_text)
+        self.fix.SetMinSize(wx.Size(-1, self.FromDIP(56)))
+        self.fix.SetMaxSize(wx.Size(-1, self.FromDIP(180)))
         for control in (self.badge, self.rule, self.title, self.message, self.explanation):
-            control.Wrap(max(self.FromDIP(180), self.GetClientSize().width - self.FromDIP(24)))
-        self.copy_button.Enable(bool(self.fix.GetValue()))
+            control.Wrap(self._wrap_width())
+        self.copy_button.Enable(bool(fix_text))
         self.apply_button.Enable(bool(getattr(item, "safe_fix", None)))
+        self.apply_button.SetToolTip(wx.ToolTip(
+            i18n.text("details.fix_disabled") if not getattr(item, "safe_fix", None)
+            else i18n.text("button.apply_fix")))
         self.docs_button.Enable(bool(allowed_documentation_url(source)))
         for control in (self.badge, self.rule, self.title, self.message, self.explanation):
             control.InvalidateBestSize()

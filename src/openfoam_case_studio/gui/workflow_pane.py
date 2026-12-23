@@ -10,13 +10,12 @@ import wx
 from openfoam_case_studio.core.case_io import (
     read_text_info, safe_relative_path, write_case_file,
 )
-from openfoam_case_studio.core.job_script import generate_script
 from openfoam_case_studio.core.openfoam_core.safe_patch import sha256_bytes
-from openfoam_case_studio.core.openfoam_v2312.jobs import JobDraft
+from openfoam_case_studio.core.studio.run_prep import build_allrun, validate_module
 from openfoam_case_studio.core.studio.form_sync import (
     FORM_FIELDS, STEPS, apply_form_values, load_form_values,
 )
-from openfoam_case_studio.core.studio.patch_plan import PatchOp, PatchPlan, apply, preview
+from openfoam_case_studio.core.studio.patch_plan import PatchPlan, preview
 from openfoam_case_studio.core.studio.readiness import case_readiness
 from openfoam_case_studio.core.studio.starter_cases import (
     build_starter_case, default_patches, parse_mesh_patches, sync_field_patches,
@@ -25,12 +24,13 @@ from openfoam_case_studio.core.studio.starter_cases import (
 from openfoam_case_studio.core.text_encoding import encode_text
 from openfoam_case_studio.core.version_facts import SUPPORTED, solver_spec
 from . import i18n
+from .workflow_batch import WorkflowBatchMixin
 
 _STARTER = build_starter_case("simpleFoam")
 STEP_CONTENT = tuple(_STARTER[relative] for _key, relative in STEPS)
 
 
-class WorkflowPane(wx.Panel):
+class WorkflowPane(WorkflowBatchMixin, wx.Panel):
     def __init__(self, parent, case_root: str | Path | None = None):
         super().__init__(parent)
         self.case_root = Path(case_root).resolve() if case_root else None
@@ -38,6 +38,7 @@ class WorkflowPane(wx.Panel):
         self._original: bytes | None = None
         self._encoding, self._eol = "utf-8", "LF"
         self._plan: PatchPlan | None = None
+        self._step_content = lambda index: STEP_CONTENT[index]
         self._readiness = {}
         self._mesh_patches: list | None = None
         self.steps = wx.ListBox(self)
@@ -58,7 +59,9 @@ class WorkflowPane(wx.Panel):
         self.content = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_DONTWRAP)
         self.preview_text = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_DONTWRAP)
         self.preview_button = wx.Button(self, label=i18n.text("button.preview"))
+        self.preview_all_button = wx.Button(self, label=i18n.text("button.preview_all"))
         self.apply_button = wx.Button(self, label=i18n.text("button.apply"))
+        self.apply_all_button = wx.Button(self, label=i18n.text("button.apply_all"))
         self._labels = []
         self.path_label = wx.StaticText(self, label=i18n.text("workflow.path"))
         self._labels.append((self.path_label, "workflow.path"))
@@ -83,7 +86,9 @@ class WorkflowPane(wx.Panel):
             right.Add(control, 1, wx.EXPAND | wx.ALL, self.FromDIP(5))
         buttons = wx.BoxSizer(wx.HORIZONTAL)
         buttons.Add(self.preview_button, 0, wx.RIGHT, self.FromDIP(6))
-        buttons.Add(self.apply_button)
+        buttons.Add(self.preview_all_button, 0, wx.RIGHT, self.FromDIP(6))
+        buttons.Add(self.apply_button, 0, wx.RIGHT, self.FromDIP(6))
+        buttons.Add(self.apply_all_button, 0)
         right.Add(buttons, 0, wx.ALIGN_RIGHT | wx.ALL, self.FromDIP(5))
         root = wx.BoxSizer(wx.HORIZONTAL)
         root.Add(left, 0, wx.EXPAND)
@@ -93,7 +98,11 @@ class WorkflowPane(wx.Panel):
         self.apply_fields_button.Bind(wx.EVT_BUTTON, self._apply_form)
         self.starter_button.Bind(wx.EVT_BUTTON, self.load_starter_case)
         self.preview_button.Bind(wx.EVT_BUTTON, self.build_preview)
+        self.preview_all_button.Bind(wx.EVT_BUTTON, self.preview_all)
         self.apply_button.Bind(wx.EVT_BUTTON, self.apply_changes)
+        self.apply_all_button.Bind(wx.EVT_BUTTON, self.apply_all)
+        self.apply_button.Enable(False)
+        self.apply_button.SetToolTip(wx.ToolTip(i18n.text("workflow.apply_disabled")))
         self.set_language()
         self.set_case(self.case_root)
 
@@ -144,7 +153,10 @@ class WorkflowPane(wx.Panel):
             label.SetLabel(i18n.text(key))
         self._fill_steps()
         self.preview_button.SetLabel(i18n.text("button.preview"))
+        self.preview_all_button.SetLabel(i18n.text("button.preview_all"))
         self.apply_button.SetLabel(i18n.text("button.apply"))
+        self.apply_all_button.SetLabel(i18n.text("button.apply_all"))
+        self.apply_button.SetToolTip(wx.ToolTip(i18n.text("workflow.apply_disabled")))
         self.apply_fields_button.SetLabel(i18n.text("button.use_fields"))
         self.starter_button.SetLabel(i18n.text("button.load_starter"))
         for label, key in self.form_labels:
@@ -162,10 +174,12 @@ class WorkflowPane(wx.Panel):
         self._show_hint()
 
     def _fill_steps(self):
+        icons = {"ok": "[OK]", "warning": "[!]", "empty": "[ ]"}
         labels = []
         for key, relative in STEPS:
             state = self._step_state(relative)
-            labels.append(f"{i18n.text(key)}  ·  {i18n.text('workflow.status.' + state)}")
+            status = f"{icons[state]} {i18n.text('workflow.status.' + state)}"
+            labels.append(f"{i18n.text(key)}  ·  {status}")
         self.steps.Set(labels)
 
     def _step_state(self, relative: str) -> str:
@@ -231,6 +245,8 @@ class WorkflowPane(wx.Panel):
         for key, _default in FORM_FIELDS[index]:
             label = wx.StaticText(self.form_panel, label=i18n.text(key))
             control = wx.TextCtrl(self.form_panel, value=values[key])
+            if any(token in key for token in ("length", "cells", "ranks", "time", "viscosity", "velocity")):
+                control.Bind(wx.EVT_TEXT, self._validate_numeric)
             self.form_sizer.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
             self.form_sizer.Add(control, 1, wx.EXPAND)
             self.form_labels.append((label, key))
@@ -238,11 +254,29 @@ class WorkflowPane(wx.Panel):
         self.form_panel.Layout()
         self.Layout()
 
+    def _validate_numeric(self, event=None):
+        """O5: inline feedback for numeric form entries while typing."""
+        control = event.GetEventObject() if event else None
+        if control is None:
+            return
+        value = control.GetValue().strip()
+        label = next((key for key, item in self.form_controls.items() if item is control), "")
+        positive = not any(token in label for token in ("velocity", "viscosity"))
+        number = r"\d+(?:\.\d+)" if positive else r"-?\d+(?:\.\d+)?"
+        suffix = r"(?:\s+" + number + r"){0,2}" if "velocity" in label else ""
+        ok = bool(re.fullmatch(number + suffix, value))
+        control.SetBackgroundColour(wx.NullColour if ok else wx.Colour(255, 235, 235))
+        control.Refresh()
+        self.hint.SetLabel("" if ok else i18n.text("workflow.invalid_number"))
+        event.Skip()
+
     def _apply_form(self, _event=None):
         values = {key: control.GetValue().strip() for key, control in self.form_controls.items()}
         index = self.steps.GetSelection()
         base = self._content_base()
-        if base:
+        if index == 6:
+            content = self._new_step_content(index, values)
+        elif base:
             content = apply_form_values(index, base, values, load_form_values(index, base))
         else:
             content = self._new_step_content(index, values)
@@ -287,15 +321,14 @@ class WorkflowPane(wx.Panel):
 
     def _new_step_content(self, index, values):
         if index == 6:
+            edition, release = self._context()
             try:
-                draft = JobDraft(self.case_root.name if self.case_root else "case",
-                                 values["form.solver"], values["form.module"],
-                                 int(values["form.ranks"]), int(values["form.walltime_min"]))
-                content = generate_script(draft).content
+                return build_allrun(edition, release, values["form.solver"],
+                                    int(values["form.ranks"]),
+                                    module=validate_module(values["form.module"]))
             except (ValueError, TypeError) as exc:
                 wx.MessageBox(str(exc), i18n.text("workflow.title"), wx.OK | wx.ICON_WARNING, self)
                 return ""
-            return content
         # Steps 0-5 start from the complete, self-consistent v2312 starter case
         # and patch only the edited form entries (HO1).
         base = STEP_CONTENT[index]
@@ -330,27 +363,21 @@ class WorkflowPane(wx.Panel):
         self.refresh_status()
 
     def build_preview(self, _event=None):
+        """O3 step 2 / HO7: preview the current step and enable Apply."""
         if self.case_root is None:
             return
-        relative = self.path.GetValue().strip()
-        safe = safe_relative_path(relative)
-        target = self.case_root / safe
-        self._original = None
-        self._encoding, self._eol = "utf-8", "LF"
-        if target.is_file() and not target.is_symlink():
-            info = read_text_info(target)
-            self._original = target.read_bytes()
-            self._encoding, self._eol = info.encoding, info.eol
-        new_bytes = encode_text(self.content.GetValue(), self._encoding, self._eol)
-        action = "replace" if self._original is not None else "create"
-        op = PatchOp(node_id=STEPS[self.steps.GetSelection()][0], tool="Case Studio form",
-                     relpath=relative, action=action, new_bytes=new_bytes,
-                     expected_sha256=sha256_bytes(self._original) if self._original is not None else None)
+        index = self.steps.GetSelection()
+        op, original, relative = self._patch_for(index, self.content.GetValue())
         self._plan = PatchPlan(node_order=[op.node_id], ops=[op])
-        originals = {relative: self._original} if self._original is not None else {}
-        self.preview_text.SetValue(preview(self._plan, originals))
+        originals = {relative: original} if original is not None else {}
+        self.preview_text.SetValue(
+            self._warnings_text(self.content.GetValue(), relative)
+            + preview(self._plan, originals))
+        self.apply_button.Enable(True)
+        self.apply_button.SetToolTip(wx.ToolTip(i18n.text("button.apply")))
 
     def apply_changes(self, _event=None):
+        """HO7: one confirmation, then status-bar report (no second dialog)."""
         if self._plan is None:
             self.build_preview()
         if self.case_root is None or self._plan is None:
@@ -359,12 +386,6 @@ class WorkflowPane(wx.Panel):
                                wx.YES_NO | wx.ICON_QUESTION, self)
         if answer != wx.YES:
             return
-        relative = self.path.GetValue().strip()
-        current = {relative: self._original} if self._original is not None else {}
-        changed = apply(self._plan, current)
-        write_case_file(self.case_root, relative, changed[relative],
-                        overwrite=self._original is not None,
-                        expected_sha256=sha256_bytes(self._original) if self._original is not None else None)
-        wx.MessageBox(i18n.text("message.saved"), i18n.text("app.title"),
-                      wx.OK | wx.ICON_INFORMATION, self)
+        current = {self._plan.ops[0].relpath: self._original} if self._original is not None else {}
+        self._write_plan(self._plan, current)
         self.set_case(self.case_root)

@@ -68,9 +68,12 @@ def test_jobs_zero_ranks_rejected():
 def test_jobs_auto_submit_rejected():
     draft = jobs.JobDraft(case_path='cases/cavity', solver='simpleFoam', module='m', ranks=1, walltime_min=10, submit=True)
     assert jobs.validate_draft(draft)
-def test_jobs_empty_module_rejected():
+def test_jobs_empty_module_allowed():
+    # HO6: an empty environment module is valid; the site module stays a marked placeholder.
     draft = jobs.JobDraft(case_path='cases/cavity', solver='simpleFoam', module='', ranks=1, walltime_min=10)
-    assert jobs.validate_draft(draft)
+    assert jobs.validate_draft(draft) == ()
+    local_path = jobs.JobDraft(case_path='C:/local/case', solver='simpleFoam', module='', ranks=1, walltime_min=10)
+    assert jobs.validate_draft(local_path)
 def test_jobs_round_trip():
     draft = jobs.JobDraft(case_path='cases/cavity', solver='icoFoam', module='m', ranks=2, walltime_min=30)
     assert jobs.JobDraft.from_dict(draft.to_dict()) == draft

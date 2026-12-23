@@ -10,7 +10,7 @@ from . import i18n
 from .details import _severity_colour
 from .reports import to_json, to_markdown, to_sarif
 
-WIDTHS = (82, 180, 170, 62, 420)
+WIDTHS = (82, 180, 150, 62, 520)
 
 
 class DiagnosticsPane(wx.Panel):
@@ -53,6 +53,9 @@ class DiagnosticsPane(wx.Panel):
         self.list.Bind(wx.EVT_LIST_COL_CLICK, self._sort)
         self.list.Bind(wx.EVT_LIST_COL_END_DRAG, self._save_widths)
         self.list.Bind(wx.EVT_CONTEXT_MENU, self._context)
+        self.list.Bind(wx.EVT_KEY_DOWN, self._on_key)
+        self.list.Bind(wx.EVT_MOTION, self._on_motion)
+        self.Bind(wx.EVT_SIZE, self._fit_message_column)
         self._set_columns()
         self.set_language()
         self._load_widths()
@@ -119,8 +122,7 @@ class DiagnosticsPane(wx.Panel):
                 self.list.SetItem(index, column, value)
             self.list.SetItemTextColour(index, _severity_colour(item.severity))
         counts = self.counts()
-        self.summary.SetLabel(i18n.text("status.summary").format(
-            errors=counts["error"], warnings=counts["warning"], info=counts["info"]))
+        self.summary.SetLabel(i18n.summary(counts))
         self.empty_state.Show(not self._visible)
         self.list.Show(bool(self._visible))
         self.Layout()
@@ -128,6 +130,49 @@ class DiagnosticsPane(wx.Panel):
     def selected(self):
         index = self.list.GetFirstSelected()
         return self._visible[index] if index != -1 and index < len(self._visible) else None
+
+    def _fit_message_column(self, event):
+        """G4: give Message the remaining width while keeping user-set column widths."""
+        count = self.list.GetColumnCount()
+        if count == 5:
+            used = sum(self.list.GetColumnWidth(index) for index in range(4))
+            target = max(self.FromDIP(220), self.list.GetClientSize().width - used)
+            if target != self.list.GetColumnWidth(4):
+                self.list.SetColumnWidth(4, target)
+        event.Skip()
+
+    def _on_key(self, event):
+        """G5: F8 / Shift+F8 move between diagnostics."""
+        if not self._visible:
+            event.Skip()
+            return
+        key = event.GetKeyCode()
+        if key == wx.WXK_F8 and not event.HasModifiers():
+            current = self.list.GetFirstSelected()
+            next_row = (current + 1) % len(self._visible)
+            self.list.Select(next_row)
+            self.list.EnsureVisible(next_row)
+            self.on_activate(self._visible[next_row], False)
+        elif key == wx.WXK_F8 and event.ShiftDown():
+            current = self.list.GetFirstSelected()
+            prev_row = (current - 1) % len(self._visible)
+            self.list.Select(prev_row)
+            self.list.EnsureVisible(prev_row)
+            self.on_activate(self._visible[prev_row], False)
+        else:
+            event.Skip()
+
+    def _on_motion(self, event):
+        """G4: full text tooltip for truncated Rule/Message cells."""
+        row, column = self.list.HitTest(event.GetPosition())
+        if 0 <= row < len(self._visible) and 0 <= column < 5:
+            item = self._visible[row]
+            texts = (i18n.text(f"severity.{item.severity}"), Path(item.file).name,
+                     item.rule_id, str(item.line), item.message)
+            self.list.SetToolTip(wx.ToolTip(texts[column]))
+        else:
+            self.list.SetToolTip(None)
+        event.Skip()
 
     def _sort(self, event):
         column = event.GetColumn()

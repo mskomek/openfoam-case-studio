@@ -23,12 +23,12 @@ def validate_draft(draft):
     else:
         if chr(92) in draft.case_path:
             errors.append('case path must use forward slashes')
-        if '..' in draft.case_path.split('/'):
+        if '..' in draft.case_path.split('/') or draft.case_path.startswith('/'):
             errors.append('case path escapes workspace')
+        if len(draft.case_path) >= 2 and draft.case_path[1] == ':':
+            errors.append('case path must be relative, not a local drive path')
     if draft.solver not in KNOWN_SOLVERS:
         errors.append('unknown solver: ' + draft.solver)
-    if not draft.module:
-        errors.append('empty environment module')
     if draft.ranks < 1:
         errors.append('job needs at least 1 rank')
     if draft.walltime_min <= 0:

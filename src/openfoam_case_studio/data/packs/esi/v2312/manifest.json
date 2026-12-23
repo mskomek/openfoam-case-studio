@@ -5,9 +5,9 @@
   "release": "v2312",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "20da4e284ff7ec521ff7c084eaeace27ad204ad6456546153d894c300b44dabb"
+    "entries.json": "8f6977e5c88bc00abb382e7705c013e6a03d29ba994b32af3754367799e95dd6"
   },
-  "entry_count": 48,
+  "entry_count": 72,
   "provenance": [
     {
       "source_id": "doc-2312-blockmesh",
@@ -305,6 +305,231 @@
       "edition": "esi",
       "release": "v2312",
       "summary": "Exact-version tutorial transportProperties sets transportModel Newtonian and nu 1e-05."
+    },
+    {
+      "source_id": "w10-bc-index",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/",
+      "locator": "Usage; categories",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Patch-wise boundaryField assignment and BC categories."
+    },
+    {
+      "source_id": "w10-bc-fixedvalue",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/general/fixedValue/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Dirichlet fixedValue requires a value entry."
+    },
+    {
+      "source_id": "w10-bc-zerogradient",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/general/zeroGradient/",
+      "locator": "Usage; Properties",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Neumann zero gradient applies to all variable types."
+    },
+    {
+      "source_id": "w10-bc-noslip",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/noSlip/",
+      "locator": "Description; Field file",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Wall velocity fixed to zero; type is the only field-file key."
+    },
+    {
+      "source_id": "w10-bc-slip",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/slip/",
+      "locator": "Description; Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Wall slip condition with zero normal velocity."
+    },
+    {
+      "source_id": "w10-bc-pinletoutletvel",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/outlet/pressureInletOutletVelocity/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Velocity outlet condition with tangentialVelocity, value and optional phi."
+    },
+    {
+      "source_id": "w10-bc-totalpressure",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inletOutlet/totalPressure/",
+      "locator": "Description; Field file table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Total pressure sets static pressure from p0 with conditional compressible entries."
+    },
+    {
+      "source_id": "w10-bc-fixedflux",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inlet/fixedFluxPressure/",
+      "locator": "Description; Field file",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Pressure gradient adjusted to match the specified boundary flux."
+    },
+    {
+      "source_id": "w10-bc-kqr",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/kqRWallFunction/",
+      "locator": "Field file",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "k/q/R wall function inherits zeroGradient."
+    },
+    {
+      "source_id": "w10-bc-epsilonwf",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/epsilonWallFunction/",
+      "locator": "Field file table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "epsilon wall function with optional lowReCorrection default false."
+    },
+    {
+      "source_id": "w10-bc-nutk",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/nutkWallFunction/",
+      "locator": "Field file",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "k-based turbulence viscosity wall function."
+    },
+    {
+      "source_id": "w10-bc-symmetry",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/constraint/symmetryPlane/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Symmetry plane constraint."
+    },
+    {
+      "source_id": "w10-bc-empty",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/constraint/empty/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Empty constraint for pseudo-1D/2D cases."
+    },
+    {
+      "source_id": "w10-bc-combinations",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/common-combinations/",
+      "locator": "Incompressible; Return flow options",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Documented inlet/outlet pairings and stability notes."
+    },
+    {
+      "source_id": "w11-postprocess",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/utilities/postProcess/",
+      "locator": "Usage; Synopsis; Command line",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "postProcess runs controlDict functions or -func/-funcs function objects on time directories."
+    },
+    {
+      "source_id": "w11-forces",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/forces/forces/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "forces requires type, libs libforces.so and patches."
+    },
+    {
+      "source_id": "w11-forcecoeffs",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/forces/forceCoeffs/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "forceCoeffs requires type, libs libforces.so and patches; optional reference values."
+    },
+    {
+      "source_id": "w11-fieldaverage",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/fieldAverage/",
+      "locator": "Usage table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "fieldAverage requires type, libs fieldFunctionObjects and fields subdicts."
+    },
+    {
+      "source_id": "w11-wallstress",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/wallShearStress/",
+      "locator": "Usage table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "wallShearStress requires type and libs; patches defaults to all wall patches."
+    },
+    {
+      "source_id": "w11-yplus",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/yPlus/",
+      "locator": "Usage table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "yPlus requires type and libs fieldFunctionObjects."
+    },
+    {
+      "source_id": "w12-parallel",
+      "url": "https://doc.openfoam.com/2312/tools/parallel/",
+      "locator": "The decomposeParDict; Utilities",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "numberOfSubdomains mandatory; method list includes none, manual, simple, hierarchical, kahip, metis, scotch, structured, multiLevel."
+    },
+    {
+      "source_id": "w12-redistribute",
+      "url": "https://doc.openfoam.com/2312/tools/parallel/redistributePar/",
+      "locator": "Overview; Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "redistributePar repartitions in parallel with documented -decompose/-reconstruct/-decomposeParDict options."
+    },
+    {
+      "source_id": "w12-dynamicmesh",
+      "url": "https://doc.openfoam.com/2312/tools/processing/mesh-motion/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "constant/dynamicMeshDict selects dynamicFvMesh and optional motionSolverLibs/motionSolver."
+    },
+    {
+      "source_id": "w12-fvoptions",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvoptions/",
+      "locator": "Overview",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "system/fvOptions holds run-time sources, corrections and constraints."
+    },
+    {
+      "source_id": "w12-casestructure",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/",
+      "locator": "Overview",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Case directories: system, constant and initial time fields."
     }
   ]
 }

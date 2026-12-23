@@ -13,12 +13,6 @@ from .insert_dialog import InsertEntryDialog
 class FrameInsertMixin:
     """Edition-gated, evidence-checked insertion into the active editor."""
 
-    def active_edition(self) -> str:
-        return "esi" if self.release_choice.GetValue().startswith("v") else "foundation"
-
-    def active_release(self) -> str:
-        return self.release_choice.GetValue()
-
     def _insert_target_file(self, editor) -> str:
         if self._root is not None:
             try:

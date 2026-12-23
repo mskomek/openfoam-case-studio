@@ -74,7 +74,7 @@ def test_w07_starter_case_per_solver_is_complete_and_self_consistent(solver, tmp
     patches = parse_mesh_patches(files["system/blockMeshDict"])
     assert {patch.name for patch in patches} == {"inlet", "outlet", "walls"}
     assert top_list_body(files["system/blockMeshDict"], "boundary").count("type") == 3
-    assert "#includeFunc functions" in files["system/controlDict"]
+    assert '#include "functions"' in files["system/controlDict"]
     assert "probeLocations" in files["system/functions"] and "fields" in files["system/functions"]
     for field in spec["fields"]:
         rel = f"0/{field}"

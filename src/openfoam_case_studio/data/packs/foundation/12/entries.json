@@ -698,5 +698,783 @@
     ],
     "value_type": "subdict",
     "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.fixedFluxPressure",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "fixedFluxPressure",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "fixedFluxPressure",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      },
+      {
+        "name": "value",
+        "value_type": "scalar",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "p",
+        "value": "fixedFluxPressure",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.inletOutlet",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "inletOutlet",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "inletOutlet",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      },
+      {
+        "name": "inletValue",
+        "value_type": "vector",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      },
+      {
+        "name": "value",
+        "value_type": "vector",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.noSlip",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "noSlip",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "noSlip",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "noSlip",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.pressureInletOutletVelocity",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "pressureInletOutletVelocity",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "pressureInletOutletVelocity",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      },
+      {
+        "name": "value",
+        "value_type": "vector",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "pressureInletOutletVelocity",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.prghTotalPressure",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "prghTotalPressure",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "prghTotalPressure",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      },
+      {
+        "name": "p0",
+        "value_type": "scalar",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "p_rgh",
+        "value": "prghTotalPressure",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.totalPressure",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "totalPressure",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "totalPressure",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      },
+      {
+        "name": "p0",
+        "value_type": "scalar",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.boundaryCondition.zeroGradient",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "zeroGradient",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "zeroGradient",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-f12-bc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-f12-bc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/derived-boundary-conditions",
+        "locator": "6.4.1; 6.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.dictionary.decomposeParDict",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "dictionary",
+    "target_file": "system/decomposeParDict",
+    "key_path": "decomposeParDict",
+    "parameters": [
+      {
+        "name": "numberOfSubdomains",
+        "value_type": "label",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-f12-parallel"
+        ]
+      },
+      {
+        "name": "method",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "simple",
+          "hierarchical",
+          "scotch"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "w12-f12-parallel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-f12-parallel",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+        "locator": "3.4.1; 3.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.dictionary.fvModels",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "dictionary",
+    "target_file": "constant/fvModels",
+    "key_path": "fvModels",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-f12-fvmodels"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-f12-fvmodels",
+        "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/src/finiteVolume/cfdTools/general/fvModels/fvModels.C",
+        "locator": "createIOobject; constructor",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.functionObject.forceCoeffsIncompressible",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "forceCoeffsIncompressible",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "forceCoeffsIncompressible",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postfunc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-f12-postfunc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-functionality",
+        "locator": "7.3.3; 7.3.12",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.functionObject.forcesIncompressible",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "forcesIncompressible",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "forcesIncompressible",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postfunc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-f12-postfunc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-functionality",
+        "locator": "7.3.3; 7.3.12",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.functionObject.internalProbes",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "internalProbes",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "internalProbes",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postfunc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-f12-postfunc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-functionality",
+        "locator": "7.3.3; 7.3.12",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.functionObject.probes",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "probes",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "probes",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postfunc"
+        ]
+      },
+      {
+        "name": "fields",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postfunc"
+        ]
+      },
+      {
+        "name": "probeLocations",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postfunc"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-f12-postfunc",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-functionality",
+        "locator": "7.3.3; 7.3.12",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "foundation.12.keyword.controlDict.functionsInclude",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "keyword",
+    "target_file": "system/controlDict",
+    "key_path": "#includeFunc",
+    "parameters": [
+      {
+        "name": "includeFunc",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-f12-postcli"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-f12-postcli",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-cli",
+        "locator": "7.2.1; 7.2.2",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "required": false,
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.12.keyword.decomposeParDict.method",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "keyword",
+    "target_file": "system/decomposeParDict",
+    "key_path": "method",
+    "parameters": [
+      {
+        "name": "method",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "simple",
+          "hierarchical",
+          "scotch"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "w12-f12-parallel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "complete",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-f12-parallel",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+        "locator": "3.4.1; 3.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "required": true,
+    "choices": [
+      "simple",
+      "hierarchical",
+      "scotch"
+    ]
+  },
+  {
+    "entry_id": "foundation.12.utility.decomposePar",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "utility",
+    "target_file": "*",
+    "key_path": "decomposePar",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-f12-parallel",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+        "locator": "3.4.1; 3.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [],
+      "arguments": []
+    }
+  },
+  {
+    "entry_id": "foundation.12.utility.foamPostProcess",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "utility",
+    "target_file": "*",
+    "key_path": "foamPostProcess",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-f12-postcli",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/post-processing-cli",
+        "locator": "7.2.1; 7.2.2",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [
+        {
+          "flag": "-list",
+          "takes_value": false,
+          "required": false,
+          "source_ids": [
+            "w11-f12-postcli"
+          ]
+        }
+      ],
+      "arguments": []
+    }
+  },
+  {
+    "entry_id": "foundation.12.utility.reconstructPar",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "utility",
+    "target_file": "*",
+    "key_path": "reconstructPar",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-f12-parallel",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+        "locator": "3.4.1; 3.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [],
+      "arguments": []
+    }
+  },
+  {
+    "entry_id": "foundation.12.keyword.decomposeParDict.numberOfSubdomains",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "keyword",
+    "target_file": "system/decomposeParDict",
+    "key_path": "numberOfSubdomains",
+    "parameters": [
+      {
+        "name": "numberOfSubdomains",
+        "value_type": "label",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-f12-parallel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "complete",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-f12-parallel",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications-parallel",
+        "locator": "3.4.1; 3.4.3",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "label",
+    "required": true,
+    "default_status": "unknown"
   }
 ]

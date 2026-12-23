@@ -29,3 +29,23 @@ def language() -> str:
 
 def text(key: str) -> str:
     return catalog(_language).get(key, key)
+
+
+def summary(counts: dict[str, int], *, prefix: str = "status") -> str:
+    """G7: English singular/plural counts; Turkish stays singular after numbers."""
+    err, warn, inf = (counts.get("error", 0), counts.get("warning", 0), counts.get("info", 0))
+    values = {"errors": err, "warnings": warn, "info": inf,
+              "error": err, "warning": warn}
+    if _language == "tr":
+        return text(f"{prefix}.summary").format(**values)
+    singles = tuple(name for name, value in (("error", err), ("warning", warn), ("info", inf))
+                    if value == 1)
+    key = f"{prefix}.summary"
+    if singles:
+        candidate = f"{prefix}.summary_1_" + "_1_".join(singles)
+        if text(candidate) != candidate:
+            key = candidate
+    return text(key).format(**values)
+
+
+__all__ = ["catalog", "language", "set_language", "summary", "text"]

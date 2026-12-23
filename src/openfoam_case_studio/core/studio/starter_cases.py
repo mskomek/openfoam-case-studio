@@ -285,14 +285,16 @@ def _control_dict(solver: str, spec: dict, edition: str) -> str:
              "writePrecision  6;\n\nwriteCompression off;\n\n"
              "timeFormat      general;\n\ntimePrecision   6;\n\n"
              "runTimeModifiable true;\n\n"
-             "functions\n{\n    #includeFunc functions\n}\n"]
+             + ('functions\n{\n    #include "functions"\n}\n' if edition == "esi"
+                else "functions\n{\n    #includeFunc functions\n}\n")]
     return "\n".join(lines)
 
 
-def _functions(patches: list[MeshPatch], fields: list[str]) -> str:
+def _functions(patches: list[MeshPatch], fields: list[str], edition: str = "esi") -> str:
     sampled = [f for f in ("U", "p", "T") if f in fields] or [fields[0]]
     center = "(0.05 0.1 0.1)"
-    return ("// Included by controlDict via #includeFunc functions\n"
+    directive = '#include "functions"' if edition == "esi" else "#includeFunc functions"
+    return (f"// Included by controlDict via {directive}\n"
             "probes\n{\n    type            probes;\n"
             "    libs            (sampling);\n"
             f"    fields          ({' '.join(sampled)});\n"
@@ -380,7 +382,7 @@ def build_starter_case(solver: str, *, edition: str = "esi", release: str = "v23
     files["system/fvSchemes"] = _fv_schemes(spec)
     files["system/fvSolution"] = _fv_solution(spec)
     files["system/controlDict"] = _control_dict(solver, spec, edition)
-    files["system/functions"] = _functions(patches, spec["fields"])
+    files["system/functions"] = _functions(patches, spec["fields"], edition=edition)
     files["Allrun"] = _allrun(solver, ranks, edition)
     return files
 

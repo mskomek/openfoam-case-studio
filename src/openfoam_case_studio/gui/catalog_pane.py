@@ -150,6 +150,9 @@ class CatalogPane(wx.Panel):
         self.list.SetColumnWidth(0, wx.LIST_AUTOSIZE_USEHEADER)
         self.list.SetColumnWidth(1, wx.LIST_AUTOSIZE_USEHEADER)
         self.detail.SetValue("")
+        self.detail_label.SetLabel(i18n.text("catalog.select_hint"))
+        self.detail_label.Show()
+        self.Layout()
         if select_name is not None:
             for row, item in enumerate(self._visible):
                 if str(item.get("name", "")) == select_name:
@@ -189,13 +192,29 @@ class CatalogPane(wx.Panel):
             self._show_detail(item)
 
     def _show_detail(self, item):
-        self.detail.SetValue("\n".join((
-            str(item.get("name", "")), str(item.get("category", "")),
+        status = str(item.get("verification_status", "unknown"))
+        plain = (i18n.text("catalog.verified_draft") if status in {"draft-only", "unverified"}
+                 else i18n.text("catalog.verified_documented")
+                 if status in {"documented", "runtime_verified", "source-inventory"} else status)
+        lines = [
+            f"{str(item.get('name', ''))} — {str(item.get('category', ''))}",
             str(item.get("description", "")),
-            f"{i18n.text('catalog.verification')}: {item.get('verification_status', 'unknown')}",
-            f"{i18n.text('catalog.source')}: {item.get('source', '')}",
-            f"{i18n.text('catalog.execution')}: {item.get('execution', '')}",
-        )))
+            f"{i18n.text('catalog.verification')}: {plain}",
+        ]
+        params = item.get("parameters")
+        if isinstance(params, list) and params:
+            lines.append(f"{i18n.text('catalog.parameters')}: " + ", ".join(str(p) for p in params))
+        elif isinstance(params, dict) and params:
+            lines.append(f"{i18n.text('catalog.parameters')}: " + ", ".join(str(k) for k in params))
+        source = str(item.get("source_url") or item.get("url") or item.get("source", ""))
+        if source:
+            lines.append(f"{i18n.text('catalog.source')}: {source}")
+        if item.get("execution"):
+            lines.append(f"{i18n.text('catalog.execution')}: {item['execution']}")
+        self.detail.SetValue("\n".join(lines))
+        self.detail_label.SetLabel(str(item.get("name", "")))
+        self.detail_label.Show()
+        self.Layout()
 
     def _insert(self, _event):
         item = self.selected_command()

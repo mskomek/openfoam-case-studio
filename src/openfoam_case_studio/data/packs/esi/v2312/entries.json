@@ -482,18 +482,34 @@
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
-    "target_file": "",
+    "target_file": "*",
     "key_path": "decomposePar",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Parallel",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "w12-parallel",
+        "url": "https://doc.openfoam.com/2312/tools/parallel/",
+        "locator": "The decomposeParDict; Utilities",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [
+        {
+          "flag": "-decomposeParDict",
+          "takes_value": true,
+          "value_type": "path",
+          "required": false,
+          "source_ids": [
+            "w12-parallel"
+          ]
+        }
+      ],
+      "arguments": []
     }
   },
   {
@@ -539,18 +555,43 @@
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
-    "target_file": "",
+    "target_file": "*",
     "key_path": "postProcess",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Postprocessing",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "w11-postprocess",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/utilities/postProcess/",
+        "locator": "Usage; Synopsis; Command line",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [
+        {
+          "flag": "-func",
+          "takes_value": true,
+          "value_type": "word",
+          "required": false,
+          "source_ids": [
+            "w11-postprocess"
+          ]
+        },
+        {
+          "flag": "-funcs",
+          "takes_value": true,
+          "value_type": "list",
+          "required": false,
+          "source_ids": [
+            "w11-postprocess"
+          ]
+        }
+      ],
+      "arguments": []
     }
   },
   {
@@ -558,18 +599,24 @@
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
-    "target_file": "",
+    "target_file": "*",
     "key_path": "reconstructPar",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Parallel",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "w12-parallel",
+        "url": "https://doc.openfoam.com/2312/tools/parallel/",
+        "locator": "The decomposeParDict; Utilities",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [],
+      "arguments": []
     }
   },
   {
@@ -2224,5 +2271,1421 @@
       "laplacianFoam",
       "scalarTransportFoam"
     ]
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.empty",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "empty",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "empty",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-empty"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-bc-empty",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/constraint/empty/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.epsilonWallFunction",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "epsilonWallFunction",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "epsilonWallFunction",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-epsilonwf"
+        ]
+      },
+      {
+        "name": "lowReCorrection",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "false",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-epsilonwf"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "epsilon",
+        "value": "epsilonWallFunction",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-epsilonwf",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/epsilonWallFunction/",
+        "locator": "Field file table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.fixedFluxPressure",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "fixedFluxPressure",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "fixedFluxPressure",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-fixedflux"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "p",
+        "value": "fixedFluxPressure",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-fixedflux",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inlet/fixedFluxPressure/",
+        "locator": "Description; Field file",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.fixedValue",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "fixedValue",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "fixedValue",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-fixedvalue"
+        ]
+      },
+      {
+        "name": "value",
+        "value_type": "vector",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-fixedvalue"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-bc-fixedvalue",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/general/fixedValue/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.inletOutlet",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "inletOutlet",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "inletOutlet",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-combinations"
+        ]
+      },
+      {
+        "name": "inletValue",
+        "value_type": "vector",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-combinations"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "inletOutlet",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-combinations",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/common-combinations/",
+        "locator": "Incompressible; Return flow options",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.kqRWallFunction",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "kqRWallFunction",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "kqRWallFunction",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-kqr"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "k",
+        "value": "kqRWallFunction",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-kqr",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/kqRWallFunction/",
+        "locator": "Field file",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.noSlip",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "noSlip",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "noSlip",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-noslip"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "noSlip",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-noslip",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/noSlip/",
+        "locator": "Description; Field file",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.nutkWallFunction",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "nutkWallFunction",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "nutkWallFunction",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-nutk"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "nut",
+        "value": "nutkWallFunction",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-nutk",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/nutkWallFunction/",
+        "locator": "Field file",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.pressureInletOutletVelocity",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "pressureInletOutletVelocity",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "pressureInletOutletVelocity",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-pinletoutletvel"
+        ]
+      },
+      {
+        "name": "tangentialVelocity",
+        "value_type": "vector",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "uniform (0 0 0)",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-pinletoutletvel"
+        ]
+      },
+      {
+        "name": "value",
+        "value_type": "vector",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-pinletoutletvel"
+        ]
+      },
+      {
+        "name": "phi",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "phi",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-pinletoutletvel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "pressureInletOutletVelocity",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-pinletoutletvel",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/outlet/pressureInletOutletVelocity/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.slip",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "slip",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "slip",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-slip"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "slip",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-slip",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/wall/slip/",
+        "locator": "Description; Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.symmetryPlane",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "symmetryPlane",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "symmetryPlane",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-symmetry"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-bc-symmetry",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/constraint/symmetryPlane/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.totalPressure",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "totalPressure",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "totalPressure",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-totalpressure"
+        ]
+      },
+      {
+        "name": "p0",
+        "value_type": "scalar",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-totalpressure"
+        ]
+      },
+      {
+        "name": "U",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "U",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-totalpressure"
+        ]
+      },
+      {
+        "name": "phi",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "phi",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-totalpressure"
+        ]
+      },
+      {
+        "name": "rho",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "rho",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-totalpressure"
+        ]
+      },
+      {
+        "name": "psi",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "none",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-totalpressure"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "p",
+        "value": "totalPressure",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "w10-bc-totalpressure",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inletOutlet/totalPressure/",
+        "locator": "Description; Field file table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.boundaryCondition.zeroGradient",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "boundaryCondition",
+    "target_file": "*",
+    "key_path": "zeroGradient",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "zeroGradient",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w10-bc-zerogradient"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w10-bc-zerogradient",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/general/zeroGradient/",
+        "locator": "Usage; Properties",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.dictionary.decomposeParDict",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "dictionary",
+    "target_file": "system/decomposeParDict",
+    "key_path": "decomposeParDict",
+    "parameters": [
+      {
+        "name": "numberOfSubdomains",
+        "value_type": "label",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-parallel"
+        ]
+      },
+      {
+        "name": "method",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "none",
+          "manual",
+          "simple",
+          "hierarchical",
+          "kahip",
+          "metis",
+          "scotch",
+          "structured",
+          "multiLevel"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "w12-parallel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-parallel",
+        "url": "https://doc.openfoam.com/2312/tools/parallel/",
+        "locator": "The decomposeParDict; Utilities",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.dictionary.dynamicMeshDict",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "dictionary",
+    "target_file": "constant/dynamicMeshDict",
+    "key_path": "dynamicMeshDict",
+    "parameters": [
+      {
+        "name": "dynamicFvMesh",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-dynamicmesh"
+        ]
+      },
+      {
+        "name": "motionSolverLibs",
+        "value_type": "list",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-dynamicmesh"
+        ]
+      },
+      {
+        "name": "motionSolver",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-dynamicmesh"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-dynamicmesh",
+        "url": "https://doc.openfoam.com/2312/tools/processing/mesh-motion/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.dictionary.fvOptions",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "dictionary",
+    "target_file": "system/fvOptions",
+    "key_path": "fvOptions",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-fvoptions"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-fvoptions",
+        "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvoptions/",
+        "locator": "Overview",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.functionObject.fieldAverage",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "fieldAverage",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "fieldAverage",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-fieldaverage"
+        ]
+      },
+      {
+        "name": "libs",
+        "value_type": "list",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "(fieldFunctionObjects)",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-fieldaverage"
+        ]
+      },
+      {
+        "name": "fields",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-fieldaverage"
+        ]
+      },
+      {
+        "name": "restartOnRestart",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "false",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-fieldaverage"
+        ]
+      },
+      {
+        "name": "restartOnOutput",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "false",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-fieldaverage"
+        ]
+      },
+      {
+        "name": "periodicRestart",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "false",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-fieldaverage"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-fieldaverage",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/fieldAverage/",
+        "locator": "Usage table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.functionObject.forceCoeffs",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "forceCoeffs",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "forceCoeffs",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "libs",
+        "value_type": "list",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "(\"libforces.so\")",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "patches",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "p",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "p",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "U",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "U",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "pRef",
+        "value_type": "scalar",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "0",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "magUInf",
+        "value_type": "scalar",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "lRef",
+        "value_type": "scalar",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "Aref",
+        "value_type": "scalar",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "liftDir",
+        "value_type": "vector",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "(0 0 1)",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      },
+      {
+        "name": "dragDir",
+        "value_type": "vector",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "(1 0 0)",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forcecoeffs"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-forcecoeffs",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/forces/forceCoeffs/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.functionObject.forces",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "forces",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "forces",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "libs",
+        "value_type": "list",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "(\"libforces.so\")",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "patches",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "p",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "p",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "U",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "U",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "rho",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "rho",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "pRef",
+        "value_type": "scalar",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "0",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "porosity",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "no",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      },
+      {
+        "name": "writeFields",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "yes",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-forces"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-forces",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/forces/forces/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.functionObject.wallShearStress",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "wallShearStress",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "wallShearStress",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-wallstress"
+        ]
+      },
+      {
+        "name": "libs",
+        "value_type": "list",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "(fieldFunctionObjects)",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-wallstress"
+        ]
+      },
+      {
+        "name": "patches",
+        "value_type": "list",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-wallstress"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-wallstress",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/wallShearStress/",
+        "locator": "Usage table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.functionObject.yPlus",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "yPlus",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "yPlus",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-yplus"
+        ]
+      },
+      {
+        "name": "libs",
+        "value_type": "list",
+        "required": true,
+        "default_status": "documented",
+        "default_value": "(fieldFunctionObjects)",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w11-yplus"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w11-yplus",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/field/yPlus/",
+        "locator": "Usage table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.decomposeParDict.method",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/decomposeParDict",
+    "key_path": "method",
+    "parameters": [
+      {
+        "name": "method",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "none",
+          "manual",
+          "simple",
+          "hierarchical",
+          "kahip",
+          "metis",
+          "scotch",
+          "structured",
+          "multiLevel"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "w12-parallel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "complete",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-parallel",
+        "url": "https://doc.openfoam.com/2312/tools/parallel/",
+        "locator": "The decomposeParDict; Utilities",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "required": true,
+    "choices": [
+      "none",
+      "manual",
+      "simple",
+      "hierarchical",
+      "kahip",
+      "metis",
+      "scotch",
+      "structured",
+      "multiLevel"
+    ]
+  },
+  {
+    "entry_id": "esi.v2312.keyword.decomposeParDict.numberOfSubdomains",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/decomposeParDict",
+    "key_path": "numberOfSubdomains",
+    "parameters": [
+      {
+        "name": "numberOfSubdomains",
+        "value_type": "label",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "w12-parallel"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "complete",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-parallel",
+        "url": "https://doc.openfoam.com/2312/tools/parallel/",
+        "locator": "The decomposeParDict; Utilities",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "label",
+    "required": true
+  },
+  {
+    "entry_id": "esi.v2312.utility.redistributePar",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "*",
+    "key_path": "redistributePar",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "w12-redistribute",
+        "url": "https://doc.openfoam.com/2312/tools/parallel/redistributePar/",
+        "locator": "Overview; Usage",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "command_line": {
+      "options": [
+        {
+          "flag": "-decompose",
+          "takes_value": false,
+          "required": false,
+          "source_ids": [
+            "w12-redistribute"
+          ]
+        },
+        {
+          "flag": "-reconstruct",
+          "takes_value": false,
+          "required": false,
+          "source_ids": [
+            "w12-redistribute"
+          ]
+        },
+        {
+          "flag": "-decomposeParDict",
+          "takes_value": true,
+          "value_type": "path",
+          "required": false,
+          "source_ids": [
+            "w12-redistribute"
+          ]
+        },
+        {
+          "flag": "-dry-run",
+          "takes_value": false,
+          "required": false,
+          "source_ids": [
+            "w12-redistribute"
+          ]
+        },
+        {
+          "flag": "-parallel",
+          "takes_value": false,
+          "required": false,
+          "source_ids": [
+            "w12-redistribute"
+          ]
+        }
+      ],
+      "arguments": []
+    }
   }
 ]

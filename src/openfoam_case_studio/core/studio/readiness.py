@@ -227,7 +227,7 @@ def _solver_step(root: Path, edition: str, release: str) -> StepReadiness:
     return StepReadiness("ready" if not reasons else "warning", reasons)
 
 
-def _post_step(root: Path) -> StepReadiness:
+def _post_step(root: Path, edition: str = "esi") -> StepReadiness:
     text = _read(root, "system/functions")
     control = _read(root, "system/controlDict") or ""
     reasons = []
@@ -235,22 +235,27 @@ def _post_step(root: Path) -> StepReadiness:
         reasons.append("system/functions is missing.")
     else:
         entries = _entries(text)
-        if not entries:
+        includes = re.findall(r"(?m)^\s*#includeFunc\s+(\S+)", text)
+        if not entries and not includes:
             reasons.append("system/functions defines no function objects.")
         for name, value in entries.items():
             body = str(value.get("__block__", "")) if isinstance(value, dict) else ""
             if not body:
                 continue
             sub = _entries(body)
-            if not _value(sub, "fields").strip():
-                reasons.append(f"Function object '{name}' has no fields entry.")
-            locations = sub.get("probeLocations")
-            coords = (list(locations) if isinstance(locations, list)
-                      else re.findall(r"-?\d+(?:\.\d+)?", _value(sub, "probeLocations")))
-            if len(coords) < 3:
-                reasons.append(f"Function object '{name}' has no probeLocations vector.")
-    if not re.search(r"#include(Func)?\s+[\"']?functions[\"']?", control) and "functions\n{" not in control:
-        reasons.append("system/functions is not included from controlDict.")
+            if "probes" in str(value.get("__block__", "")) or "type probes" in body:
+                if not _value(sub, "fields").strip():
+                    reasons.append(f"Function object '{name}' has no fields entry.")
+                locations = sub.get("probeLocations")
+                coords = (list(locations) if isinstance(locations, list)
+                          else re.findall(r"-?\d+(?:\.\d+)?", _value(sub, "probeLocations")))
+                if len(coords) < 3:
+                    reasons.append(f"Function object '{name}' has no probeLocations vector.")
+    if edition == "esi":
+        if not re.search(r"#include(Func)?\s+[\"']?functions[\"']?", control) and "functions\n{" not in control:
+            reasons.append("system/functions is not included from controlDict.")
+    elif not re.search(r"(?m)^\s*#includeFunc\s+\S+", (text or "") + control):
+        reasons.append("system/functions has no #includeFunc entry for Foundation.")
     return StepReadiness("ready" if not reasons else "warning", reasons)
 
 
@@ -275,6 +280,14 @@ def _job_step(root: Path, spec: dict, edition: str) -> StepReadiness:
             reasons.append("decomposeParDict numberOfSubdomains differs from mpirun -np ranks.")
         if "decomposePar" not in text or "reconstructPar" not in text:
             reasons.append("Parallel Allrun must run decomposePar before and reconstructPar after the solver.")
+        else:
+            idx_decomp = text.find("decomposePar")
+            idx_solver = text.find(solver or "foamRun")
+            idx_recon = text.find("reconstructPar")
+            if not (0 <= idx_decomp < idx_solver < idx_recon):
+                reasons.append("Allrun order must be decomposePar, solver, reconstructPar.")
+    if re.search(r"(?m)^\s*module load\s*$", text):
+        reasons.append("Allrun has an empty module load command.")
     return StepReadiness("ready" if not reasons else "warning", reasons)
 
 
@@ -297,7 +310,7 @@ def case_readiness(root: str | Path, *, edition: str = "esi",
         "workflow.boundary": _boundary_step(base, spec, patches, edition, release),
         "workflow.numerics": _numerics_step(base, spec),
         "workflow.solver": _solver_step(base, edition, release),
-        "workflow.post": _post_step(base),
+        "workflow.post": _post_step(base, edition),
         "workflow.job": _job_step(base, spec, edition),
     }
     return result

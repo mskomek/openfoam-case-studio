@@ -127,6 +127,7 @@ def render_dictionary(edition: str, release: str, target_file: str,
     lines: list[str] = []
     provenance: list[dict[str, Any]] = []
     used_entries: list[str] = []
+    width = max(16, max(len(item) for item in by_key) + 2)
     for key in sorted(by_key):
         entry = by_key[key]
         if not is_evidenced(entry):
@@ -142,13 +143,13 @@ def render_dictionary(edition: str, release: str, target_file: str,
             else:
                 raise MissingEvidenceError(f"{entry['entry_id']}: required key '{key}' has no value "
                                            "and no documented default")
-        elif include_defaults and entry["default_status"] == "documented" \
-                and entry["default_value"] is not None:
+        elif include_defaults and entry.get("default_status") == "documented" \
+                and entry.get("default_value") is not None:
             value_text = validate_value(str(entry["default_value"]), entry["value_type"],
                                         choices=entry.get("choices") or None, label=key)
         if value_text is None:
             continue
-        lines.append(f"{key:<16}{value_text};")
+        lines.append(f"{key:<{width}}{value_text};")
         provenance.extend(provenance_for(entry, registry))
         if entry["entry_id"] not in used_entries:
             used_entries.append(entry["entry_id"])
