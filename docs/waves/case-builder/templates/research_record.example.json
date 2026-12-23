@@ -1,0 +1,24 @@
+{
+  "entry_id": "openfoam.esi.v2312.dict.controlDict.application",
+  "edition": "esi",
+  "release": "v2312",
+  "kind": "keyword",
+  "target_file": "system/controlDict",
+  "key_path": "application",
+  "value_type": "word",
+  "dimensions": null,
+  "required": true,
+  "default_status": "unknown",
+  "default_value": null,
+  "choices": [],
+  "workflow_stage": "solve",
+  "verification_status": "documented",
+  "sources": [
+    {
+      "source_id": "esi-v2312-controldict",
+      "url": "https://www.openfoam.com/documentation/user-guide/6-solving/6.1-time-and-data-inputoutput-control",
+      "locator": "controlDict application keyword",
+      "accessed_utc": "2026-12-22"
+    }
+  ]
+}
