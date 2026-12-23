@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "pack_id": "foundation.13",
+  "edition": "foundation",
+  "release": "13",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "1a6cf966a308967187f04faf383a1f743be655b904058c34efe6ee1458ae268f"
+  },
+  "entry_count": 6,
+  "provenance": [
+    {
+      "source_id": "f13-controldict",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v13/controldict",
+      "locator": "4.4 Time and data input/output control",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "Foundation 13 controlDict documents startFrom/stopAt, endTime, deltaT, adjustTimeStep, maxCo and functions."
+    },
+    {
+      "source_id": "f13-case",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v13/case-file-structure",
+      "locator": "4.1 File structure of OpenFOAM cases",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "Foundation 13 constant directory holds physicalProperties and momentumTransport; system holds controlDict, fvSchemes and fvSolution."
+    },
+    {
+      "source_id": "f13-turbulence",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v13/turbulence",
+      "locator": "8.2 Turbulence models",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "Foundation 13 constant/momentumTransport requires simulationType laminar/RAS/LES with matching sub-dictionary and RAS model key."
+    },
+    {
+      "source_id": "f13-rheology",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v13/transport-rheology",
+      "locator": "8.3 Transport/rheology models",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "Foundation 13 viscosityModel defaults to Newtonian and uses nu from constant/physicalProperties."
+    },
+    {
+      "source_id": "f13-running",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v13/running-applications",
+      "locator": "3.3 Running applications - foamRun -help",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "Foundation 13 foamRun options include -case, -libs, -noFunctionObjects, -parallel, -solver <name>."
+    },
+    {
+      "source_id": "f13-pitzdaily-ctrl",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-13/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+      "locator": "Version 13 header; solver entry",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "Foundation 13 tutorial controlDict uses solver incompressibleFluid without a version field in FoamFile."
+    }
+  ]
+}

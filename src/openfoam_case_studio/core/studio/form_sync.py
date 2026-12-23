@@ -11,7 +11,7 @@ STEPS = (
     ("workflow.numerics", "system/fvSchemes"),
     ("workflow.solver", "system/controlDict"),
     ("workflow.post", "system/functions"),
-    ("workflow.job", "Allrun.generated.sh"),
+    ("workflow.job", "Allrun"),
 )
 
 FORM_FIELDS = (

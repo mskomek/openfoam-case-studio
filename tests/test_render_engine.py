@@ -85,7 +85,8 @@ def test_dictionary_fails_closed_on_missing_required_unknown_and_bad_values():
                           {**REQUIRED, "startFrom": "yesterday"}, REGISTRY)
     with pytest.raises(MissingEvidenceError, match="no keyword evidence"):
         render_dictionary("foundation", "12", "constant/transportProperties", {}, REGISTRY)
-    with pytest.raises(MissingEvidenceError, match="no keyword evidence"):
+    # W07: v2312 controlDict now has evidenced keywords; empty values still fail closed.
+    with pytest.raises(MissingEvidenceError, match="required key 'controlDict.application'"):
         render_dictionary("esi", "v2312", "system/controlDict", {}, REGISTRY)
     with pytest.raises(EditionMismatchError):
         REGISTRY.require("foundation.12.solver.foamRun", edition="esi", release="v2312")

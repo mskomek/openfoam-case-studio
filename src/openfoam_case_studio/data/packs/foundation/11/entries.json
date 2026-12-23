@@ -1,0 +1,283 @@
+[
+  {
+    "entry_id": "foundation.11.solver.foamRun",
+    "edition": "foundation",
+    "release": "11",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "foamRun",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "complete",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f11-running",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/running-applications",
+        "locator": "3.3 Running applications - foamRun -help",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f11-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/controldict",
+        "locator": "4.4 Time and data input/output control",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown",
+    "command_line": {
+      "options": [
+        {
+          "flag": "-case",
+          "takes_value": true,
+          "value_type": "path",
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f11-running"
+          ]
+        },
+        {
+          "flag": "-solver",
+          "takes_value": true,
+          "value_type": "word",
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f11-running"
+          ]
+        },
+        {
+          "flag": "-parallel",
+          "takes_value": false,
+          "value_type": null,
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f11-running"
+          ]
+        },
+        {
+          "flag": "-noFunctionObjects",
+          "takes_value": false,
+          "value_type": null,
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f11-running"
+          ]
+        }
+      ],
+      "arguments": []
+    }
+  },
+  {
+    "entry_id": "foundation.11.keyword.controlDict.solver",
+    "edition": "foundation",
+    "release": "11",
+    "kind": "keyword",
+    "target_file": "system/controlDict",
+    "key_path": "controlDict.solver",
+    "parameters": [
+      {
+        "name": "solver",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f11-pitzdaily-ctrl"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f11-pitzdaily-ctrl",
+        "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-11/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+        "locator": "Version 11 header; solver entry; functions",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f11-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/controldict",
+        "locator": "4.4 Time and data input/output control",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.11.dictionary.physicalProperties",
+    "edition": "foundation",
+    "release": "11",
+    "kind": "dictionary",
+    "target_file": "constant/physicalProperties",
+    "key_path": "physicalProperties",
+    "parameters": [
+      {
+        "name": "nu",
+        "value_type": "dimensionedScalar",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": "[0 2 -1 0 0 0 0]",
+        "source_ids": [
+          "f11-rheology"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f11-rheology",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/transport-rheology",
+        "locator": "8.3 Transport/rheology models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f11-case",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/case-file-structure",
+        "locator": "4.1 File structure of OpenFOAM cases",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.11.keyword.physicalProperties.viscosityModel",
+    "edition": "foundation",
+    "release": "11",
+    "kind": "keyword",
+    "target_file": "constant/physicalProperties",
+    "key_path": "physicalProperties.viscosityModel",
+    "parameters": [
+      {
+        "name": "viscosityModel",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "Newtonian",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f11-rheology"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f11-rheology",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/transport-rheology",
+        "locator": "8.3 Transport/rheology models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "default_status": "documented",
+    "default_value": "Newtonian"
+  },
+  {
+    "entry_id": "foundation.11.dictionary.momentumTransport",
+    "edition": "foundation",
+    "release": "11",
+    "kind": "dictionary",
+    "target_file": "constant/momentumTransport",
+    "key_path": "momentumTransport",
+    "parameters": [
+      {
+        "name": "simulationType",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "laminar",
+          "RAS",
+          "LES"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "f11-turbulence"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f11-turbulence",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/turbulence",
+        "locator": "8.2 Turbulence models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f11-case",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/case-file-structure",
+        "locator": "4.1 File structure of OpenFOAM cases",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.11.keyword.momentumTransport.RAS",
+    "edition": "foundation",
+    "release": "11",
+    "kind": "keyword",
+    "target_file": "constant/momentumTransport",
+    "key_path": "momentumTransport.RAS",
+    "parameters": [
+      {
+        "name": "model",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f11-turbulence"
+        ]
+      },
+      {
+        "name": "turbulence",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f11-turbulence"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f11-turbulence",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v11/turbulence",
+        "locator": "8.2 Turbulence models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  }
+]

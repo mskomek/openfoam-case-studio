@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "pack_id": "esi.v2412",
+  "edition": "esi",
+  "release": "v2412",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "1c3241332d4e3a16dcfec624b3d113c5d5a8dcffe9cdc86f4ea4c48d44e7698f"
+  },
+  "entry_count": 2,
+  "provenance": [
+    {
+      "source_id": "news-v2412",
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "locator": "Numerics; Solvers and physical models; Post-processing; Usability",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2412",
+      "summary": "December 2024 release adding zoneBlended scheme, surfaceCourantNumber and simpleFoam dynamicMesh support; updated to C++17."
+    }
+  ]
+}

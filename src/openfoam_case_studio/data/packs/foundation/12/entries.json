@@ -7,17 +7,75 @@
     "target_file": "*",
     "key_path": "FoamFile",
     "parameters": [
-      {"name": "version", "value_type": "scalar", "required": false, "default_status": "documented", "default_value": "2.0", "choices": [], "dimensions": null, "source_ids": ["f12-file-format"]},
-      {"name": "format", "value_type": "word", "required": false, "default_status": "unknown", "default_value": null, "choices": ["ascii", "binary"], "dimensions": null, "source_ids": ["f12-file-format"]},
-      {"name": "class", "value_type": "word", "required": false, "default_status": "unknown", "default_value": null, "choices": [], "dimensions": null, "source_ids": ["f12-file-format"]},
-      {"name": "object", "value_type": "word", "required": true, "default_status": "unknown", "default_value": null, "choices": [], "dimensions": null, "source_ids": ["f12-file-format", "f12-pitzdaily"]}
+      {
+        "name": "version",
+        "value_type": "scalar",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "2.0",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f12-file-format"
+        ]
+      },
+      {
+        "name": "format",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "ascii",
+          "binary"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "f12-file-format"
+        ]
+      },
+      {
+        "name": "class",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f12-file-format"
+        ]
+      },
+      {
+        "name": "object",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f12-file-format",
+          "f12-pitzdaily"
+        ]
+      }
     ],
     "verification_status": "documented",
     "parameter_status": "partial",
     "field_evidence": [],
     "sources": [
-      {"source_id": "f12-file-format", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/basic-file-format", "locator": "4.2.3 The data file header", "accessed_utc": "2026-12-23"},
-      {"source_id": "f12-pitzdaily", "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict", "locator": "FoamFile header; Version: 12", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-file-format",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/basic-file-format",
+        "locator": "4.2.3 The data file header",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f12-pitzdaily",
+        "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+        "locator": "FoamFile header; Version: 12",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -31,13 +89,22 @@
     "required": true,
     "default_status": "unknown",
     "default_value": null,
-    "choices": ["firstTime", "startTime", "latestTime"],
+    "choices": [
+      "firstTime",
+      "startTime",
+      "latestTime"
+    ],
     "parameters": [],
     "field_evidence": [],
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.2 Time control - startFrom", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.2 Time control - startFrom",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -51,13 +118,23 @@
     "required": true,
     "default_status": "unknown",
     "default_value": null,
-    "choices": ["endTime", "writeNow", "noWriteNow", "nextWrite"],
+    "choices": [
+      "endTime",
+      "writeNow",
+      "noWriteNow",
+      "nextWrite"
+    ],
     "parameters": [],
     "field_evidence": [],
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.2 Time control - stopAt", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.2 Time control - stopAt",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -77,7 +154,12 @@
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.2 Time control - deltaT", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.2 Time control - deltaT",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -97,7 +179,12 @@
     "verification_status": "documented",
     "parameter_status": "partial",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.2 Time control - startTime", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.2 Time control - startTime",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -117,7 +204,12 @@
     "verification_status": "documented",
     "parameter_status": "partial",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.2 Time control - endTime", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.2 Time control - endTime",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -131,13 +223,24 @@
     "required": false,
     "default_status": "unknown",
     "default_value": null,
-    "choices": ["timeStep", "runTime", "adjustableRunTime", "cpuTime", "clockTime"],
+    "choices": [
+      "timeStep",
+      "runTime",
+      "adjustableRunTime",
+      "cpuTime",
+      "clockTime"
+    ],
     "parameters": [],
     "field_evidence": [],
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - writeControl", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - writeControl",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -157,7 +260,12 @@
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - writeInterval", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - writeInterval",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -177,7 +285,12 @@
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - purgeWrite", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - purgeWrite",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -191,13 +304,21 @@
     "required": false,
     "default_status": "documented",
     "default_value": "ascii",
-    "choices": ["ascii", "binary"],
+    "choices": [
+      "ascii",
+      "binary"
+    ],
     "parameters": [],
     "field_evidence": [],
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - writeFormat", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - writeFormat",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -217,7 +338,12 @@
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - writePrecision", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - writePrecision",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -231,13 +357,22 @@
     "required": false,
     "default_status": "documented",
     "default_value": "general",
-    "choices": ["fixed", "scientific", "general"],
+    "choices": [
+      "fixed",
+      "scientific",
+      "general"
+    ],
     "parameters": [],
     "field_evidence": [],
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - timeFormat", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - timeFormat",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -257,7 +392,12 @@
     "verification_status": "documented",
     "parameter_status": "complete",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.3 Data writing - timePrecision", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.3 Data writing - timePrecision",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -277,7 +417,12 @@
     "verification_status": "documented",
     "parameter_status": "partial",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4.1 Modules - solver", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4.1 Modules - solver",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -297,8 +442,18 @@
     "verification_status": "documented",
     "parameter_status": "partial",
     "sources": [
-      {"source_id": "f12-controldict", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict", "locator": "4.4 Example entries from a controlDict dictionary", "accessed_utc": "2026-12-23"},
-      {"source_id": "f12-pitzdaily", "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict", "locator": "application foamRun; (Version: 12)", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-controldict",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/controldict",
+        "locator": "4.4 Example entries from a controlDict dictionary",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f12-pitzdaily",
+        "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+        "locator": "application foamRun; (Version: 12)",
+        "accessed_utc": "2026-12-23"
+      }
     ]
   },
   {
@@ -314,16 +469,234 @@
     "parameter_status": "partial",
     "command_line": {
       "options": [
-        {"flag": "-case", "takes_value": true, "value_type": "path", "required": false, "choices": [], "source_ids": ["f12-running"]},
-        {"flag": "-solver", "takes_value": true, "value_type": "word", "required": false, "choices": [], "source_ids": ["f12-running"]},
-        {"flag": "-parallel", "takes_value": false, "value_type": null, "required": false, "choices": [], "source_ids": ["f12-running"]},
-        {"flag": "-noFunctionObjects", "takes_value": false, "value_type": null, "required": false, "choices": [], "source_ids": ["f12-running"]},
-        {"flag": "-help", "takes_value": false, "value_type": null, "required": false, "choices": [], "source_ids": ["f12-running"]}
+        {
+          "flag": "-case",
+          "takes_value": true,
+          "value_type": "path",
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f12-running"
+          ]
+        },
+        {
+          "flag": "-solver",
+          "takes_value": true,
+          "value_type": "word",
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f12-running"
+          ]
+        },
+        {
+          "flag": "-parallel",
+          "takes_value": false,
+          "value_type": null,
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f12-running"
+          ]
+        },
+        {
+          "flag": "-noFunctionObjects",
+          "takes_value": false,
+          "value_type": null,
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f12-running"
+          ]
+        },
+        {
+          "flag": "-help",
+          "takes_value": false,
+          "value_type": null,
+          "required": false,
+          "choices": [],
+          "source_ids": [
+            "f12-running"
+          ]
+        }
       ],
       "arguments": []
     },
     "sources": [
-      {"source_id": "f12-running", "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications", "locator": "3.3 Running applications - foamRun -help usage", "accessed_utc": "2026-12-23"}
+      {
+        "source_id": "f12-running",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/running-applications",
+        "locator": "3.3 Running applications - foamRun -help usage",
+        "accessed_utc": "2026-12-23"
+      }
     ]
+  },
+  {
+    "entry_id": "foundation.12.dictionary.physicalProperties",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "dictionary",
+    "target_file": "constant/physicalProperties",
+    "key_path": "physicalProperties",
+    "parameters": [
+      {
+        "name": "nu",
+        "value_type": "dimensionedScalar",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": "[0 2 -1 0 0 0 0]",
+        "source_ids": [
+          "f12-rheology"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f12-rheology",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/transport-rheology",
+        "locator": "8.3 Transport/rheology models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f12-case",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+        "locator": "4.1 File structure of OpenFOAM cases",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.12.keyword.physicalProperties.viscosityModel",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "keyword",
+    "target_file": "constant/physicalProperties",
+    "key_path": "physicalProperties.viscosityModel",
+    "parameters": [
+      {
+        "name": "viscosityModel",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "Newtonian",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f12-rheology"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f12-rheology",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/transport-rheology",
+        "locator": "8.3 Transport/rheology models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "default_status": "documented",
+    "default_value": "Newtonian"
+  },
+  {
+    "entry_id": "foundation.12.dictionary.momentumTransport",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "dictionary",
+    "target_file": "constant/momentumTransport",
+    "key_path": "momentumTransport",
+    "parameters": [
+      {
+        "name": "simulationType",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "laminar",
+          "RAS",
+          "LES"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "f12-turbulence"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f12-turbulence",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/turbulence",
+        "locator": "8.2 Turbulence models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "f12-case",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+        "locator": "4.1 File structure of OpenFOAM cases",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "foundation.12.keyword.momentumTransport.RAS",
+    "edition": "foundation",
+    "release": "12",
+    "kind": "keyword",
+    "target_file": "constant/momentumTransport",
+    "key_path": "momentumTransport.RAS",
+    "parameters": [
+      {
+        "name": "model",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f12-turbulence"
+        ]
+      },
+      {
+        "name": "turbulence",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "f12-turbulence"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "f12-turbulence",
+        "url": "https://doc.cfd.direct/openfoam/user-guide-v12/turbulence",
+        "locator": "8.2 Turbulence models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
   }
 ]

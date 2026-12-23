@@ -200,5 +200,11 @@
   "message.edition_mismatch": "The selected entry belongs to a different distribution or release than the active case.",
   "message.target_mismatch": "The selected dictionary entry does not match the active file.",
   "message.unverified_draft": "This entry has no exact-version evidence; insert it as a clearly marked draft comment or review the official documentation.",
-  "action.undo_insert": "Undo last insert"
+  "action.undo_insert": "Undo last insert",
+  "button.load_starter": "Load starter case",
+  "access.workflow_hint": "Step readiness details",
+  "workflow.ready_hint": "Ready: contents and cross-file checks pass.",
+  "workflow.needs_hint": "Needs attention: {reasons}",
+  "message.confirm_starter": "Create a complete starter case for {solver}? Existing case files will be replaced.",
+  "status.starter_loaded": "Starter case loaded for {solver}"
 }

@@ -1,0 +1,36 @@
+[
+  {
+    "entry_id": "esi.v2506.functionObject.fieldStatistics",
+    "edition": "esi",
+    "release": "v2506",
+    "kind": "functionObject",
+    "target_file": "system/controlDict",
+    "key_path": "fieldStatistics",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "news-v2506"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "news-v2506",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2506",
+        "locator": "News; Post-processing; Parallel",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  }
+]

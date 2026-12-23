@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "pack_id": "foundation.11",
+  "edition": "foundation",
+  "release": "11",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "9dae6e0315484eb46ac4b9591015f7b7fe9885b56305a8303a9b5d70d7c47d64"
+  },
+  "entry_count": 6,
+  "provenance": [
+    {
+      "source_id": "f11-controldict",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v11/controldict",
+      "locator": "4.4 Time and data input/output control",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "Foundation 11 controlDict documents startFrom/stopAt choices, adjustTimeStep, maxCo, runTimeModifiable and functions."
+    },
+    {
+      "source_id": "f11-case",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v11/case-file-structure",
+      "locator": "4.1 File structure of OpenFOAM cases",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "Foundation 11 constant directory holds physicalProperties and momentumTransport; system holds controlDict, fvSchemes and fvSolution."
+    },
+    {
+      "source_id": "f11-turbulence",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v11/turbulence",
+      "locator": "8.2 Turbulence models",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "Foundation 11 configures momentum transport in constant/momentumTransport with mandatory simulationType (laminar/RAS/LES)."
+    },
+    {
+      "source_id": "f11-rheology",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v11/transport-rheology",
+      "locator": "8.3 Transport/rheology models",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "Foundation 11 reads viscosity nu from constant/physicalProperties and viscosityModel from momentumTransport."
+    },
+    {
+      "source_id": "f11-running",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v11/running-applications",
+      "locator": "3.3 Running applications - foamRun -help",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "Foundation 11 foamRun options include -case, -fileHandler, -libs, -noFunctionObjects, -parallel, -solver <name>, -help."
+    },
+    {
+      "source_id": "f11-pitzdaily-ctrl",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-11/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+      "locator": "Version 11 header; solver entry; functions",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "Foundation 11 tutorial controlDict uses solver incompressibleFluid and #includeFunc patchAverage."
+    }
+  ]
+}

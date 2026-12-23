@@ -1,0 +1,57 @@
+[
+  {
+    "entry_id": "esi.v2412.fvScheme.zoneBlended",
+    "edition": "esi",
+    "release": "v2412",
+    "kind": "fvScheme",
+    "target_file": "system/fvSchemes",
+    "key_path": "zoneBlended",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "news-v2412",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+        "locator": "Numerics; Solvers and physical models; Post-processing; Usability",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2412.functionObject.surfaceCourantNumber",
+    "edition": "esi",
+    "release": "v2412",
+    "kind": "functionObject",
+    "target_file": "system/controlDict",
+    "key_path": "surfaceCourantNumber",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "news-v2412"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "news-v2412",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+        "locator": "Numerics; Solvers and physical models; Post-processing; Usability",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  }
+]

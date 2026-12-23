@@ -285,16 +285,33 @@
     "target_file": "",
     "key_path": "icoFoam",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
-    "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Solver",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
-    }
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-icofoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-icofoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-icofoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/icoFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
   },
   {
     "entry_id": "esi.v2312.utility.blockMesh",
@@ -1067,5 +1084,1145 @@
       "source": "OpenFOAM.com / ESI v2312 source inventory",
       "execution": "draft-only"
     }
+  },
+  {
+    "entry_id": "esi.v2312.solver.simpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "simpleFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-simplefoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-simplefoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-simplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/simpleFoam",
+        "locator": "Overview; Input requirements; Physical models; Solution controls",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-pitzdaily-fvsch",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSchemes",
+        "locator": "Version v2312 header; divSchemes",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-pitzdaily-fvsol",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSolution",
+        "locator": "Version v2312 header; SIMPLE; relaxationFactors",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.pimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "pimpleFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-pimplefoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-pimplefoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-pimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/pimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-tjunction-ctrl",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/pimpleFoam/RAS/TJunction/system/controlDict",
+        "locator": "functions { probes { ... } }",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.interFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "interFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-interfoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-interfoam"
+        ]
+      },
+      {
+        "field": "p_rgh",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-interfoam"
+        ]
+      },
+      {
+        "field": "alpha.water",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-interfoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-interfoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/multiphase/interFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.rhoSimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "rhoSimpleFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-rhosimplefoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-rhosimplefoam"
+        ]
+      },
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-rhosimplefoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-rhosimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/compressible/rhoSimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.rhoPimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "rhoPimpleFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-rhopimplefoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-rhopimplefoam"
+        ]
+      },
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-rhopimplefoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-rhopimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/compressible/rhoPimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.buoyantSimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "buoyantSimpleFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoysimplefoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoysimplefoam"
+        ]
+      },
+      {
+        "field": "p_rgh",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoysimplefoam"
+        ]
+      },
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoysimplefoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-buoysimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/buoyantSimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.buoyantPimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "buoyantPimpleFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoypimplefoam"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoypimplefoam"
+        ]
+      },
+      {
+        "field": "p_rgh",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoypimplefoam"
+        ]
+      },
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-buoypimplefoam"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-buoypimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/buoyantPimpleFoam/",
+        "locator": "Fields; Models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.chtMultiRegionFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "chtMultiRegionFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-cht"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-cht"
+        ]
+      },
+      {
+        "field": "p_rgh",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-cht"
+        ]
+      },
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-cht"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-cht",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/chtMultiRegionFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.potentialFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "potentialFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-potential"
+        ]
+      },
+      {
+        "field": "p",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-potential"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-potential",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/potentialFoam/",
+        "locator": "Input requirements; Solution controls; Command line options",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.laplacianFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "laplacianFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-laplacian"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-laplacian",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/laplacianFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.solver.scalarTransportFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "scalarTransportFoam",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [
+      {
+        "field": "U",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-scalar"
+        ]
+      },
+      {
+        "field": "T",
+        "value": "mandatory",
+        "source_ids": [
+          "doc-2312-scalar"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "doc-2312-scalar",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/scalarTransportFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.controlDict.functions",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/controlDict",
+    "key_path": "controlDict.functions",
+    "parameters": [
+      {
+        "name": "functions",
+        "value_type": "subdict",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-functionobjects"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-functionobjects",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/",
+        "locator": "Run-time",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-pitzdaily-ctrl",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/controlDict",
+        "locator": "Version v2312 header; functions block",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.fvSchemes.ddtSchemes",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/fvSchemes",
+    "key_path": "fvSchemes.ddtSchemes",
+    "parameters": [
+      {
+        "name": "default",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-steadystate"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-fvschemes",
+        "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvschemes/",
+        "locator": "Example fvSchemes dictionary",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-steadystate",
+        "url": "https://doc.openfoam.com/2312/tools/processing/numerics/schemes/time/rtm/steadyState/",
+        "locator": "Usage",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-pitzdaily-fvsch",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSchemes",
+        "locator": "Version v2312 header; divSchemes",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.fvSchemes.divSchemes",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/fvSchemes",
+    "key_path": "fvSchemes.divSchemes",
+    "parameters": [
+      {
+        "name": "default",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-fvschemes"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-fvschemes",
+        "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvschemes/",
+        "locator": "Example fvSchemes dictionary",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-pitzdaily-fvsch",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSchemes",
+        "locator": "Version v2312 header; divSchemes",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.fvSolution.solvers",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/fvSolution",
+    "key_path": "fvSolution.solvers",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-fvsolution",
+        "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvsolution/",
+        "locator": "Example fvSolution dictionary",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-pitzdaily-fvsol",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSolution",
+        "locator": "Version v2312 header; SIMPLE; relaxationFactors",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.fvSolution.SIMPLE",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/fvSolution",
+    "key_path": "fvSolution.SIMPLE",
+    "parameters": [
+      {
+        "name": "nNonOrthogonalCorrectors",
+        "value_type": "label",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "esi-v2312-pitzdaily-fvsol"
+        ]
+      },
+      {
+        "name": "consistent",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "esi-v2312-pitzdaily-fvsol"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "esi-v2312-pitzdaily-fvsol",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSolution",
+        "locator": "Version v2312 header; SIMPLE; relaxationFactors",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.fvSolution.PISO",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/fvSolution",
+    "key_path": "fvSolution.PISO",
+    "parameters": [
+      {
+        "name": "nCorrectors",
+        "value_type": "label",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-fvsolution"
+        ]
+      },
+      {
+        "name": "nNonOrthogonalCorrectors",
+        "value_type": "label",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-fvsolution"
+        ]
+      },
+      {
+        "name": "pRefCell",
+        "value_type": "label",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-fvsolution"
+        ]
+      },
+      {
+        "name": "pRefValue",
+        "value_type": "scalar",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-fvsolution"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-fvsolution",
+        "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvsolution/",
+        "locator": "Example fvSolution dictionary",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.turbulenceProperties.simulationType",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "constant/turbulenceProperties",
+    "key_path": "turbulenceProperties.simulationType",
+    "parameters": [
+      {
+        "name": "simulationType",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-turbulence"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-turbulence",
+        "url": "https://doc.openfoam.com/2312/tools/processing/models/turbulence/",
+        "locator": "Usage; Mesh requirements",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "required": true,
+    "default_status": "unknown",
+    "choices": [
+      "RAS",
+      "DES",
+      "LES"
+    ]
+  },
+  {
+    "entry_id": "esi.v2312.keyword.turbulenceProperties.RAS",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "constant/turbulenceProperties",
+    "key_path": "turbulenceProperties.RAS",
+    "parameters": [
+      {
+        "name": "RASModel",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-turbulence"
+        ]
+      },
+      {
+        "name": "turbulence",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-turbulence"
+        ]
+      },
+      {
+        "name": "printCoeffs",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-turbulence"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-turbulence",
+        "url": "https://doc.openfoam.com/2312/tools/processing/models/turbulence/",
+        "locator": "Usage; Mesh requirements",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.transportProperties.transportModel",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "constant/transportProperties",
+    "key_path": "transportProperties.transportModel",
+    "parameters": [
+      {
+        "name": "transportModel",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "Newtonian"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "esi-v2312-pitzdaily-transport"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "esi-v2312-pitzdaily-transport",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/constant/transportProperties",
+        "locator": "Version v2312 header; transportModel; nu",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "default_status": "unknown",
+    "choices": [
+      "Newtonian"
+    ]
+  },
+  {
+    "entry_id": "esi.v2312.keyword.transportProperties.nu",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "constant/transportProperties",
+    "key_path": "transportProperties.nu",
+    "parameters": [
+      {
+        "name": "nu",
+        "value_type": "scalar",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "esi-v2312-pitzdaily-transport"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "esi-v2312-pitzdaily-transport",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/constant/transportProperties",
+        "locator": "Version v2312 header; transportModel; nu",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "scalar",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.functionObject.probes",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "functionObject",
+    "target_file": "system/functions",
+    "key_path": "probes",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [
+          "probes"
+        ],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-probes"
+        ]
+      },
+      {
+        "name": "libs",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-probes"
+        ]
+      },
+      {
+        "name": "probeLocations",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-probes"
+        ]
+      },
+      {
+        "name": "fields",
+        "value_type": "list",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-probes"
+        ]
+      },
+      {
+        "name": "interpolationScheme",
+        "value_type": "word",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "cell",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-probes"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-probes",
+        "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/sampling/probes/",
+        "locator": "Usage; mandatory entries table",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "esi-v2312-tjunction-ctrl",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/pimpleFoam/RAS/TJunction/system/controlDict",
+        "locator": "functions { probes { ... } }",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "subdict",
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.controlDict.application",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/controlDict",
+    "key_path": "controlDict.application",
+    "parameters": [
+      {
+        "name": "application",
+        "value_type": "word",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-controldict"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-controldict",
+        "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/controldict/",
+        "locator": "Example controlDict dictionary",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-icofoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/icoFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-simplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/simpleFoam",
+        "locator": "Overview; Input requirements; Physical models; Solution controls",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-pimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/pimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-interfoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/multiphase/interFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-rhosimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/compressible/rhoSimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-rhopimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/compressible/rhoPimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-buoysimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/buoyantSimpleFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-buoypimplefoam",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/buoyantPimpleFoam/",
+        "locator": "Fields; Models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-cht",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/chtMultiRegionFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-potential",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/potentialFoam/",
+        "locator": "Input requirements; Solution controls; Command line options",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-laplacian",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/laplacianFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-scalar",
+        "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/scalarTransportFoam/",
+        "locator": "Input requirements; Physical models",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "word",
+    "required": true,
+    "default_status": "unknown",
+    "choices": [
+      "icoFoam",
+      "simpleFoam",
+      "pimpleFoam",
+      "interFoam",
+      "rhoSimpleFoam",
+      "rhoPimpleFoam",
+      "buoyantSimpleFoam",
+      "buoyantPimpleFoam",
+      "chtMultiRegionFoam",
+      "potentialFoam",
+      "laplacianFoam",
+      "scalarTransportFoam"
+    ]
   }
 ]

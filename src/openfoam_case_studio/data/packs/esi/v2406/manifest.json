@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "pack_id": "esi.v2406",
+  "edition": "esi",
+  "release": "v2406",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "c36c3191a36634eebcedd56cfd7343e7329a9a460e37edbeaf77af5210ab2c0a"
+  },
+  "entry_count": 3,
+  "provenance": [
+    {
+      "source_id": "news-v2406",
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+      "locator": "Upgrading; Pre-processing; Solvers and physical models; Post-processing",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2406",
+      "summary": "June 2024 release adding createViewFactors, freezeParticles cloud function object and viewFactorHeatFlux; announces C++14 to C++17 move in 2024."
+    }
+  ]
+}

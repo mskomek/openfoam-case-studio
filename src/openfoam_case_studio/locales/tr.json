@@ -200,5 +200,11 @@
   "message.edition_mismatch": "Seçilen kayıt, etkin vakadan farklı bir dağıtım veya sürüme ait.",
   "message.target_mismatch": "Seçilen sözlük kaydı etkin dosyayla eşleşmiyor.",
   "message.unverified_draft": "Bu kayıt için tam sürüm kanıtı yok; açıkça işaretlenmiş taslak yorum olarak ekleyin veya resmî belgeleri inceleyin.",
-  "action.undo_insert": "Son eklemeyi geri al"
+  "action.undo_insert": "Son eklemeyi geri al",
+  "button.load_starter": "Başlangıç vakasını yükle",
+  "access.workflow_hint": "Adım hazırlık ayrıntıları",
+  "workflow.ready_hint": "Hazır: içerik ve dosyalar arası denetimler geçti.",
+  "workflow.needs_hint": "Dikkat gerekiyor: {reasons}",
+  "message.confirm_starter": "{solver} için eksiksiz bir başlangıç vakası oluşturulsun mu? Mevcut vaka dosyaları değiştirilecek.",
+  "status.starter_loaded": "{solver} için başlangıç vakası yüklendi"
 }

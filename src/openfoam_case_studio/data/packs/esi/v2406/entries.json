@@ -1,0 +1,91 @@
+[
+  {
+    "entry_id": "esi.v2406.utility.createViewFactors",
+    "edition": "esi",
+    "release": "v2406",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "createViewFactors",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "news-v2406",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+        "locator": "Upgrading; Pre-processing; Solvers and physical models; Post-processing",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2406.functionObject.viewFactorHeatFlux",
+    "edition": "esi",
+    "release": "v2406",
+    "kind": "functionObject",
+    "target_file": "system/controlDict",
+    "key_path": "viewFactorHeatFlux",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "news-v2406"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "news-v2406",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+        "locator": "Upgrading; Pre-processing; Solvers and physical models; Post-processing",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  },
+  {
+    "entry_id": "esi.v2406.functionObject.freezeParticles",
+    "edition": "esi",
+    "release": "v2406",
+    "kind": "functionObject",
+    "target_file": "constant/fvOptions",
+    "key_path": "freezeParticles",
+    "parameters": [
+      {
+        "name": "type",
+        "value_type": "word",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "news-v2406"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "news-v2406",
+        "url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+        "locator": "Upgrading; Pre-processing; Solvers and physical models; Post-processing",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "default_status": "unknown"
+  }
+]

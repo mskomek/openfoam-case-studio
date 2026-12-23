@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "pack_id": "esi.v2506",
+  "edition": "esi",
+  "release": "v2506",
+  "algorithm": "sha256",
+  "files": {
+    "entries.json": "dc67b67cf199d33650baadb002e84112867c4fbfffd45d52ca39c2c2928c08a4"
+  },
+  "entry_count": 1,
+  "provenance": [
+    {
+      "source_id": "news-v2506",
+      "url": "https://www.openfoam.com/news/main-news/openfoam-v2506",
+      "locator": "News; Post-processing; Parallel",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2506",
+      "summary": "June 2025 release adding fieldStatistics function object and announcing migration of public code repositories from develop.openfoam.com to gitlab.com/openfoam."
+    }
+  ]
+}

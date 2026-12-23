@@ -5,9 +5,9 @@
   "release": "12",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "998cd2782a9e1bfa43210b22e8653cb0ee49f162e35506699722f17a188a1738"
+    "entries.json": "2d330ce1b6032942ff1aeaf4c066a1d479706b75a3016b9574c83b58af07ee6e"
   },
-  "entry_count": 16,
+  "entry_count": 20,
   "provenance": [
     {
       "source_id": "f12-file-format",
@@ -25,7 +25,7 @@
       "accessed_utc": "2026-12-23",
       "edition": "foundation",
       "release": "12",
-      "summary": "Foundation OpenFOAM v12 controlDict keywords, choices and documented defaults."
+      "summary": "Foundation 12 controlDict time-control and functions keywords."
     },
     {
       "source_id": "f12-running",
@@ -34,7 +34,7 @@
       "accessed_utc": "2026-12-23",
       "edition": "foundation",
       "release": "12",
-      "summary": "Foundation OpenFOAM v12 command-line invocation options."
+      "summary": "Foundation 12 foamRun command-line options."
     },
     {
       "source_id": "f12-case-structure",
@@ -53,6 +53,51 @@
       "edition": "foundation",
       "release": "12",
       "summary": "Foundation OpenFOAM version 12 tutorial controlDict example."
+    },
+    {
+      "source_id": "f12-case",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/case-file-structure",
+      "locator": "4.1 File structure of OpenFOAM cases",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation 12 constant directory holds physicalProperties and momentumTransport; system holds controlDict, fvSchemes and fvSolution."
+    },
+    {
+      "source_id": "f12-turbulence",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/turbulence",
+      "locator": "8.2 Turbulence models",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation 12 constant/momentumTransport with simulationType and RAS model sub-dictionary; laminar uses viscosity from physicalProperties."
+    },
+    {
+      "source_id": "f12-rheology",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/transport-rheology",
+      "locator": "8.3 Transport/rheology models",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation 12 viscosityModel defaults to Newtonian and viscosity nu comes from constant/physicalProperties."
+    },
+    {
+      "source_id": "f12-pitzdaily-ctrl",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/tutorials/incompressibleFluid/pitzDaily/system/controlDict",
+      "locator": "Version 12 header; solver entry",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation 12 tutorial controlDict uses solver incompressibleFluid."
+    },
+    {
+      "source_id": "f12-file-format-full",
+      "url": "https://doc.cfd.direct/openfoam/user-guide-v12/basic-file-format",
+      "locator": "4.2.9 Fields; 4.2.11 Including files",
+      "accessed_utc": "2026-12-23",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "Foundation field files require dimensions/internalField/boundaryField; #includeFunc reads a single functionObject config from case system or etc; #includeModel reads fvModel from constant."
     }
   ]
 }

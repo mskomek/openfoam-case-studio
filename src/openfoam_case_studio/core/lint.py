@@ -11,9 +11,14 @@ from pathlib import Path
 
 from .case_io import MAX_CASE_FILES, discover_case_files, read_dictionary
 from .openfoam_core import FIELD_DIMS, lex, parse_text
+from .version_facts import (
+    ESI_ORDER, FOUNDATION_ORDER, distribution_conflicts,
+    load_version_facts, release_docs_url, solver_spec, version_boundary_findings,
+)
 
+KNOWN_V2312_SOLVERS = frozenset(load_version_facts()["esi_v2312_solvers"])
 MAX_FILES = MAX_CASE_FILES
-SUPPORTED_RELEASES = ("v2312",)
+SUPPORTED_RELEASES = ESI_ORDER + FOUNDATION_ORDER
 RULES = {
     "OF-DICT-001": ("error", "OpenFOAM dictionary structure is malformed."),
     "OF-CASE-001": ("warning", "The case is missing a required top-level directory or dictionary."),
@@ -27,6 +32,20 @@ RULES = {
     "OF-SEC-001": ("error", "Executable directives and unsafe include paths are never evaluated."),
 }
 OFFICIAL_DOCS = "https://doc.openfoam.com/2312/"
+
+
+def _edition_for(release: str) -> str:
+    return "esi" if release in ESI_ORDER else "foundation"
+
+
+def _boundary_diag(message: str, file_name: str, release: str,
+                   url: str | None = None) -> Diagnostic:
+    item = _diag("OF-CROSS-001", message, file_name)
+    if url:
+        item = Diagnostic(item.rule_id, item.severity, item.message, item.file,
+                          item.line, item.column, item.certainty, item.explanation,
+                          item.suggested_fix, url)
+    return item
 
 
 @dataclass(frozen=True)
@@ -124,8 +143,15 @@ def dimension_exponents(value: str) -> tuple[int, ...] | None:
 def lint_text(text: str, file_name: str = "", options=None,
               *, release: str = "v2312") -> FileResult:
     if release not in SUPPORTED_RELEASES:
-        raise ValueError(f"unsupported OpenFOAM release {release!r}; supported: v2312")
+        raise ValueError(f"unsupported OpenFOAM release {release!r}; supported: {SUPPORTED_RELEASES}")
+    edition = _edition_for(release)
     result = FileResult(file=file_name or "<buffer>")
+    for message in distribution_conflicts(edition, text, result.file):
+        result.diagnostics.append(_boundary_diag(message, result.file, release,
+                                                 release_docs_url(edition, release)))
+    for finding in version_boundary_findings(edition, release, text, result.file):
+        result.diagnostics.append(_boundary_diag(finding["message"], result.file,
+                                                 release, finding["url"]))
     parsed = parse_text(text)
     for issue in parsed.issues:
         result.diagnostics.append(_diag("OF-DICT-001", issue.message, result.file, issue.line))
@@ -144,13 +170,15 @@ def lint_text(text: str, file_name: str = "", options=None,
     name = Path(result.file).name
     entries = parsed.entries
     if name == "controlDict":
-        required = ("application", "startFrom", "stopAt", "endTime", "deltaT", "writeControl", "writeInterval")
+        solver_key = "solver" if edition == "foundation" else "application"
+        required = (solver_key, "startFrom", "stopAt", "endTime", "deltaT",
+                    "writeControl", "writeInterval")
         for key in required:
             if not _value(entries, key).strip():
                 result.diagnostics.append(_diag("OF-CTRL-001", f"controlDict is missing '{key}'.",
                                                 result.file, 1, fix=f"Add a valid {key} entry."))
         application = _value(entries, "application").strip().strip('"')
-        if application and application not in {"icoFoam", "simpleFoam", "pimpleFoam", "chtMultiRegionSimpleFoam"}:
+        if application and application not in KNOWN_V2312_SOLVERS:
             result.diagnostics.append(_diag("OF-SOLVER-001", f"Solver '{application}' is outside the v2312 static profile.",
                                             result.file, _line_for(text, "application"), "info"))
     elif name == "fvSchemes":
@@ -165,9 +193,12 @@ def lint_text(text: str, file_name: str = "", options=None,
         for key in ("vertices", "blocks", "boundary"):
             if key not in entries:
                 result.diagnostics.append(_diag("OF-MESH-001", f"blockMeshDict is missing '{key}'.", result.file))
-    elif name in FIELD_DIMS:
+    elif name in FIELD_DIMS or (name == "p" and isinstance(options, dict)
+                                and options.get("pressure") == "absolute"):
         expected = dimension_exponents(_value(entries, "dimensions")) if "dimensions" in entries else None
-        reference = dimension_exponents(FIELD_DIMS[name])
+        ref_text = "[1 -1 -2 0 0 0 0]" if (name == "p" and isinstance(options, dict)
+                                          and options.get("pressure") == "absolute") else FIELD_DIMS.get(name)
+        reference = dimension_exponents(ref_text) if ref_text else None
         if expected is not None and expected != reference:
             result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' dimensions differ from the v2312 reference.",
                                             result.file, _line_for(text, "dimensions"), "info"))
@@ -187,13 +218,25 @@ def _dictionary_paths(root: Path) -> list[Path]:
 def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=None,
               progress_callback=None) -> LintRunResult:
     if release not in SUPPORTED_RELEASES:
-        raise ValueError(f"unsupported OpenFOAM release {release!r}; supported: v2312")
+        raise ValueError(f"unsupported OpenFOAM release {release!r}; supported: {SUPPORTED_RELEASES}")
+    edition = _edition_for(release)
     root = Path(case_path).resolve(strict=True)
     if not root.is_dir():
         raise NotADirectoryError(root)
     paths = _dictionary_paths(root)
     relative = {path.relative_to(root).as_posix() for path in paths}
     run = LintRunResult(scanned_files=0)
+    control_spec = None
+    control_path = root / "system" / "controlDict"
+    if control_path.is_file() and not control_path.is_symlink():
+        try:
+            control_entries = parse_text(read_dictionary(control_path)).entries
+            key = "solver" if edition == "foundation" else "application"
+            selected = _value(control_entries, key).strip().strip('"')
+            control_spec = solver_spec(selected, edition=edition, release=release) if selected else None
+        except (OSError, ValueError):
+            control_spec = None
+    lint_options = ({"pressure": control_spec["pressure"]} if control_spec else None)
     for index, path in enumerate(paths, 1):
         if cancel_event is not None and cancel_event.is_set():
             run.cancelled = True
@@ -201,7 +244,7 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
         rel = path.relative_to(root).as_posix()
         try:
             text = read_dictionary(path)
-            item = lint_text(text, rel, release=release)
+            item = lint_text(text, rel, lint_options, release=release)
         except (OSError, ValueError) as exc:
             item = FileResult(rel, [_diag("OF-DICT-001", f"Cannot read dictionary: {exc}", rel)])
         run.files.append(item)
@@ -223,13 +266,31 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
     control = root / "system" / "controlDict"
     if control.is_file() and not control.is_symlink():
         try:
-            solver = _value(parse_text(read_dictionary(control)).entries, "application").strip().strip('"')
+            control_entries = parse_text(read_dictionary(control)).entries
+            key = "solver" if edition == "foundation" else "application"
+            solver = _value(control_entries, key).strip().strip('"')
         except (OSError, ValueError):
             solver = ""
-        needed = {
-            "icoFoam": ("U", "p"), "simpleFoam": ("U", "p"),
-            "pimpleFoam": ("U", "p"), "chtMultiRegionSimpleFoam": ("U", "p", "T"),
-        }.get(solver, ())
+        spec = solver_spec(solver, edition=edition, release=release) if solver else None
+        needed = list(spec["fields"]) if spec else []
+        if spec and spec.get("turbulence") == "RAS":
+            turb_rel = ("constant/momentumTransport" if edition == "foundation"
+                        else "constant/turbulenceProperties")
+            turb_text = ""
+            turb_path = root / turb_rel
+            if turb_path.is_file() and not turb_path.is_symlink():
+                try:
+                    turb_text = read_dictionary(turb_path)
+                except (OSError, ValueError):
+                    pass
+            model_match = re.search(r"\b(?:RASModel|model)\s+(\S+)\s*;", turb_text)
+            model = model_match.group(1) if model_match else "kEpsilon"
+            extra = ("k", "epsilon") if model == "kEpsilon" else ("k", "omega")
+            needed.extend(item for item in extra if item not in needed)
+            if turb_rel not in relative:
+                run.files.append(FileResult(turb_rel, [_diag(
+                    "OF-CROSS-001", f"controlDict selects {solver}, but {turb_rel} is missing.",
+                    turb_rel, fix=f"Create {turb_rel} or choose a laminar setup.")]))
         for field_name in needed:
             if f"0/{field_name}" not in relative:
                 run.files.append(FileResult("0", [_diag(

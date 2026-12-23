@@ -44,7 +44,10 @@ def _write_pack(folder: Path, manifest: dict, entries: list) -> Path:
 
 def test_all_shipped_packs_verify_and_stay_edition_isolated():
     registry = load_registry(PACKS)
-    assert {pack.pack_id for pack in registry.packs} == {"esi.v2312", "foundation.12"}
+    assert {pack.pack_id for pack in registry.packs} == {
+        "esi.v2312", "esi.v2406", "esi.v2412", "esi.v2506",
+        "foundation.11", "foundation.12", "foundation.13",
+    }
     foundation = registry.require("foundation.12.keyword.controlDict.writeFormat",
                                   edition="foundation", release="12")
     assert foundation["default_value"] == "ascii"
@@ -152,4 +155,7 @@ def test_registry_cli_validate_prints_pack_and_migration_summary(capsys):
     output = json.loads(capsys.readouterr().out)
     assert output["status"] == "PASS"
     assert output["legacy"] == {"file": "command_catalog.json", "entries": 18}
-    assert {item["pack_id"] for item in output["packs"]} == {"esi.v2312", "foundation.12"}
+    assert {item["pack_id"] for item in output["packs"]} == {
+        "esi.v2312", "esi.v2406", "esi.v2412", "esi.v2506",
+        "foundation.11", "foundation.12", "foundation.13",
+    }

@@ -5,9 +5,9 @@
   "release": "v2312",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "8622654cec290fc843a383aa89076beb2e8d191c92ac0f7f8726af684872deec"
+    "entries.json": "20da4e284ff7ec521ff7c084eaeace27ad204ad6456546153d894c300b44dabb"
   },
-  "entry_count": 25,
+  "entry_count": 48,
   "provenance": [
     {
       "source_id": "doc-2312-blockmesh",
@@ -71,6 +71,240 @@
       "edition": "esi",
       "release": "v2312",
       "summary": "Official ESI OpenFOAM v2312 source archive directory (release identity only)."
+    },
+    {
+      "source_id": "doc-2312-icofoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/icoFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Transient laminar incompressible solver needing kinematic p and U; no turbulence model."
+    },
+    {
+      "source_id": "doc-2312-simplefoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/simpleFoam",
+      "locator": "Overview; Input requirements; Physical models; Solution controls",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Steady incompressible SIMPLE solver needing kinematic p and U, constant/turbulenceProperties, steadyState ddt and U/p solver entries."
+    },
+    {
+      "source_id": "esi-v2312-pitzdaily-fvsch",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSchemes",
+      "locator": "Version v2312 header; divSchemes",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version steady simpleFoam schemes use ddtSchemes steadyState and bounded divergence schemes for phi,U,k,epsilon."
+    },
+    {
+      "source_id": "esi-v2312-pitzdaily-fvsol",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/fvSolution",
+      "locator": "Version v2312 header; SIMPLE; relaxationFactors",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version tutorial uses GAMG for p, smoothSolver for U/k/epsilon, a SIMPLE block and relaxationFactors.equations."
+    },
+    {
+      "source_id": "doc-2312-pimplefoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/incompressible/pimpleFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Transient incompressible solver needing kinematic p and U plus constant/turbulenceProperties."
+    },
+    {
+      "source_id": "esi-v2312-tjunction-ctrl",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/pimpleFoam/RAS/TJunction/system/controlDict",
+      "locator": "functions { probes { ... } }",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version tutorial defines probes inline in controlDict with libs (sampling), fields (p U) and probeLocations."
+    },
+    {
+      "source_id": "doc-2312-interfoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/multiphase/interFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Multiphase VoF solver needing p, p_rgh and U (pressure in Pa) plus constant/turbulenceProperties."
+    },
+    {
+      "source_id": "doc-2312-rhosimplefoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/compressible/rhoSimpleFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Steady compressible solver needing p, U and T (p in Pa) with constant/turbulenceProperties and constant/thermophysicalModels."
+    },
+    {
+      "source_id": "doc-2312-rhopimplefoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/compressible/rhoPimpleFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Transient compressible solver needing p, U and T with constant/turbulenceProperties and constant/thermophysicalModels."
+    },
+    {
+      "source_id": "doc-2312-buoysimplefoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/buoyantSimpleFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Steady buoyant compressible SIMPLE solver needing p, p_rgh, U and T plus turbulence and thermophysical model files."
+    },
+    {
+      "source_id": "doc-2312-buoypimplefoam",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/buoyantPimpleFoam/",
+      "locator": "Fields; Models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Transient buoyant compressible solver requiring p, p_rgh, U and T volFields plus turbulence and thermophysical model files."
+    },
+    {
+      "source_id": "doc-2312-cht",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/heat-transfer/chtMultiRegionFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Conjugate heat transfer solver needing p, p_rgh, U and T in fluid regions and T in solid regions."
+    },
+    {
+      "source_id": "doc-2312-potential",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/potentialFoam/",
+      "locator": "Input requirements; Solution controls; Command line options",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Steady potential-flow initialisation solver needing p or Phi plus U, with Phi solver entry and -pName/-initialiseUBCs/-writePhi/-writep options."
+    },
+    {
+      "source_id": "doc-2312-laplacian",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/laplacianFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Scalar diffusion solver for T reading diffusion coefficient DT from constant/transportProperties."
+    },
+    {
+      "source_id": "doc-2312-scalar",
+      "url": "https://doc.openfoam.com/2312/tools/processing/solvers/rtm/basic/scalarTransportFoam/",
+      "locator": "Input requirements; Physical models",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Scalar advection-diffusion solver needing U and T with diffusion coefficient DT in constant/transportProperties."
+    },
+    {
+      "source_id": "doc-2312-controldict",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/controldict/",
+      "locator": "Example controlDict dictionary",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Run control keys include application, startFrom, startTime, stopAt, endTime, deltaT, writeControl, writeInterval, purgeWrite, writeFormat, writePrecision, writeCompression, timeFormat, timePrecision, runTimeModifiable."
+    },
+    {
+      "source_id": "doc-2312-fvschemes",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvschemes/",
+      "locator": "Example fvSchemes dictionary",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Six scheme blocks (ddt, grad, div, laplacian, interpolation, snGrad); example uses Euler and Gauss linear."
+    },
+    {
+      "source_id": "doc-2312-fvsolution",
+      "url": "https://doc.openfoam.com/2312/fundamentals/case-structure/fvsolution/",
+      "locator": "Example fvSolution dictionary",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "solvers block with PCG/DIC for p, smoothSolver/symGaussSeidel for U, and PISO control keys."
+    },
+    {
+      "source_id": "doc-2312-turbulence",
+      "url": "https://doc.openfoam.com/2312/tools/processing/models/turbulence/",
+      "locator": "Usage; Mesh requirements",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Turbulence is configured in constant/turbulenceProperties with simulationType RAS/DES/LES and a matching model sub-dictionary."
+    },
+    {
+      "source_id": "doc-2312-steadystate",
+      "url": "https://doc.openfoam.com/2312/tools/processing/numerics/schemes/time/rtm/steadyState/",
+      "locator": "Usage",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Steady-state time scheme is selected with ddtSchemes default steadyState."
+    },
+    {
+      "source_id": "doc-2312-functionobjects",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/",
+      "locator": "Run-time",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Run-time function objects are listed in the functions sub-dictionary of system/controlDict with type and libs entries."
+    },
+    {
+      "source_id": "doc-2312-probes",
+      "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/sampling/probes/",
+      "locator": "Usage; mandatory entries table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "probes function object requires type probes, libs (sampling), probeLocations (vectorList) and fields (wordRes); interpolationScheme defaults to cell."
+    },
+    {
+      "source_id": "esi-v2312-pitzdaily-ctrl",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/system/controlDict",
+      "locator": "Version v2312 header; functions block",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version tutorial shows application simpleFoam and functions { #includeFunc streamlines }."
+    },
+    {
+      "source_id": "esi-v2312-pitzdaily-U",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/0/U",
+      "locator": "Version v2312 header; boundaryField",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version volVectorField U uses [0 1 -1 0 0 0 0], fixedValue inlet, zeroGradient outlet and noSlip/empty walls."
+    },
+    {
+      "source_id": "esi-v2312-pitzdaily-p",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/0/p",
+      "locator": "Version v2312 header; boundaryField",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version volScalarField p uses kinematic dimensions [0 2 -2 0 0 0 0] with zeroGradient inlet and fixedValue outlet."
+    },
+    {
+      "source_id": "esi-v2312-pitzdaily-transport",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/tutorials/incompressible/simpleFoam/pitzDaily/constant/transportProperties",
+      "locator": "Version v2312 header; transportModel; nu",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version tutorial transportProperties sets transportModel Newtonian and nu 1e-05."
     }
   ]
 }

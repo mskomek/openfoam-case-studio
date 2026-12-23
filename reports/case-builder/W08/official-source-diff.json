@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "edition": "esi",
+  "accessed_utc": "2026-12-23",
+  "method": "Exact-version official ESI release announcements and exact-version documentation/tutorial files opened directly; facts only, no copied manual or GPLv3 source text.",
+  "releases": {
+    "v2312": {
+      "date": "2023-12",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2312",
+      "doc_tree": "https://doc.openfoam.com/2312/",
+      "cxx_standard": "C++14",
+      "notes": "Baseline for W06/W07 exact-version solver, physics and numerics inventory."
+    },
+    "v2406": {
+      "date": "2024-06",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+      "doc_tree": null,
+      "cxx_standard": "C++17 planned in 2024",
+      "notes": "Extends v2312; announces minimum C++ standard increase from C++14 to C++17 in 2024."
+    },
+    "v2412": {
+      "date": "2024-12",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "doc_tree": null,
+      "cxx_standard": "C++17",
+      "notes": "Extends v2406; updated to C++17."
+    },
+    "v2506": {
+      "date": "2025-06",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2506",
+      "doc_tree": null,
+      "cxx_standard": "C++17",
+      "notes": "Extends v2412; announces public repository migration from develop.openfoam.com to gitlab.com/openfoam."
+    }
+  },
+  "changes": [
+    {
+      "item": "createViewFactors",
+      "kind": "utility",
+      "change": "added",
+      "introduced_in": "v2406",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+      "summary": "New pre-processing application announced in the v2406 release notes."
+    },
+    {
+      "item": "viewFactorHeatFlux",
+      "kind": "functionObject",
+      "change": "added",
+      "introduced_in": "v2406",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+      "summary": "New post-processing function object announced in v2406."
+    },
+    {
+      "item": "freezeParticles",
+      "kind": "functionObject",
+      "change": "added",
+      "introduced_in": "v2406",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2406",
+      "summary": "New cloud function object announced in v2406."
+    },
+    {
+      "item": "zoneBlended",
+      "kind": "fvScheme",
+      "change": "added",
+      "introduced_in": "v2412",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "summary": "New scheme announced under Numerics in v2412."
+    },
+    {
+      "item": "surfaceCourantNumber",
+      "kind": "functionObject",
+      "change": "added",
+      "introduced_in": "v2412",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "summary": "New finite-area function object announced in v2412."
+    },
+    {
+      "item": "fieldStatistics",
+      "kind": "functionObject",
+      "change": "added",
+      "introduced_in": "v2506",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2506",
+      "summary": "New function object announced in v2506."
+    },
+    {
+      "item": "simpleFoam dynamicMesh support",
+      "kind": "solver-capability",
+      "change": "enhanced",
+      "introduced_in": "v2412",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "summary": "Release notes describe new dynamicMesh support in simpleFoam."
+    },
+    {
+      "item": "C++17",
+      "kind": "build-requirement",
+      "change": "changed",
+      "introduced_in": "v2412",
+      "edition": "esi",
+      "source_url": "https://www.openfoam.com/news/main-news/openfoam-v2412",
+      "summary": "v2412 release notes state the code is updated to C++17; v2406 announced the upcoming increase."
+    }
+  ],
+  "unresolved": [
+    "No exact-version v2406/v2412/v2506 doc.openfoam.com tree is published (doc.openfoam.com root lists 2212, 2306, 2312, 2606 only, opened 2026-12-23); no exact-version keyword/default tables are claimed for those releases."
+  ]
+}
