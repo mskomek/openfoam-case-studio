@@ -6,33 +6,27 @@ from pathlib import Path
 
 import wx
 
-from openfoam_case_studio.core.case_io import safe_relative_path, write_case_file
+from openfoam_case_studio.core.case_io import (
+    read_text_info, safe_relative_path, write_case_file,
+)
 from openfoam_case_studio.core.job_script import generate_script
 from openfoam_case_studio.core.openfoam_core.safe_patch import sha256_bytes
 from openfoam_case_studio.core.openfoam_v2312.jobs import JobDraft
+from openfoam_case_studio.core.studio.form_sync import (
+    FORM_FIELDS, STEPS, apply_form_values, load_form_values,
+)
 from openfoam_case_studio.core.studio.patch_plan import PatchOp, PatchPlan, apply, preview
+from openfoam_case_studio.core.text_encoding import encode_text
 from . import i18n
 
-STEPS = (
-    ("workflow.geometry", "system/blockMeshDict", "FoamFile\n{ version 2.0; format ascii; class dictionary; object blockMeshDict; }\n\nvertices ();\nblocks ();\nboundary ();\n"),
-    ("workflow.physics", "constant/transportProperties", "FoamFile\n{ version 2.0; format ascii; class dictionary; object transportProperties; }\n\ntransportModel Newtonian;\nnu [0 2 -1 0 0 0 0] 1e-05;\n"),
-    ("workflow.boundary", "0/U", "FoamFile\n{ version 2.0; format ascii; class volVectorField; object U; }\n\ndimensions [0 1 -1 0 0 0 0];\ninternalField uniform (0 0 0);\nboundaryField {}\n"),
-    ("workflow.numerics", "system/fvSchemes", "FoamFile\n{ version 2.0; format ascii; class dictionary; object fvSchemes; }\n\nddtSchemes { default Euler; }\ngradSchemes { default Gauss linear; }\ndivSchemes { default none; }\nlaplacianSchemes { default Gauss linear corrected; }\ninterpolationSchemes { default linear; }\nsnGradSchemes { default corrected; }\n"),
-    ("workflow.solver", "system/controlDict", "FoamFile\n{ version 2.0; format ascii; class dictionary; object controlDict; }\n\napplication simpleFoam;\nstartFrom startTime;\nstopAt endTime;\nendTime 1000;\ndeltaT 1;\nwriteControl timeStep;\nwriteInterval 100;\n"),
-    ("workflow.post", "system/functions", "functions\n{\n    // Add reviewed function-object settings here.\n}\n"),
-    ("workflow.job", "Allrun.generated.sh", "#!/bin/bash\n# Draft only. Review the script before use.\ncd \"$(dirname \"$0\")\"\nblockMesh\nsimpleFoam\n"),
-)
-FORM_FIELDS = (
-    (("form.length_x", "1"), ("form.length_y", "1"), ("form.length_z", "1"),
-     ("form.cells_x", "10"), ("form.cells_y", "10"), ("form.cells_z", "10")),
-    (("form.transport_model", "Newtonian"), ("form.viscosity", "1e-05")),
-    (("form.patch_name", "inlet"), ("form.velocity", "(1 0 0)")),
-    (("form.time_scheme", "Euler"),),
-    (("form.solver", "simpleFoam"), ("form.end_time", "1000"),
-     ("form.delta_t", "1"), ("form.write_interval", "100")),
-    (("form.function_name", "sample"), ("form.function_type", "probes")),
-    (("form.solver", "simpleFoam"), ("form.module", ""),
-     ("form.ranks", "1"), ("form.walltime_min", "60")),
+STEP_CONTENT = (
+    "FoamFile\n{ version 2.0; format ascii; class dictionary; object blockMeshDict; }\n\nvertices ();\nblocks ();\nboundary ();\n",
+    "FoamFile\n{ version 2.0; format ascii; class dictionary; object transportProperties; }\n\ntransportModel Newtonian;\nnu [0 2 -1 0 0 0 0] 1e-05;\n",
+    "FoamFile\n{ version 2.0; format ascii; class volVectorField; object U; }\n\ndimensions [0 1 -1 0 0 0 0];\ninternalField uniform (0 0 0);\nboundaryField {}\n",
+    "FoamFile\n{ version 2.0; format ascii; class dictionary; object fvSchemes; }\n\nddtSchemes { default Euler; }\ngradSchemes { default Gauss linear; }\ndivSchemes { default none; }\nlaplacianSchemes { default Gauss linear corrected; }\ninterpolationSchemes { default linear; }\nsnGradSchemes { default corrected; }\n",
+    "FoamFile\n{ version 2.0; format ascii; class dictionary; object controlDict; }\n\napplication simpleFoam;\nstartFrom startTime;\nstopAt endTime;\nendTime 1000;\ndeltaT 1;\nwriteControl timeStep;\nwriteInterval 100;\n",
+    "functions\n{\n    // Add reviewed function-object settings here.\n}\n",
+    "#!/bin/bash\n# Draft only. Review the script before use.\ncd \"$(dirname \"$0\")\"\nblockMesh\nsimpleFoam\n",
 )
 
 
@@ -42,6 +36,7 @@ class WorkflowPane(wx.Panel):
         self.case_root = Path(case_root).resolve() if case_root else None
         self._diagnostics = []
         self._original: bytes | None = None
+        self._encoding, self._eol = "utf-8", "LF"
         self._plan: PatchPlan | None = None
         self.steps = wx.ListBox(self)
         self.steps.SetName(i18n.text("access.workflow_steps"))
@@ -125,7 +120,7 @@ class WorkflowPane(wx.Panel):
 
     def _fill_steps(self):
         labels = []
-        for key, relative, _content in STEPS:
+        for key, relative in STEPS:
             state = self._step_state(relative)
             labels.append(f"{i18n.text(key)}  ·  {i18n.text('workflow.status.' + state)}")
         self.steps.Set(labels)
@@ -141,27 +136,34 @@ class WorkflowPane(wx.Panel):
         index = self.steps.GetSelection()
         if index == wx.NOT_FOUND:
             return
-        key, relative, content = STEPS[index]
-        self._build_form(index)
+        key, relative = STEPS[index]
         self.path.SetValue(relative)
         target = self.case_root / relative if self.case_root else None
-        try:
-            self._original = target.read_bytes() if target and target.is_file() and not target.is_symlink() else None
-            current = self._original.decode("utf-8", "replace") if self._original is not None else content
-        except OSError:
-            self._original = None
-            current = content
+        self._original = None
+        self._encoding, self._eol = "utf-8", "LF"
+        current = STEP_CONTENT[index]
+        if target and target.is_file() and not target.is_symlink():
+            try:
+                info = read_text_info(target)
+                self._original = target.read_bytes()
+                self._encoding, self._eol = info.encoding, info.eol
+                current = info.text
+            except (OSError, ValueError):
+                self._original = None
+                current = STEP_CONTENT[index]
         self.content.SetValue(current)
+        self._build_form(index, current)
         self.preview_text.Clear()
         self._plan = None
 
-    def _build_form(self, index):
+    def _build_form(self, index, text: str = ""):
+        values = load_form_values(index, text)
         self.form_sizer.Clear(True)
         self.form_controls.clear()
         self.form_labels.clear()
-        for key, default in FORM_FIELDS[index]:
+        for key, _default in FORM_FIELDS[index]:
             label = wx.StaticText(self.form_panel, label=i18n.text(key))
-            control = wx.TextCtrl(self.form_panel, value=default)
+            control = wx.TextCtrl(self.form_panel, value=values[key])
             self.form_sizer.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
             self.form_sizer.Add(control, 1, wx.EXPAND)
             self.form_labels.append((label, key))
@@ -172,6 +174,24 @@ class WorkflowPane(wx.Panel):
     def _apply_form(self, _event=None):
         values = {key: control.GetValue().strip() for key, control in self.form_controls.items()}
         index = self.steps.GetSelection()
+        base = self._content_base()
+        if base:
+            content = apply_form_values(index, base, values, load_form_values(index, base))
+        else:
+            content = self._new_step_content(index, values)
+        self.content.SetValue(content)
+        self.preview_text.Clear()
+        self._plan = None
+
+    def _content_base(self) -> str:
+        if self._original is not None and self.case_root is not None:
+            try:
+                return read_text_info(self.case_root / safe_relative_path(self.path.GetValue().strip())).text
+            except (OSError, ValueError):
+                return self._original.decode(self._encoding, "replace")
+        return self.content.GetValue()
+
+    def _new_step_content(self, index, values):
         if index == 0:
             lx, ly, lz = (values[f"form.length_{axis}"] for axis in "xyz")
             nx, ny, nz = (values[f"form.cells_{axis}"] for axis in "xyz")
@@ -212,10 +232,8 @@ class WorkflowPane(wx.Panel):
                 content = generate_script(draft).content
             except (ValueError, TypeError) as exc:
                 wx.MessageBox(str(exc), i18n.text("workflow.title"), wx.OK | wx.ICON_WARNING, self)
-                return
-        self.content.SetValue(content)
-        self.preview_text.Clear()
-        self._plan = None
+                return ""
+        return content
 
     def build_preview(self, _event=None):
         if self.case_root is None:
@@ -223,8 +241,13 @@ class WorkflowPane(wx.Panel):
         relative = self.path.GetValue().strip()
         safe = safe_relative_path(relative)
         target = self.case_root / safe
-        self._original = target.read_bytes() if target.is_file() and not target.is_symlink() else None
-        new_bytes = self.content.GetValue().encode("utf-8")
+        self._original = None
+        self._encoding, self._eol = "utf-8", "LF"
+        if target.is_file() and not target.is_symlink():
+            info = read_text_info(target)
+            self._original = target.read_bytes()
+            self._encoding, self._eol = info.encoding, info.eol
+        new_bytes = encode_text(self.content.GetValue(), self._encoding, self._eol)
         action = "replace" if self._original is not None else "create"
         op = PatchOp(node_id=STEPS[self.steps.GetSelection()][0], tool="Case Studio form",
                      relpath=relative, action=action, new_bytes=new_bytes,

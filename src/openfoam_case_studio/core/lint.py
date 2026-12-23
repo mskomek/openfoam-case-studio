@@ -104,6 +104,23 @@ def _line_for(text: str, token: str) -> int:
     return 1
 
 
+def dimension_exponents(value: str) -> tuple[int, ...] | None:
+    """Parse the seven numeric exponents of a dimensionSet, ignoring whitespace/comments."""
+    clean = re.sub(r"//[^\n]*|/\*.*?\*/", " ", value, flags=re.S).strip()
+    if not (clean.startswith("[") and clean.endswith("]")):
+        return None
+    tokens = clean[1:-1].split()
+    if len(tokens) != 7:
+        return None
+    try:
+        numbers = [float(token) for token in tokens]
+    except ValueError:
+        return None
+    if not all(number.is_integer() for number in numbers):
+        return None
+    return tuple(int(number) for number in numbers)
+
+
 def lint_text(text: str, file_name: str = "", options=None,
               *, release: str = "v2312") -> FileResult:
     if release not in SUPPORTED_RELEASES:
@@ -149,8 +166,13 @@ def lint_text(text: str, file_name: str = "", options=None,
             if key not in entries:
                 result.diagnostics.append(_diag("OF-MESH-001", f"blockMeshDict is missing '{key}'.", result.file))
     elif name in FIELD_DIMS:
-        if "dimensions" in entries and _value(entries, "dimensions").strip() != FIELD_DIMS[name]:
+        expected = dimension_exponents(_value(entries, "dimensions")) if "dimensions" in entries else None
+        reference = dimension_exponents(FIELD_DIMS[name])
+        if expected is not None and expected != reference:
             result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' dimensions differ from the v2312 reference.",
+                                            result.file, _line_for(text, "dimensions"), "info"))
+        elif "dimensions" in entries and expected is None:
+            result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' has an unreadable dimensions entry.",
                                             result.file, _line_for(text, "dimensions"), "info"))
         if "boundaryField" not in entries:
             result.diagnostics.append(_diag("OF-BC-001", f"Field '{name}' has no boundaryField block.", result.file))

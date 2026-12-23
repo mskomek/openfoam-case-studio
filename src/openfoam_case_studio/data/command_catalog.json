@@ -2,13 +2,30 @@
   {
     "name": "blockMesh",
     "category": "Mesh",
+    "verification_status": "documented",
+    "source": "https://doc.openfoam.com/2312/fundamentals/command-line/",
+    "parameters": [],
+    "execution": "documented-draft",
+    "description": "Structured hexahedral mesh generator driven by system/blockMeshDict."
+  },
+  {
+    "name": "checkMesh",
+    "category": "Mesh",
     "verification_status": "source-inventory",
     "source": "OpenFOAM.com / ESI v2312 source inventory",
     "parameters": [],
     "execution": "draft-only"
   },
   {
-    "name": "checkMesh",
+    "name": "chtMultiRegionSimpleFoam",
+    "category": "Solver",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "createPatch",
     "category": "Mesh",
     "verification_status": "source-inventory",
     "source": "OpenFOAM.com / ESI v2312 source inventory",
@@ -24,7 +41,7 @@
     "execution": "draft-only"
   },
   {
-    "name": "splitMeshRegions",
+    "name": "extrudeMesh",
     "category": "Mesh",
     "verification_status": "source-inventory",
     "source": "OpenFOAM.com / ESI v2312 source inventory",
@@ -40,8 +57,16 @@
     "execution": "draft-only"
   },
   {
-    "name": "chtMultiRegionSimpleFoam",
-    "category": "Solver",
+    "name": "mergeMeshes",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "postProcess",
+    "category": "Postprocessing",
     "verification_status": "source-inventory",
     "source": "OpenFOAM.com / ESI v2312 source inventory",
     "parameters": [],
@@ -56,12 +81,70 @@
     "execution": "draft-only"
   },
   {
-    "name": "postProcess",
-    "category": "Postprocessing",
+    "name": "renumberMesh",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "setFields",
+    "category": "Field",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "snappyHexMesh",
+    "category": "Mesh",
+    "verification_status": "documented",
+    "source": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/",
+    "parameters": [],
+    "execution": "documented-draft",
+    "description": "Split-hex mesh generator driven by system/snappyHexMeshDict."
+  },
+  {
+    "name": "splitMeshRegions",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "surfaceFeatureExtract",
+    "category": "Mesh",
+    "verification_status": "source-inventory",
+    "source": "OpenFOAM.com / ESI v2312 source inventory",
+    "parameters": [],
+    "execution": "draft-only"
+  },
+  {
+    "name": "surfaceTransformPoints",
+    "category": "Mesh",
+    "verification_status": "documented",
+    "source": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/surfaceTransformPoints/",
+    "parameters": [],
+    "execution": "documented-draft",
+    "description": "Translate, rotate and scale surface geometry files."
+  },
+  {
+    "name": "topoSet",
+    "category": "Mesh",
+    "verification_status": "documented",
+    "source": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/topoSet/",
+    "parameters": [],
+    "execution": "documented-draft",
+    "description": "Cell, face and point set and zone manipulation driven by system/topoSetDict."
+  },
+  {
+    "name": "transformPoints",
+    "category": "Mesh",
     "verification_status": "source-inventory",
     "source": "OpenFOAM.com / ESI v2312 source inventory",
     "parameters": [],
     "execution": "draft-only"
   }
 ]
-

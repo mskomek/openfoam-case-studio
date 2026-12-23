@@ -87,8 +87,15 @@ class FramePreferencesMixin:
     def _context_label(self, editor):
         if not editor:
             return i18n.text("status.context_empty")
-        return i18n.text("status.context").format(
+        label = i18n.text("status.context").format(
             dialect=i18n.text("dialect.openfoam"), release=self.release_choice.GetValue())
+        encoding = getattr(editor, "file_encoding", "utf-8")
+        eol = getattr(editor, "file_eol", "LF")
+        label += i18n.text("status.encoding").format(
+            encoding=_encoding_label(encoding), eol=eol)
+        if getattr(editor, "read_only", False):
+            label += " · " + i18n.text("status.readonly")
+        return label
 
     def _update_context(self, editor):
         self.SetStatusText(self._context_label(editor), 1)
@@ -104,3 +111,8 @@ class FramePreferencesMixin:
 
     def _set_status(self, message):
         self.SetStatusText(message, 0)
+
+
+def _encoding_label(encoding: str) -> str:
+    from openfoam_case_studio.core.text_encoding import DISPLAY_NAMES
+    return DISPLAY_NAMES.get(encoding, encoding.upper())

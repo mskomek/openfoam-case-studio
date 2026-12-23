@@ -9,9 +9,10 @@ from .tree_support import TreeContextMenu, TreeExpansionMemory, tree_path
 
 
 class CatalogPane(wx.Panel):
-    def __init__(self, parent, on_insert):
+    def __init__(self, parent, on_insert, on_insert_with_edit=None):
         super().__init__(parent)
         self._on_insert = on_insert
+        self._on_insert_with_edit = on_insert_with_edit
         self._commands = []
         self._matched = []
         self._visible = []
@@ -33,13 +34,18 @@ class CatalogPane(wx.Panel):
         self.detail_label = wx.StaticText(self, label=i18n.text("catalog.select_hint"))
         self.detail = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY)
         self.insert_button = wx.Button(self, label=i18n.text("button.insert"))
+        self.insert_edit_button = wx.Button(self, label=i18n.text("button.insert_with_edit"))
+        buttons = wx.BoxSizer(wx.HORIZONTAL)
+        buttons.AddStretchSpacer(1)
+        buttons.Add(self.insert_button, 0, wx.RIGHT, self.FromDIP(6))
+        buttons.Add(self.insert_edit_button)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.search, 0, wx.EXPAND | wx.ALL, self.FromDIP(6))
         layout.Add(self.tree, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, self.FromDIP(6))
         layout.Add(self.detail_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(6))
         layout.Add(self.list, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, self.FromDIP(6))
         layout.Add(self.detail, 1, wx.EXPAND | wx.ALL, self.FromDIP(6))
-        layout.Add(self.insert_button, 0, wx.ALIGN_RIGHT | wx.ALL, self.FromDIP(6))
+        layout.Add(buttons, 0, wx.EXPAND | wx.ALL, self.FromDIP(6))
         self.SetSizer(layout)
         self.search.Bind(wx.EVT_TEXT, self._filter)
         self.tree.Bind(wx.EVT_TREE_SEL_CHANGED, self._tree_selected)
@@ -47,6 +53,7 @@ class CatalogPane(wx.Panel):
         self.list.Bind(wx.EVT_LIST_ITEM_SELECTED, self._select)
         self.list.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self._insert)
         self.insert_button.Bind(wx.EVT_BUTTON, self._insert)
+        self.insert_edit_button.Bind(wx.EVT_BUTTON, self._insert_with_edit)
 
     def set_commands(self, commands):
         self._commands = list(commands)
@@ -66,6 +73,7 @@ class CatalogPane(wx.Panel):
             column.SetText(i18n.text(key))
             self.list.SetColumn(index, column)
         self.insert_button.SetLabel(i18n.text("button.insert"))
+        self.insert_edit_button.SetLabel(i18n.text("button.insert_with_edit"))
         self.detail_label.SetLabel(i18n.text("catalog.select_hint"))
 
     def selected_command(self):
@@ -193,3 +201,8 @@ class CatalogPane(wx.Panel):
         item = self.selected_command()
         if item:
             self._on_insert(str(item.get("name", "")))
+
+    def _insert_with_edit(self, _event):
+        item = self.selected_command()
+        if item and self._on_insert_with_edit:
+            self._on_insert_with_edit(str(item.get("name", "")))

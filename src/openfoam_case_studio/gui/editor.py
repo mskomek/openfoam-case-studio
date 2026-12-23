@@ -19,6 +19,11 @@ class CaseEditor(stc.StyledTextCtrl):
         self._on_change, self._on_cursor = on_change, on_cursor
         self._on_font_size = on_font_size
         self.font_size, self.theme = int(font_size), theme
+        self.file_encoding = "utf-8"
+        self.file_eol = "LF"
+        self.read_only = False
+        self.encoding_reason = ""
+        self.SetEOLMode(stc.STC_EOL_LF)
         self._messages: dict[int, list[str]] = {}
         self.SetMarginType(0, stc.STC_MARGIN_NUMBER)
         self.SetMarginType(1, stc.STC_MARGIN_SYMBOL)
@@ -113,6 +118,26 @@ class CaseEditor(stc.StyledTextCtrl):
         self._configure_font()
         if self._on_font_size:
             self._on_font_size(self.font_size)
+
+    def apply_text_info(self, info):
+        """Load decoded bytes with their encoding/EOL and lock unsafe files."""
+        self.file_encoding = info.encoding
+        self.file_eol = info.eol
+        self.read_only = info.read_only
+        self.encoding_reason = info.reason
+        from openfoam_case_studio.core.text_encoding import convert_eol
+        self.SetEOLMode(stc.STC_EOL_LF)
+        self.SetText(convert_eol(info.text, "LF"))
+        self.SetReadOnly(info.read_only)
+        self.GotoPos(self.GetTextLength())
+        self.SetSavePoint()
+
+    def apply_conversion(self, encoding: str, eol: str):
+        """Change the in-memory encoding/EOL style for the next save."""
+        from openfoam_case_studio.core.text_encoding import DISPLAY_NAMES, EOL_STYLES
+        if encoding not in DISPLAY_NAMES or eol not in EOL_STYLES:
+            raise ValueError("unsupported conversion target")
+        self.file_encoding, self.file_eol = encoding, eol
 
     def clear_diagnostics(self):
         for severity in MARKERS:

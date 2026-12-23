@@ -6,13 +6,15 @@ from pathlib import Path
 
 import wx
 
-from openfoam_case_studio.core.case_io import atomic_write_text
+from openfoam_case_studio.core.case_io import atomic_write_bytes
 from openfoam_case_studio.core.document import (
     CASE_CONTROL_DICT,
     create_case,
     create_dictionary,
 )
+from openfoam_case_studio.core.text_encoding import encode_text
 from . import i18n
+from .convert_dialog import ConvertDialog
 from .editor import CaseEditor
 from .new_document_dialog import NewDocumentDialog
 
@@ -43,8 +45,13 @@ class FrameDocumentsMixin:
                     return False
                 path = Path(dialog.GetPath())
                 editor.file_path = path
+        if getattr(editor, "read_only", False):
+            wx.MessageBox(editor.encoding_reason or i18n.text("status.readonly"),
+                          i18n.text("action.save"), wx.OK | wx.ICON_WARNING, self)
+            return False
         try:
-            atomic_write_text(path, editor.GetText())
+            payload = encode_text(editor.GetText(), editor.file_encoding, editor.file_eol)
+            atomic_write_bytes(path, payload)
         except (OSError, ValueError) as exc:
             wx.MessageBox(f"{i18n.text('message.save_failed')}\n{exc}",
                           i18n.text("action.save"), wx.OK | wx.ICON_ERROR, self)
@@ -106,3 +113,22 @@ class FrameDocumentsMixin:
 
     def new_case(self):
         return self._create_document("case")
+
+    def convert_document(self):
+        """Offer encoding and LF/CRLF conversion for the active document."""
+        editor = self._active_editor()
+        if editor is None or editor.read_only:
+            return None
+        with ConvertDialog(self, editor.file_encoding, editor.file_eol) as dialog:
+            if dialog.ShowModal() != wx.ID_OK:
+                return None
+            encoding, eol = dialog.selection()
+        try:
+            editor.apply_conversion(encoding, eol)
+        except (OSError, ValueError) as exc:
+            wx.MessageBox(str(exc), i18n.text("dialog.convert"), wx.OK | wx.ICON_WARNING, self)
+            return None
+        self._update_context(editor)
+        self._set_status(i18n.text("status.converted").format(
+            encoding=editor.file_encoding, eol=editor.file_eol))
+        return (editor.file_encoding, editor.file_eol)

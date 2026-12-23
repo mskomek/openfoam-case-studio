@@ -1,11 +1,434 @@
 [
   {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.addLayers",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "addLayers",
+    "parameters": [
+      {
+        "name": "addLayers",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "switch",
+    "required": false,
+    "default_status": "unknown",
+    "default_value": null
+  },
+  {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.castellatedMesh",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "castellatedMesh",
+    "parameters": [
+      {
+        "name": "castellatedMesh",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "switch",
+    "required": false,
+    "default_status": "unknown",
+    "default_value": null
+  },
+  {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.debug",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "debug",
+    "parameters": [
+      {
+        "name": "debug",
+        "value_type": "label",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "0",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "label",
+    "required": false,
+    "default_status": "documented",
+    "default_value": "0"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.keepPatches",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "keepPatches",
+    "parameters": [
+      {
+        "name": "keepPatches",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "no",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "switch",
+    "required": false,
+    "default_status": "documented",
+    "default_value": "no"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.mergePatchFaces",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "mergePatchFaces",
+    "parameters": [
+      {
+        "name": "mergePatchFaces",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "yes",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "switch",
+    "required": false,
+    "default_status": "documented",
+    "default_value": "yes"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.singleRegionName",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "singleRegionName",
+    "parameters": [
+      {
+        "name": "singleRegionName",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "documented",
+        "default_value": "yes",
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "switch",
+    "required": false,
+    "default_status": "documented",
+    "default_value": "yes"
+  },
+  {
+    "entry_id": "esi.v2312.keyword.snappyHexMeshDict.snap",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "keyword",
+    "target_file": "system/snappyHexMeshDict",
+    "key_path": "snap",
+    "parameters": [
+      {
+        "name": "snap",
+        "value_type": "switch",
+        "required": false,
+        "default_status": "unknown",
+        "default_value": null,
+        "choices": [],
+        "dimensions": null,
+        "source_ids": [
+          "doc-2312-snappy-quickref"
+        ]
+      }
+    ],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "value_type": "switch",
+    "required": false,
+    "default_status": "unknown",
+    "default_value": null
+  },
+  {
+    "entry_id": "esi.v2312.solver.chtMultiRegionSimpleFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "chtMultiRegionSimpleFoam",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Solver",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.solver.icoFoam",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "solver",
+    "target_file": "",
+    "key_path": "icoFoam",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Solver",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
     "entry_id": "esi.v2312.utility.blockMesh",
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
     "target_file": "",
     "key_path": "blockMesh",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-command-line",
+        "url": "https://doc.openfoam.com/2312/fundamentals/command-line/",
+        "locator": "Basic usage: blockMesh -help; Navigation: checkMesh tab completion",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-blockmesh",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/blockMesh/blockmesh/",
+        "locator": "Usage: blockMeshDict sections",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-case",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-command-line"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-command-line"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-merge-points",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-no-clean",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-command-line"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-sets",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-time",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-command-line"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-verbose",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-write-vtk",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-doc",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-help",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-help-compat",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        },
+        {
+          "flag": "-help-full",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-command-line"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.checkMesh",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "checkMesh",
     "parameters": [],
     "verification_status": "unverified",
     "parameter_status": "unknown",
@@ -19,12 +442,12 @@
     }
   },
   {
-    "entry_id": "esi.v2312.utility.checkMesh",
+    "entry_id": "esi.v2312.utility.createPatch",
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
     "target_file": "",
-    "key_path": "checkMesh",
+    "key_path": "createPatch",
     "parameters": [],
     "verification_status": "unverified",
     "parameter_status": "unknown",
@@ -57,12 +480,12 @@
     }
   },
   {
-    "entry_id": "esi.v2312.utility.splitMeshRegions",
+    "entry_id": "esi.v2312.utility.extrudeMesh",
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
     "target_file": "",
-    "key_path": "splitMeshRegions",
+    "key_path": "extrudeMesh",
     "parameters": [],
     "verification_status": "unverified",
     "parameter_status": "unknown",
@@ -76,12 +499,12 @@
     }
   },
   {
-    "entry_id": "esi.v2312.solver.icoFoam",
+    "entry_id": "esi.v2312.utility.mergeMeshes",
     "edition": "esi",
     "release": "v2312",
-    "kind": "solver",
+    "kind": "utility",
     "target_file": "",
-    "key_path": "icoFoam",
+    "key_path": "mergeMeshes",
     "parameters": [],
     "verification_status": "unverified",
     "parameter_status": "unknown",
@@ -89,18 +512,18 @@
     "sources": [],
     "legacy": {
       "file": "command_catalog.json",
-      "category": "Solver",
+      "category": "Mesh",
       "source": "OpenFOAM.com / ESI v2312 source inventory",
       "execution": "draft-only"
     }
   },
   {
-    "entry_id": "esi.v2312.solver.chtMultiRegionSimpleFoam",
+    "entry_id": "esi.v2312.utility.postProcess",
     "edition": "esi",
     "release": "v2312",
-    "kind": "solver",
+    "kind": "utility",
     "target_file": "",
-    "key_path": "chtMultiRegionSimpleFoam",
+    "key_path": "postProcess",
     "parameters": [],
     "verification_status": "unverified",
     "parameter_status": "unknown",
@@ -108,7 +531,7 @@
     "sources": [],
     "legacy": {
       "file": "command_catalog.json",
-      "category": "Solver",
+      "category": "Postprocessing",
       "source": "OpenFOAM.com / ESI v2312 source inventory",
       "execution": "draft-only"
     }
@@ -133,12 +556,12 @@
     }
   },
   {
-    "entry_id": "esi.v2312.utility.postProcess",
+    "entry_id": "esi.v2312.utility.renumberMesh",
     "edition": "esi",
     "release": "v2312",
     "kind": "utility",
     "target_file": "",
-    "key_path": "postProcess",
+    "key_path": "renumberMesh",
     "parameters": [],
     "verification_status": "unverified",
     "parameter_status": "unknown",
@@ -146,7 +569,501 @@
     "sources": [],
     "legacy": {
       "file": "command_catalog.json",
-      "category": "Postprocessing",
+      "category": "Mesh",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.setFields",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "setFields",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Field",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.snappyHexMesh",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "snappyHexMesh",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-snappyhexmesh",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/",
+        "locator": "Usage: snappyHexMesh -help",
+        "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "doc-2312-snappy-quickref",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+        "locator": "Top-level entries table",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-case",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-checkGeometry",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-decomposeParDict",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-dry-run",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-outFile",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-overwrite",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-parallel",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-profiling",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-doc",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-help",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-help-compat",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        },
+        {
+          "flag": "-help-full",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-snappyhexmesh"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.splitMeshRegions",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "splitMeshRegions",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Mesh",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.surfaceFeatureExtract",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "surfaceFeatureExtract",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Mesh",
+      "source": "OpenFOAM.com / ESI v2312 source inventory",
+      "execution": "draft-only"
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.surfaceTransformPoints",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "surfaceTransformPoints",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-surfacetransform",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/surfaceTransformPoints/",
+        "locator": "Synopsis and Options",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-case",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-auto-centre",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ]
+        },
+        {
+          "flag": "-centre",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-read-format",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-read-scale",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-recentre",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ]
+        },
+        {
+          "flag": "-rollPitchYaw",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-rotate-x",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "scalar"
+        },
+        {
+          "flag": "-rotate-y",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "scalar"
+        },
+        {
+          "flag": "-rotate-z",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "scalar"
+        },
+        {
+          "flag": "-translate",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-write-format",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-write-scale",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-yawPitchRoll",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-doc",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ]
+        },
+        {
+          "flag": "-help",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ]
+        },
+        {
+          "flag": "-help-compat",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ]
+        },
+        {
+          "flag": "-help-full",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-surfacetransform"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.topoSet",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "topoSet",
+    "parameters": [],
+    "verification_status": "documented",
+    "parameter_status": "partial",
+    "field_evidence": [],
+    "sources": [
+      {
+        "source_id": "doc-2312-toposet",
+        "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/topoSet/",
+        "locator": "Usage: topoSet -help; actions list",
+        "accessed_utc": "2026-12-23"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-case",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-toposet"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-constant",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-decomposeParDict",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-toposet"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-toposet"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-latestTime",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-noSync",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-noZero",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-parallel",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-toposet"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-time",
+          "takes_value": true,
+          "source_ids": [
+            "doc-2312-toposet"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-doc",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-help",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        },
+        {
+          "flag": "-help-full",
+          "takes_value": false,
+          "source_ids": [
+            "doc-2312-toposet"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "entry_id": "esi.v2312.utility.transformPoints",
+    "edition": "esi",
+    "release": "v2312",
+    "kind": "utility",
+    "target_file": "",
+    "key_path": "transformPoints",
+    "parameters": [],
+    "verification_status": "unverified",
+    "parameter_status": "unknown",
+    "field_evidence": [],
+    "sources": [],
+    "legacy": {
+      "file": "command_catalog.json",
+      "category": "Mesh",
       "source": "OpenFOAM.com / ESI v2312 source inventory",
       "execution": "draft-only"
     }

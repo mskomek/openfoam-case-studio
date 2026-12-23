@@ -10,8 +10,10 @@ from pathlib import Path
 import wx
 import wx.aui as aui
 
-from openfoam_case_studio.core.case_io import read_dictionary
+from openfoam_case_studio.core.case_io import read_text_info
 from openfoam_case_studio.core.lint import Diagnostic, lint_case, lint_text
+from openfoam_case_studio.core.registry import load_registry
+from openfoam_case_studio.core.text_encoding import TextInfo
 from . import i18n
 from .catalog_pane import CatalogPane
 from .chrome import build_menus, build_toolbar
@@ -20,6 +22,7 @@ from .details import RuleDetailsPane
 from .diagnostics import DiagnosticsPane
 from .editor import CaseEditor
 from .frame_documents import FrameDocumentsMixin
+from .frame_insert import FrameInsertMixin
 from .job_dialog import JobScriptDialog
 from .preferences import read_preferences, write_preferences
 from .project_tree import CaseTree
@@ -28,7 +31,7 @@ from .welcome import WelcomePanel
 from .workflow_pane import WorkflowPane
 
 
-class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
+class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameInsertMixin, wx.Frame):
     """Main case editor with background scanning and local-only workflow writes."""
 
     def __init__(self, parent=None, initial_path: str | Path | None = None):
@@ -39,6 +42,8 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
         self._root: Path | None = None
         self._recent: list[str] = []
         self._diagnostics: list[Diagnostic] = []
+        self._catalog_commands: list[dict] = []
+        self._registry = load_registry()
         self._config = wx.Config("OpenFoamCaseStudio")
         self._preferences = read_preferences(self._config)
         self._auto_lint = self._preferences["auto_lint"]
@@ -76,7 +81,8 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
         self.diagnostics = DiagnosticsPane(self, self._on_diagnostic)
         self.details = RuleDetailsPane(self, self._open_doc_item, self._apply_fix)
         self.workflow_pane = WorkflowPane(self, None)
-        self.catalog_pane = CatalogPane(self, self._insert_command)
+        self.catalog_pane = CatalogPane(self, self._insert_command,
+                                        self._insert_command_with_edit)
         self._view_panes = (("case", "pane.case"), ("diagnostics", "pane.diagnostics"),
                             ("details", "pane.details"), ("workflow", "pane.workflow"),
                             ("catalog", "pane.catalog"))
@@ -173,18 +179,20 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
                 self._update_context(editor)
                 return
         try:
-            value = content if content is not None else read_dictionary(file_path)
+            info = read_text_info(file_path)
         except (OSError, ValueError) as exc:
             wx.MessageBox(str(exc), i18n.text("dialog.open"), wx.OK | wx.ICON_ERROR, self)
             return
+        if content is not None:
+            info = TextInfo(content, info.encoding, info.eol, info.bom,
+                            info.read_only, info.reason)
         editor = CaseEditor(self.notebook, on_change=lambda: self._schedule_auto_lint(editor),
                             on_cursor=self._cursor_changed,
                             on_font_size=self._font_size_changed,
                             font_size=self._preferences["font_size"],
                             theme=self._preferences["theme"])
         editor.file_path = file_path
-        editor.SetText(value)
-        editor.SetSavePoint()
+        editor.apply_text_info(info)
         self.notebook.AddPage(editor, file_path.name, select=True)
         self.center_book.SetSelection(1)
         if self._root is None:
@@ -193,6 +201,9 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
             self.workflow_pane.set_case(self._root)
         self._remember(file_path)
         self._update_context(editor)
+        if info.read_only:
+            self._set_status(i18n.text("status.readonly"))
+            wx.MessageBox(info.reason, i18n.text("dialog.open"), wx.OK | wx.ICON_WARNING, self)
 
     def _page_changed(self, event):
         event.Skip()
@@ -407,14 +418,9 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, wx.Frame):
         threading.Thread(target=load, daemon=True, name="openfoam-command-catalog").start()
 
     def _show_catalog(self, commands):
-        self.catalog_pane.set_commands(commands)
+        self._catalog_commands = list(commands)
+        self.catalog_pane.set_commands(self._catalog_commands)
         self.toggle_pane("catalog", True)
-
-    def _insert_command(self, command):
-        editor = self._active_editor()
-        if editor:
-            editor.AddText(command)
-            editor.SetFocus()
 
     def generate_job_script(self):
         if self._root is None:

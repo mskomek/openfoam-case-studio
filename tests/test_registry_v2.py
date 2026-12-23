@@ -52,8 +52,10 @@ def test_all_shipped_packs_verify_and_stay_edition_isolated():
     with pytest.raises(EditionMismatchError):
         registry.require(foundation["entry_id"], edition="esi", release="v2312")
     esi = registry.require("esi.v2312.utility.blockMesh", edition="esi", release="v2312")
-    assert esi["verification_status"] == "unverified"
-    assert esi["sources"] == []
+    assert esi["verification_status"] == "documented"
+    assert esi["sources"] and all("doc.openfoam.com/2312/" in s["url"] for s in esi["sources"])
+    assert registry.require("esi.v2312.utility.createPatch", edition="esi",
+                            release="v2312")["verification_status"] == "unverified"
 
 
 def test_manifest_checksum_rejects_corrupted_and_extra_files(tmp_path):
@@ -131,10 +133,10 @@ def test_legacy_migration_is_backward_compatible_and_unverified():
     legacy = json.loads(LEGACY.read_text(encoding="utf-8"))
     migrated = migrate_legacy_catalog(legacy)
     assert migrated["schema_version"] == 2
-    assert migrated["entry_count"] == len(legacy) == 8
+    assert migrated["entry_count"] == len(legacy) == 18
     assert migrated["migrated_from"] == "command_catalog.json"
     ids = [item["entry_id"] for item in migrated["entries"]]
-    assert len(set(ids)) == 8
+    assert len(set(ids)) == 18
     assert all(item["edition"] == "esi" and item["release"] == "v2312" for item in migrated["entries"])
     assert all(item["verification_status"] == "unverified"
                and item["parameter_status"] == "unknown"
@@ -149,5 +151,5 @@ def test_registry_cli_validate_prints_pack_and_migration_summary(capsys):
     assert registry_main(["validate", "--packs", str(PACKS), "--legacy", str(LEGACY)]) == 0
     output = json.loads(capsys.readouterr().out)
     assert output["status"] == "PASS"
-    assert output["legacy"] == {"file": "command_catalog.json", "entries": 8}
+    assert output["legacy"] == {"file": "command_catalog.json", "entries": 18}
     assert {item["pack_id"] for item in output["packs"]} == {"esi.v2312", "foundation.12"}

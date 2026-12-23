@@ -128,7 +128,7 @@ def test_golden_cli_and_allrun_render_and_provenance():
 
 def test_cli_and_allrun_fail_closed_on_unverified_or_unsafe_inputs():
     with pytest.raises(MissingEvidenceError, match="no documented command-line evidence"):
-        render_cli_command("esi", "v2312", "blockMesh", REGISTRY)
+        render_cli_command("esi", "v2312", "createPatch", REGISTRY)
     with pytest.raises(MissingEvidenceError, match="not documented"):
         render_cli_command("foundation", "12", "foamRun", REGISTRY,
                            options={"-unknownFlag": "value"})
@@ -155,5 +155,5 @@ def test_registry_cli_render_outputs_and_failure_codes(capsys):
     assert payload["provenance"]
     assert registry_main([
         "render-cli", "--edition", "esi", "--release", "v2312",
-        "--command", "blockMesh",
+        "--command", "createPatch",
     ]) == 1

@@ -8,6 +8,8 @@ import os
 import tempfile
 from pathlib import Path, PurePosixPath
 
+from .text_encoding import TextInfo, decode_bytes, encode_text
+
 MAX_DICTIONARY_BYTES = 2 * 1024 * 1024
 MAX_CASE_FILES = 2000
 SKIP_DIRS = frozenset({".git", ".venv", "venv", "__pycache__", "processor0"})
@@ -43,14 +45,22 @@ def discover_case_files(root: str | Path, *, limit: int = MAX_CASE_FILES) -> lis
     return found
 
 
-def read_dictionary(path: str | Path) -> str:
+def read_text_info(path: str | Path) -> TextInfo:
+    """Read a dictionary and report its encoding, EOL style and read-only status."""
     file_path = Path(path)
     if file_path.is_symlink():
         raise ValueError("symbolic links are not read by the standalone case scanner")
     data = file_path.read_bytes()
     if len(data) > MAX_DICTIONARY_BYTES:
         raise ValueError(f"dictionary exceeds {MAX_DICTIONARY_BYTES} bytes")
-    return data.decode("utf-8-sig", errors="replace")
+    return decode_bytes(data)
+
+
+def read_dictionary(path: str | Path) -> str:
+    info = read_text_info(path)
+    if info.read_only:
+        raise ValueError(info.reason or "dictionary cannot be decoded safely")
+    return info.text
 
 
 def _atomic_write_bytes(target: Path, content: bytes) -> None:
@@ -87,16 +97,24 @@ def _check_size(content: bytes) -> None:
         raise ValueError(f"dictionary exceeds {MAX_DICTIONARY_BYTES} bytes")
 
 
-def atomic_write_text(path: str | Path, content: str, *, overwrite: bool = True,
-                      expected_sha256: str | None = None) -> Path:
-    """Atomically write UTF-8 text to an explicit local path, refusing symlinks."""
+def atomic_write_bytes(path: str | Path, content: bytes, *, overwrite: bool = True,
+                       expected_sha256: str | None = None) -> Path:
+    """Atomically write bytes to an explicit local path, refusing symlinks."""
     file_path = Path(path).resolve(strict=False)
     _check_existing(file_path, overwrite, expected_sha256)
-    data = content.encode("utf-8")
-    _check_size(data)
+    _check_size(content)
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    _atomic_write_bytes(file_path, data)
+    _atomic_write_bytes(file_path, content)
     return file_path
+
+
+def atomic_write_text(path: str | Path, content: str, *, overwrite: bool = True,
+                      expected_sha256: str | None = None,
+                      encoding: str = "utf-8", eol: str = "LF") -> Path:
+    """Atomically write encoded text to an explicit local path, refusing symlinks."""
+    data = encode_text(content, encoding, eol)
+    return atomic_write_bytes(path, data, overwrite=overwrite,
+                              expected_sha256=expected_sha256)
 
 
 def write_case_file(root: str | Path, relative: str, content: bytes, *, overwrite: bool = False,

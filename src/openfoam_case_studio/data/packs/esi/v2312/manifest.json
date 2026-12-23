@@ -5,10 +5,64 @@
   "release": "v2312",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "02228e2a2f89bb6fb3b6cae6e84ac48d7d222443665e1ade23b36b29318f6cc2"
+    "entries.json": "8622654cec290fc843a383aa89076beb2e8d191c92ac0f7f8726af684872deec"
   },
-  "entry_count": 8,
+  "entry_count": 25,
   "provenance": [
+    {
+      "source_id": "doc-2312-blockmesh",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/blockMesh/blockmesh/",
+      "locator": "Usage: blockMeshDict sections",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version v2312 blockMesh overview and dictionary sections."
+    },
+    {
+      "source_id": "doc-2312-command-line",
+      "url": "https://doc.openfoam.com/2312/fundamentals/command-line/",
+      "locator": "Basic usage: blockMesh -help; Navigation: checkMesh tab completion",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version v2312 command-line documentation with blockMesh help output."
+    },
+    {
+      "source_id": "doc-2312-snappy-quickref",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/quick-reference/",
+      "locator": "Top-level entries table",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version v2312 snappyHexMeshDict keyword types and documented defaults."
+    },
+    {
+      "source_id": "doc-2312-snappyhexmesh",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/generation/snappyhexmesh/",
+      "locator": "Usage: snappyHexMesh -help",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version v2312 snappyHexMesh help output and dictionary sections."
+    },
+    {
+      "source_id": "doc-2312-surfacetransform",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/surfaceTransformPoints/",
+      "locator": "Synopsis and Options",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version v2312 surfaceTransformPoints documented options."
+    },
+    {
+      "source_id": "doc-2312-toposet",
+      "url": "https://doc.openfoam.com/2312/tools/pre-processing/mesh/manipulation/topoSet/",
+      "locator": "Usage: topoSet -help; actions list",
+      "accessed_utc": "2026-12-23",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Exact-version v2312 topoSet help output and topoSetDict action contracts."
+    },
     {
       "source_id": "esi-v2312-download",
       "url": "https://dl.openfoam.com/source/v2312/",

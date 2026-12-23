@@ -75,6 +75,8 @@ def build_menus(frame):
     _add_item(frame, edit_menu, "action.find", frame.find_text, "Ctrl+F")
     _add_item(frame, edit_menu, "action.replace", frame.replace_text, "Ctrl+H")
     _add_item(frame, edit_menu, "action.goto", frame.goto_line, "Ctrl+G")
+    _add_item(frame, edit_menu, "action.convert", frame.convert_document, "Ctrl+E")
+    _add_item(frame, edit_menu, "action.undo_insert", frame.undo_insert, "Ctrl+U")
     lint_menu = wx.Menu()
     _add_item(frame, lint_menu, "action.lint_file", frame.lint_current, "F6")
     _add_item(frame, lint_menu, "action.lint", frame.lint_project, "Shift+F6")
