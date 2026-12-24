@@ -19,6 +19,7 @@ dev = ["pytest>=8.0", "ruff>=0.9"]
 [project.scripts]
 openfoam-case-studio-lint = "openfoam_case_studio.cli:main"
 openfoam-case-studio-registry = "openfoam_case_studio.core.registry_cli:main"
+openfoam-case-studio-registry-quality = "openfoam_case_studio.core.registry_quality:main"
 
 [project.gui-scripts]
 openfoam-case-studio = "openfoam_case_studio.gui.app:main"

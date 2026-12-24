@@ -144,7 +144,9 @@ class RuleDetailsPane(wx.Panel):
 
 
 def _severity_colour(severity):
-    return {"error": wx.Colour(135, 20, 20),
-            "warning": wx.Colour(105, 62, 0),
-            "info": wx.Colour(55, 55, 55)}.get(
-                severity, wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOWTEXT))
+    colours = {"error": wx.Colour(135, 20, 20),
+               "warning": wx.Colour(105, 62, 0),
+               "info": wx.Colour(55, 55, 55)}
+    if severity in colours:
+        return colours[severity]
+    return wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOWTEXT)

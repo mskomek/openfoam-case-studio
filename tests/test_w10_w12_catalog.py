@@ -40,6 +40,11 @@ def test_w10_boundary_condition_entries_and_render():
                                  edition="esi", release="v2312")
         assert entry["sources"] and all(s["url"].startswith("https://doc.openfoam.com/2312/")
                                         for s in entry["sources"])
+    pressure_inlet = REGISTRY.require(
+        "esi.v2312.boundaryCondition.pressureInletOutletVelocity",
+        edition="esi", release="v2312")
+    assert pressure_inlet["sources"][0]["url"].endswith(
+        "/boundary-conditions/rtm/derived/inletOutlet/pressureInletOutletVelocity/")
     result = render_boundary_condition("esi", "v2312", "noSlip", REGISTRY, patch="walls")
     assert "walls\n    {\n" in result.text and "type              noSlip;" in result.text
     assert any(item["url"].startswith("https://doc.openfoam.com/2312/")

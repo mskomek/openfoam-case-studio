@@ -77,7 +77,7 @@ class FrameDocumentsMixin:
                 event.Veto()
                 return
         event.Skip()
-        wx.CallAfter(self._sync_center)
+        wx.CallAfter(self._if_open, self._sync_center)
 
     def _new_document_dialog(self, kind):
         with NewDocumentDialog(self, kind) as dialog:

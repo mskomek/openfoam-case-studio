@@ -15,13 +15,6 @@ from openfoam_case_studio.gui.prepare_dialog import PrepareRunDialog  # noqa: E4
 from openfoam_case_studio.gui.preferences import read_preferences, write_preferences  # noqa: E402
 
 
-@pytest.fixture(scope="module")
-def wx_app():
-    app = wx.App(False)
-    yield app
-    app.ExitMainLoop()
-
-
 def test_frame_open_lint_localize_close(wx_app):
     fixture = Path(__file__).parent / "fixtures" / "simple_case" / "system" / "controlDict"
     frame = OpenFoamFrame()

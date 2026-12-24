@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from openfoam_case_studio.core.ontology import build_records, filter_records, group_records
+from openfoam_case_studio.core.ontology import (
+    build_records, build_search_index, filter_index, filter_records, group_records,
+)
 from openfoam_case_studio.core.registry import load_registry
 
 pytest.importorskip("wx")
@@ -12,15 +14,6 @@ from openfoam_case_studio.gui.catalog_pane import CatalogPane  # noqa: E402
 from openfoam_case_studio.gui.preferences import (  # noqa: E402
     read_catalog_preferences, write_catalog_preferences,
 )
-
-
-@pytest.fixture(scope="module")
-def wx_app():
-    import wx
-
-    app = wx.App(False)
-    yield app
-    app.ExitMainLoop()
 
 
 def _records():
@@ -61,6 +54,31 @@ def test_w14_filters_and_views_never_hide_unclassified_records():
     assert sum(len(items) for _key, items in groups) == len(esi)
     tree_groups = group_records(records, "dictionary")
     assert {key for key, _items in tree_groups} == {"0/", "constant/", "system/", "CLI", "Unclassified"}
+
+
+def test_w16_indexed_search_matches_full_filter_and_handles_large_catalog():
+    records = _records()
+    expanded = records * 8
+    index = build_search_index(expanded)
+    for query in ("simplefoam", "v2312", "boundary", "missing-term"):
+        expected = filter_records(expanded, view="az", query=query)
+        observed = filter_index(index, view="az", query=query)
+        assert observed == expected
+    assert len(index) == len(expanded)
+
+
+def test_w16_catalog_controls_have_accessible_names(wx_app):
+    frame = __import__("wx").Frame(None)
+    pane = CatalogPane(frame, lambda _name: None)
+    pane.set_records(_records())
+    assert pane.search.GetName()
+    assert pane.tree.GetName()
+    assert pane.list.GetName()
+    assert all(choice.GetName() for choice in pane.filters.choices.values())
+    assert pane.insert_button.GetName()
+    assert pane.insert_edit_button.GetName()
+    pane.Destroy()
+    frame.Destroy()
 
 
 def test_w14_native_browser_views_filters_and_preference_persistence(wx_app, tmp_path):

@@ -23,6 +23,7 @@ def test_openfoam_plugins_export_declarative_contracts(tmp_path):
     assert lint_manifest["id"] == "org.hpcclient.openfoamlint"
     assert lint_manifest["version"] == "0.3.0"
     assert lint_manifest["plugin_api"] == 1
+    assert "entrypoints" in lint_manifest
     assert lint_manifest["entrypoints"]["lint_index"] == "data/lint-index.json"
     index = json.loads((linter / "data/lint-index.json").read_text(encoding="utf-8"))
     assert index["rules"]
@@ -30,9 +31,12 @@ def test_openfoam_plugins_export_declarative_contracts(tmp_path):
     assert hashlib.sha256(rules_path.read_bytes()).hexdigest() == index["rule_files"][0]["sha256"]
     assert studio_manifest["id"] == "org.hpcclient.openfoamcasestudio"
     assert studio_manifest["version"] == "0.4.0"
+    assert studio_manifest["plugin_api"] == 1
     assert set(studio_manifest["capabilities"]) == {"application-tools", "job-template"}
     assert not list(linter.rglob("*.py"))
     assert not list(studio.rglob("*.py"))
+    assert all((Path(item["path"]).suffix != ".py") for item in
+               lint_manifest["files"] + studio_manifest["files"])
 
 
 def test_openfoam_export_cli_writes_both_plugin_payloads(tmp_path, capsys):

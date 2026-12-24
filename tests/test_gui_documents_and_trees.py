@@ -16,13 +16,6 @@ from openfoam_case_studio.gui.new_document_dialog import NewDocumentDialog  # no
 from openfoam_case_studio.gui.tree_support import TreeContextMenu, expanded_keys, tree_path  # noqa: E402
 
 
-@pytest.fixture(scope="module")
-def wx_app():
-    app = wx.App(False)
-    yield app
-    app.ExitMainLoop()
-
-
 def _frame(wx_app):
     frame = OpenFoamFrame()
     frame.Show()

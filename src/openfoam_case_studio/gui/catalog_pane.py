@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import wx
 
-from openfoam_case_studio.core.ontology import filter_records, group_records, stage_label
+from openfoam_case_studio.core.ontology import (
+    build_search_index, filter_index, group_records, stage_label,
+)
 from . import i18n
 from .catalog_filters import CatalogFilterBar
 from .tree_support import TreeContextMenu, TreeExpansionMemory, tree_path
@@ -18,6 +20,8 @@ class CatalogPane(wx.Panel):
         self._on_insert_with_edit = on_insert_with_edit
         self._on_state_change = on_state_change
         self._records: list[dict] = []
+        self._search_index = ()
+        self._filtered_cache: dict[tuple, list[dict]] = {}
         self._filtered: list[dict] = []
         self._visible: list[dict] = []
         self._group_filter: str | None = None
@@ -29,6 +33,7 @@ class CatalogPane(wx.Panel):
         if initial_state:
             self.filters.set_state(initial_state)
         self.search = wx.SearchCtrl(self, style=wx.TE_PROCESS_ENTER)
+        self._search_timer = wx.Timer(self)
         self.search.SetName(i18n.text("field.command_search"))
         self.search.SetDescriptiveText(i18n.text("field.command_search"))
         self.tree = wx.TreeCtrl(self, style=wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT)
@@ -43,6 +48,8 @@ class CatalogPane(wx.Panel):
         self.detail = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY)
         self.insert_button = wx.Button(self, label=i18n.text("button.insert"))
         self.insert_edit_button = wx.Button(self, label=i18n.text("button.insert_with_edit"))
+        self.insert_button.SetName(i18n.text("button.insert"))
+        self.insert_edit_button.SetName(i18n.text("button.insert_with_edit"))
         buttons = wx.BoxSizer(wx.HORIZONTAL)
         buttons.AddStretchSpacer(1)
         buttons.Add(self.insert_button, 0, wx.RIGHT, self.FromDIP(6))
@@ -56,7 +63,9 @@ class CatalogPane(wx.Panel):
         layout.Add(self.detail, 1, wx.EXPAND | wx.ALL, self.FromDIP(6))
         layout.Add(buttons, 0, wx.EXPAND | wx.ALL, self.FromDIP(6))
         self.SetSizer(layout)
-        self.search.Bind(wx.EVT_TEXT, self._filter)
+        self.search.Bind(wx.EVT_TEXT, self._queue_filter)
+        self.search.Bind(wx.EVT_TEXT_ENTER, self._filter)
+        self.Bind(wx.EVT_TIMER, self._filter, self._search_timer)
         self.tree.Bind(wx.EVT_TREE_SEL_CHANGED, self._tree_selected)
         self.tree.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self._tree_activated)
         self.list.Bind(wx.EVT_LIST_ITEM_SELECTED, self._select)
@@ -65,8 +74,10 @@ class CatalogPane(wx.Panel):
         self.insert_edit_button.Bind(wx.EVT_BUTTON, self._insert_with_edit)
 
     def set_records(self, records: list[dict]):
+        self._search_timer.Stop()
         self._legacy_grouping = False
         self._records = list(records)
+        self._rebuild_search_index()
         categories = sorted({str(item.get("category", "")) for item in self._records
                              if item.get("category")})
         self.filters.set_categories(categories)
@@ -92,6 +103,7 @@ class CatalogPane(wx.Panel):
             record.setdefault("parameters", [])
             records.append(record)
         self._records = records
+        self._rebuild_search_index()
         self.filters.set_categories(sorted({str(item.get("category", ""))
                                             for item in records if item.get("category")}))
         self._refresh()
@@ -114,6 +126,8 @@ class CatalogPane(wx.Panel):
                 self.list.InsertColumn(index, i18n.text(key))
         self.insert_button.SetLabel(i18n.text("button.insert"))
         self.insert_edit_button.SetLabel(i18n.text("button.insert_with_edit"))
+        self.insert_button.SetName(i18n.text("button.insert"))
+        self.insert_edit_button.SetName(i18n.text("button.insert_with_edit"))
         self.detail_label.SetLabel(i18n.text("catalog.select_hint"))
         self._refresh(select_name=self.selected_name())
 
@@ -140,8 +154,16 @@ class CatalogPane(wx.Panel):
             self._on_state_change(state)
         self._refresh()
 
+    def _queue_filter(self, _event=None):
+        self._search_timer.StartOnce(150)
+
     def _filter(self, _event=None):
+        self._search_timer.Stop()
         self._refresh(select_name=self.selected_name())
+
+    def _rebuild_search_index(self):
+        self._search_index = build_search_index(self._records)
+        self._filtered_cache.clear()
 
     def _group_label(self, view: str, key: str) -> str:
         if key == "Unclassified":
@@ -154,10 +176,17 @@ class CatalogPane(wx.Panel):
     def _refresh(self, select_name: str | None = None):
         state = self.filters.state()
         view = state["view"]
-        self._filtered = filter_records(
-            self._records, view=view, edition=state["edition"],
-            release=state["release"], category=state["category"],
-            query=self.search.GetValue().casefold())
+        query = self.search.GetValue().casefold()
+        cache_key = (view, state["edition"], state["release"], state["category"], query)
+        cached = self._filtered_cache.get(cache_key)
+        if cached is None:
+            cached = filter_index(self._search_index, view=view, edition=state["edition"],
+                                  release=state["release"], category=state["category"],
+                                  query=query)
+            if len(self._filtered_cache) >= 32:
+                self._filtered_cache.clear()
+            self._filtered_cache[cache_key] = cached
+        self._filtered = cached
         if self._group_filter is not None:
             if self._legacy_grouping:
                 keys = {self._group_field(view, item) for item in self._filtered}

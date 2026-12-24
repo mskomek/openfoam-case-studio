@@ -89,7 +89,7 @@ class WorkflowBatchMixin:
             current[op.relpath] = (target.read_bytes()
                                    if target.is_file() and not target.is_symlink() else None)
         self._write_plan(self._plan, current)
-        self.set_case(self.case_root)
+        self._after_write()
 
 
 __all__ = ["WorkflowBatchMixin"]

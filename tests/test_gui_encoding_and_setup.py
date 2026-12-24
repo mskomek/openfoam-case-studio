@@ -9,13 +9,6 @@ from openfoam_case_studio.gui import frame_documents  # noqa: E402
 from openfoam_case_studio.gui.frame import OpenFoamFrame  # noqa: E402
 
 
-@pytest.fixture(scope="module")
-def wx_app():
-    app = wx.App(False)
-    yield app
-    app.ExitMainLoop()
-
-
 def _frame(wx_app):
     frame = OpenFoamFrame()
     frame.Show()

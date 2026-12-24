@@ -80,6 +80,8 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
             self.open_case(path) if path.is_dir() else self.open_file(path)
 
     def _build_controls(self):
+        self._catalog_requested = False
+        self._closing = False
         self.case_tree = CaseTree(self, self.open_file, self._set_status)
         self.tree = self.case_tree.tree
         self.center = wx.Panel(self)
@@ -140,6 +142,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         perspective = self._config.Read("perspective", "")
         if perspective:
             self._aui.LoadPerspective(perspective)
+        wx.CallAfter(self._if_open, self.ensure_catalog)
         self.welcome.set_recent(self._recent)
 
     def _on_close(self, event):
@@ -157,8 +160,14 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self._config.Write("recent", json.dumps(self._recent))
         self._config.Write("perspective", self._aui.SavePerspective())
         write_preferences(self._config, self._preferences)
+        self._closing = True
         self._aui.UnInit()
         event.Skip()
+
+    def _if_open(self, function, *args):
+        """Run work that a thread or CallAfter deferred, unless the window was closed meanwhile."""
+        if self and not self._closing and not self.IsBeingDeleted():
+            function(*args)
 
     def _open_file_dialog(self):
         with wx.FileDialog(self, i18n.text("dialog.open"), wildcard=
@@ -229,7 +238,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
 
     def _page_changed(self, event):
         event.Skip()
-        wx.CallAfter(self._update_context, self._active_editor())
+        wx.CallAfter(self._if_open, self._update_context, self._active_editor())
 
     def _sync_center(self):
         self.center_book.SetSelection(0 if self.notebook.GetPageCount() == 0 else 1)
@@ -272,15 +281,15 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self.SetStatusText(i18n.text("status.scanning"), 0)
 
         def progress(current, total, name):
-            wx.CallAfter(self._update_progress, current, total, name)
+            wx.CallAfter(self._if_open, self._update_progress, current, total, name)
 
         def worker():
             try:
                 results = operation(cancel, progress)
             except Exception as exc:
-                wx.CallAfter(self._work_failed, exc)
+                wx.CallAfter(self._if_open, self._work_failed, exc)
             else:
-                wx.CallAfter(self._show_results, results, cancel.is_set())
+                wx.CallAfter(self._if_open, self._show_results, results, cancel.is_set())
 
         self._work_thread = threading.Thread(target=worker, daemon=True, name="openfoam-lint")
         self._work_thread.start()
@@ -404,6 +413,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self._config.Flush()
 
     def command_catalog(self):
+        self._catalog_requested = True
         data_path = Path(__file__).resolve().parents[1] / "data" / "command_catalog.json"
 
         def load():
@@ -411,10 +421,10 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
                 raw = json.loads(data_path.read_text(encoding="utf-8"))
                 legacy = raw if isinstance(raw, list) else raw.get("commands", [])
             except (OSError, ValueError) as exc:
-                wx.CallAfter(self._work_failed, exc)
+                wx.CallAfter(self._if_open, self._work_failed, exc)
             else:
                 records = build_records(self._registry, legacy)
-                wx.CallAfter(self._show_browser_records, records)
+                wx.CallAfter(self._if_open, self._show_browser_records, records)
 
         threading.Thread(target=load, daemon=True, name="openfoam-command-catalog").start()
 

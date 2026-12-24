@@ -17,13 +17,6 @@ from openfoam_case_studio.gui import i18n  # noqa: E402
 from openfoam_case_studio.gui.frame import OpenFoamFrame  # noqa: E402
 
 
-@pytest.fixture(scope="module")
-def wx_app():
-    app = wx.App(False)
-    yield app
-    app.ExitMainLoop()
-
-
 def _empty_case(path: Path) -> Path:
     case = path / "empty_case"
     minimal = {
@@ -98,7 +91,8 @@ def test_ho2_ho3_gui_step_status_and_starter_case_loader(wx_app, tmp_path, monke
     assert (case / "0" / "p").is_file()
     assert (case / "system" / "fvSolution").is_file()
     assert (case / "constant" / "turbulenceProperties").is_file()
-    assert all("ready" in label for label in pane.steps.GetStrings())
+    assert all(i18n.text("workflow.status.ok") in label
+               for label in pane.steps.GetStrings())
     evidence = Path(__file__).resolve().parents[1] / "src/openfoam_case_studio/data/version_evidence.json"
     assert json.loads(evidence.read_text(encoding="utf-8"))["accessed_utc"] == "2026-12-23"
     frame._confirm_discard_changes = lambda: True

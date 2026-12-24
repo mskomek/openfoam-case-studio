@@ -72,12 +72,18 @@ class FramePreferencesMixin:
         self._update_context(self._active_editor())
         self._aui.Update()
 
+    def ensure_catalog(self):
+        """Load the catalog once when its pane is visible, however it was opened."""
+        if self._aui.GetPane("catalog").IsShown() and not self._catalog_requested:
+            self.command_catalog()
+
     def toggle_pane(self, name, visible=None):
         pane = self._aui.GetPane(name)
         pane.Show(not pane.IsShown() if visible is None else visible)
         if hasattr(self, "_pane_menu_items") and name in self._pane_menu_items:
             self._pane_menu_items[name].Check(pane.IsShown())
         self._aui.Update()
+        self.ensure_catalog()
 
     def reset_layout(self):
         self._aui.LoadPerspective(self._default_perspective)

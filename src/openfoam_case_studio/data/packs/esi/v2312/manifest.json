@@ -5,7 +5,7 @@
   "release": "v2312",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "8f6977e5c88bc00abb382e7705c013e6a03d29ba994b32af3754367799e95dd6"
+    "entries.json": "098222e992f1809aecd1cf9c804a4a184b74dc642838c2cc4f42c6771091684f"
   },
   "entry_count": 72,
   "provenance": [
@@ -353,9 +353,9 @@
     },
     {
       "source_id": "w10-bc-pinletoutletvel",
-      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/outlet/pressureInletOutletVelocity/",
+      "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inletOutlet/pressureInletOutletVelocity/",
       "locator": "Usage",
-      "accessed_utc": "2026-12-23",
+      "accessed_utc": "2026-12-24",
       "edition": "esi",
       "release": "v2312",
       "summary": "Velocity outlet condition with tangentialVelocity, value and optional phi."

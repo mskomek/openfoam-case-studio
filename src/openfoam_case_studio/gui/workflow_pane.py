@@ -30,9 +30,11 @@ _STARTER = build_starter_case("simpleFoam")
 STEP_CONTENT = tuple(_STARTER[relative] for _key, relative in STEPS)
 
 
-class WorkflowPane(WorkflowBatchMixin, wx.Panel):
+class WorkflowPane(WorkflowBatchMixin, wx.ScrolledWindow):
     def __init__(self, parent, case_root: str | Path | None = None):
-        super().__init__(parent)
+        super().__init__(parent, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
+        self.SetScrollRate(0, self.FromDIP(12))
+        self.Bind(wx.EVT_SIZE, self._on_size)
         self.case_root = Path(case_root).resolve() if case_root else None
         self._diagnostics = []
         self._original: bytes | None = None
@@ -83,17 +85,19 @@ class WorkflowPane(WorkflowBatchMixin, wx.Panel):
             label = wx.StaticText(self, label=i18n.text(label_key))
             self._labels.append((label, label_key))
             right.Add(label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(5))
+            control.SetMinSize(self.FromDIP(wx.Size(-1, 110)))
             right.Add(control, 1, wx.EXPAND | wx.ALL, self.FromDIP(5))
-        buttons = wx.BoxSizer(wx.HORIZONTAL)
+        buttons = wx.WrapSizer(wx.HORIZONTAL)
         buttons.Add(self.preview_button, 0, wx.RIGHT, self.FromDIP(6))
         buttons.Add(self.preview_all_button, 0, wx.RIGHT, self.FromDIP(6))
         buttons.Add(self.apply_button, 0, wx.RIGHT, self.FromDIP(6))
         buttons.Add(self.apply_all_button, 0)
-        right.Add(buttons, 0, wx.ALIGN_RIGHT | wx.ALL, self.FromDIP(5))
+        right.Add(buttons, 0, wx.EXPAND | wx.ALL, self.FromDIP(5))
         root = wx.BoxSizer(wx.HORIZONTAL)
         root.Add(left, 0, wx.EXPAND)
         root.Add(right, 1, wx.EXPAND)
         self.SetSizer(root)
+        self.SetAutoLayout(False)  # _fit_contents() keeps the column inside the visible width
         self.steps.Bind(wx.EVT_LISTBOX, self._select_step)
         self.apply_fields_button.Bind(wx.EVT_BUTTON, self._apply_form)
         self.starter_button.Bind(wx.EVT_BUTTON, self.load_starter_case)
@@ -140,6 +144,20 @@ class WorkflowPane(WorkflowBatchMixin, wx.Panel):
         if self.steps.GetSelection() == wx.NOT_FOUND:
             self.steps.SetSelection(0)
             self._select_step(None)
+
+    def _on_size(self, event):
+        event.Skip()
+        self._fit_contents()
+
+    def _fit_contents(self):
+        """Use exactly the visible width and scroll only vertically."""
+        sizer = self.GetSizer()
+        if sizer is None:
+            return
+        for _pass in range(2):  # the scrollbar may appear and take some of the width
+            width, height = self.GetClientSize()
+            self.SetVirtualSize(width, max(height, sizer.GetMinSize().height))
+            sizer.SetDimension(self.CalcScrolledPosition(0, 0), self.GetVirtualSize())
 
     def set_diagnostics(self, diagnostics):
         self._diagnostics = list(diagnostics)
@@ -252,7 +270,7 @@ class WorkflowPane(WorkflowBatchMixin, wx.Panel):
             self.form_labels.append((label, key))
             self.form_controls[key] = control
         self.form_panel.Layout()
-        self.Layout()
+        self._fit_contents()
 
     def _validate_numeric(self, event=None):
         """O5: inline feedback for numeric form entries while typing."""
@@ -358,9 +376,17 @@ class WorkflowPane(WorkflowBatchMixin, wx.Panel):
         frame = self.GetTopLevelParent()
         if hasattr(frame, "SetStatusText"):
             frame.SetStatusText(i18n.text("status.starter_loaded").format(solver=solver), 0)
-        self._readiness = case_readiness(self.case_root, edition=edition, release=release)
+        # The old findings describe files that were just replaced.
+        self.set_diagnostics([])
+        self._after_write()
         self._select_step(None)
-        self.refresh_status()
+
+    def _after_write(self):
+        """Show files written by this pane in the case tree and in the step states."""
+        self.set_case(self.case_root)
+        tree = getattr(self.GetTopLevelParent(), "case_tree", None)
+        if tree is not None:
+            tree.scan(self.case_root, announce=False)
 
     def build_preview(self, _event=None):
         """O3 step 2 / HO7: preview the current step and enable Apply."""
@@ -388,4 +414,4 @@ class WorkflowPane(WorkflowBatchMixin, wx.Panel):
             return
         current = {self._plan.ops[0].relpath: self._original} if self._original is not None else {}
         self._write_plan(self._plan, current)
-        self.set_case(self.case_root)
+        self._after_write()

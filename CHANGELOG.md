@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a deterministic offline registry scope report and LF-only unresolved-record export.
+- Strengthened declarative API v1 checks for both OpenFOAM plugin payloads and their file manifests.
+
 ## 0.4.1
 
 - Replaced the modal workflow and catalog entry points with dockable Case Setup and command catalog panes.

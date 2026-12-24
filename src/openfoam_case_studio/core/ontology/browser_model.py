@@ -6,7 +6,7 @@ legacy entries; no command, keyword or default is invented here.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Iterable
 
 from .workflow_ontology import classify_entry, stage_ids
 
@@ -75,20 +75,21 @@ def _stage_order(stage_id: str) -> int:
     return order.index(stage_id) + 1 if stage_id in order else 99
 
 
-def filter_records(records: list[dict], *, view: str = "workflow",
-                   edition: str = "", release: str = "", category: str = "",
-                   query: str = "") -> list[dict]:
-    """Apply view, edition, release, category and search filters.
+def build_search_index(records: Iterable[dict]) -> tuple[tuple[dict, str], ...]:
+    """Cache the searchable projection so keystrokes do not rebuild record text."""
+    fields = ("name", "category", "target_file", "edition", "release", "description")
+    return tuple((item, " ".join(str(item.get(key, "")) for key in fields).casefold())
+                 for item in records)
 
-    Unclassified records stay visible in their own group; they are never hidden
-    by a classification filter (an explicit text query still applies).
-    """
+
+def filter_index(index: Iterable[tuple[dict, str]], *, view: str = "workflow",
+                 edition: str = "", release: str = "", category: str = "",
+                 query: str = "") -> list[dict]:
+    """Apply filters to an indexed catalog projection."""
     needle = query.casefold().strip()
     result = []
-    for item in records:
-        if needle and not any(needle in str(item.get(key, "")).casefold()
-                              for key in ("name", "category", "target_file",
-                                          "edition", "release", "description")):
+    for item, search_text in index:
+        if needle and needle not in search_text:
             continue
         if edition and item.get("edition", "") and item["edition"] != edition:
             continue
@@ -100,12 +101,24 @@ def filter_records(records: list[dict], *, view: str = "workflow",
     if view == "workflow":
         return sorted(result, key=lambda item: (item["stage_order"], item["name"].casefold()))
     if view == "dictionary":
-        order = ("0/", "constant/", "system/", "CLI", "Unclassified")
-        return sorted(result, key=lambda item: (order.index(item["branch"])
-                                                if item["branch"] in order else 99,
+        order = {branch: position for position, branch in enumerate(
+            ("0/", "constant/", "system/", "CLI", "Unclassified"))}
+        return sorted(result, key=lambda item: (order.get(item["branch"], 99),
                                                 item["target_file"].casefold(),
                                                 item["name"].casefold()))
     return sorted(result, key=lambda item: item["name"].casefold())
+
+
+def filter_records(records: list[dict], *, view: str = "workflow",
+                   edition: str = "", release: str = "", category: str = "",
+                   query: str = "") -> list[dict]:
+    """Apply view, edition, category and text filters to catalog records.
+
+    Unclassified records stay visible in their own group; they are never hidden
+    by a classification filter (an explicit text query still applies).
+    """
+    return filter_index(build_search_index(records), view=view, edition=edition,
+                        release=release, category=category, query=query)
 
 
 def group_records(records: list[dict], view: str) -> list[tuple[str, list[dict]]]:
@@ -117,16 +130,17 @@ def group_records(records: list[dict], view: str) -> list[tuple[str, list[dict]]
     else:
         keys = []
     groups: list[tuple[str, list[dict]]] = []
+    buckets: dict[str, list[dict]] = {}
+    for item in records:
+        key = item.get("stage_id") if view == "workflow" else item.get("branch")
+        buckets.setdefault(str(key or "Unclassified"), []).append(item)
     used: set[int] = set()
     for field, value in keys:
-        matched = []
-        for index, item in enumerate(records):
-            if index not in used and item.get(field) == value:
-                matched.append(item)
-                used.add(index)
+        matched = buckets.get(value, [])
+        used.update(id(item) for item in matched)
         if matched:
             groups.append((value, matched))
-    leftover = [item for index, item in enumerate(records) if index not in used]
+    leftover = [item for item in records if id(item) not in used]
     if leftover:
         groups.append(("Unclassified", leftover))
     return groups

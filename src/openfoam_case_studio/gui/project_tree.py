@@ -17,6 +17,8 @@ class CaseTree(wx.Panel):
         super().__init__(parent)
         self._on_open = on_open
         self._on_status = on_status
+        self._announce = True
+        self._scanning = False
         self.root_path: Path | None = None
         self._cancel = threading.Event()
         self._paths = {}
@@ -44,14 +46,23 @@ class CaseTree(wx.Panel):
         layout.Add(self.tree, 1, wx.EXPAND)
         self.SetSizer(layout)
 
-    def scan(self, folder: str | Path):
+    def scan(self, folder: str | Path, announce: bool = True):
+        """List the case files; announce=False keeps the current status message."""
+        # A quiet scan that replaces an announced one must still report its result.
+        self._announce = announce or (self._scanning and self._announce)
+        self._scanning = True
         self.root_path = Path(folder).resolve()
         self._cancel.set()
         self._cancel = threading.Event()
         cancel, base = self._cancel, self.root_path
-        wx.CallAfter(self._on_status, i18n.text("status.scanning"))
+        if announce:
+            wx.CallAfter(self._report, i18n.text("status.scanning"))
         threading.Thread(target=self._scan_worker, args=(base, cancel), daemon=True,
                          name="openfoam-case-scan").start()
+
+    def _report(self, message):
+        if self and not self._cancel.is_set():
+            self._on_status(message)
 
     def cancel(self):
         self._cancel.set()
@@ -68,7 +79,7 @@ class CaseTree(wx.Panel):
             wx.CallAfter(self._populate, base, paths)
 
     def _populate(self, base: Path, paths):
-        if base != self.root_path:
+        if not self or base != self.root_path:
             return
         expanded = self.expansion.capture()
         was_empty = not self.tree.GetRootItem().IsOk()
@@ -92,7 +103,9 @@ class CaseTree(wx.Panel):
         if was_empty:
             self.tree.Expand(root)
             self.expansion.keys.add(())
-        self._on_status(i18n.text("tree.files_found").format(count=len(paths)))
+        self._scanning = False
+        if self._announce:
+            self._on_status(i18n.text("tree.files_found").format(count=len(paths)))
 
     def set_diagnostics(self, diagnostics):
         if not self.root_path:

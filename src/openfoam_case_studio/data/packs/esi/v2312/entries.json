@@ -2685,9 +2685,9 @@
     "sources": [
       {
         "source_id": "w10-bc-pinletoutletvel",
-        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/outlet/pressureInletOutletVelocity/",
+        "url": "https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inletOutlet/pressureInletOutletVelocity/",
         "locator": "Usage",
-        "accessed_utc": "2026-12-23"
+        "accessed_utc": "2026-12-24"
       }
     ],
     "value_type": "subdict"
