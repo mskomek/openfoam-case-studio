@@ -10,6 +10,9 @@ from openfoam_case_studio.core.render.safety import ValidationError, validate_va
 from . import i18n
 
 
+_SWITCH_VALUES = ("yes", "no")
+
+
 class InsertEntryDialog(wx.Dialog):
     """Collect typed values for one registry entry; fail closed without evidence."""
 
@@ -72,7 +75,13 @@ class InsertEntryDialog(wx.Dialog):
         label = wx.StaticText(self.parameters_panel, label=name)
         value_type = spec.get("value_type", "word")
         choices = spec.get("choices") or []
-        if value_type == "switch":
+        if value_type == "switch" and self.entry["kind"] == "keyword":
+            # Three states: a plain check box could never write an explicit "no".
+            control = wx.Choice(self.parameters_panel, choices=[
+                i18n.text("choice.switch_unset"), *_SWITCH_VALUES])
+            control.SetSelection(0)
+            control.Bind(wx.EVT_CHOICE, lambda _event, key=name: self._revalidate())
+        elif value_type == "switch":
             control = wx.CheckBox(self.parameters_panel)
             control.Bind(wx.EVT_CHECKBOX, lambda _event, key=name: self._revalidate())
         elif choices:
@@ -91,7 +100,10 @@ class InsertEntryDialog(wx.Dialog):
     def _values(self) -> dict[str, str]:
         values: dict[str, str] = {}
         for name, (control, value_type) in self._controls.items():
-            if value_type == "switch":
+            if value_type == "switch" and isinstance(control, wx.Choice):
+                if control.GetSelection() > 0:
+                    values[name] = _SWITCH_VALUES[control.GetSelection() - 1]
+            elif value_type == "switch":
                 if control.GetValue():
                     values[name] = "true"
             elif isinstance(control, wx.Choice):

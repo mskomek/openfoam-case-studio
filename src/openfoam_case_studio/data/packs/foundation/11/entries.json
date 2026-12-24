@@ -164,12 +164,12 @@
         "name": "viscosityModel",
         "value_type": "word",
         "required": false,
-        "default_status": "documented",
-        "default_value": "Newtonian",
+        "default_status": "unknown",
+        "default_value": null,
         "choices": [],
         "dimensions": null,
         "source_ids": [
-          "f11-rheology"
+          "src-f11-viscosity-model"
         ]
       }
     ],
@@ -182,11 +182,17 @@
         "url": "https://doc.cfd.direct/openfoam/user-guide-v11/transport-rheology",
         "locator": "8.3 Transport/rheology models",
         "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "src-f11-viscosity-model",
+        "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-11/master/src/physicalProperties/viscosityModels/viscosityModel/viscosityModelNew.C",
+        "locator": "viscosityModel::New",
+        "accessed_utc": "2026-12-24"
       }
     ],
     "value_type": "word",
-    "default_status": "documented",
-    "default_value": "Newtonian"
+    "default_status": "unknown",
+    "default_value": null
   },
   {
     "entry_id": "foundation.11.dictionary.momentumTransport",

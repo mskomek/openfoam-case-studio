@@ -5,7 +5,7 @@
   "release": "11",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "9dae6e0315484eb46ac4b9591015f7b7fe9885b56305a8303a9b5d70d7c47d64"
+    "entries.json": "011435d3e87103589e8ea1d402062a885cdabd58d7144892a42fbc5104196ee3"
   },
   "entry_count": 6,
   "provenance": [
@@ -62,6 +62,15 @@
       "edition": "foundation",
       "release": "11",
       "summary": "Foundation 11 tutorial controlDict uses solver incompressibleFluid and #includeFunc patchAverage."
+    },
+    {
+      "source_id": "src-f11-viscosity-model",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-11/master/src/physicalProperties/viscosityModels/viscosityModel/viscosityModelNew.C",
+      "locator": "viscosityModel::New",
+      "accessed_utc": "2026-12-24",
+      "edition": "foundation",
+      "release": "11",
+      "summary": "physicalProperties viscosityModel is looked up without a fallback value."
     }
   ]
 }

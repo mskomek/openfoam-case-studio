@@ -22,7 +22,7 @@ ESI_SOURCES: dict[str, tuple[str, str, str]] = {
     "w10-bc-zerogradient": (ESI + "tools/processing/boundary-conditions/rtm/derived/general/zeroGradient/", "Usage; Properties", "Neumann zero gradient applies to all variable types."),
     "w10-bc-noslip": (ESI + "tools/processing/boundary-conditions/rtm/derived/wall/noSlip/", "Description; Field file", "Wall velocity fixed to zero; type is the only field-file key."),
     "w10-bc-slip": (ESI + "tools/processing/boundary-conditions/rtm/derived/wall/slip/", "Description; Usage", "Wall slip condition with zero normal velocity."),
-    "w10-bc-pinletoutletvel": (ESI + "tools/processing/boundary-conditions/rtm/derived/outlet/pressureInletOutletVelocity/", "Usage", "Velocity outlet condition with tangentialVelocity, value and optional phi."),
+    "w10-bc-pinletoutletvel": (ESI + "tools/processing/boundary-conditions/rtm/derived/inletOutlet/pressureInletOutletVelocity/", "Usage", "Velocity outlet condition with tangentialVelocity, value and optional phi."),
     "w10-bc-totalpressure": (ESI + "tools/processing/boundary-conditions/rtm/derived/inletOutlet/totalPressure/", "Description; Field file table", "Total pressure sets static pressure from p0 with conditional compressible entries."),
     "w10-bc-fixedflux": (ESI + "tools/processing/boundary-conditions/rtm/derived/inlet/fixedFluxPressure/", "Description; Field file", "Pressure gradient adjusted to match the specified boundary flux."),
     "w10-bc-kqr": (ESI + "tools/processing/boundary-conditions/rtm/derived/wall/kqRWallFunction/", "Field file", "k/q/R wall function inherits zeroGradient."),
@@ -32,6 +32,13 @@ ESI_SOURCES: dict[str, tuple[str, str, str]] = {
     "w10-bc-empty": (ESI + "tools/processing/boundary-conditions/rtm/constraint/empty/", "Usage", "Empty constraint for pseudo-1D/2D cases."),
     "w10-bc-combinations": (ESI + "tools/processing/boundary-conditions/common-combinations/", "Incompressible; Return flow options", "Documented inlet/outlet pairings and stability notes."),
     "w11-postprocess": (ESI + "tools/post-processing/utilities/postProcess/", "Usage; Synopsis; Command line", "postProcess runs controlDict functions or -func/-funcs function objects on time directories."),
+    "src-2312-forces": (
+        "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/src/functionObjects/forces/forces/forces.C",
+        "forces::read", "forces reads writeFields with false as the fallback."),
+    "src-2312-forces-axes": (
+        "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/src/functionObjects/forces/forces/forces.C",
+        "forces::setCoordinateSystem",
+        "liftDir and dragDir are mandatory with CofR and have no fallback value."),
     "w11-forces": (ESI + "tools/post-processing/function-objects/forces/forces/", "Usage", "forces requires type, libs libforces.so and patches."),
     "w11-forcecoeffs": (ESI + "tools/post-processing/function-objects/forces/forceCoeffs/", "Usage", "forceCoeffs requires type, libs libforces.so and patches; optional reference values."),
     "w11-fieldaverage": (ESI + "tools/post-processing/function-objects/field/fieldAverage/", "Usage table", "fieldAverage requires type, libs fieldFunctionObjects and fields subdicts."),
@@ -156,8 +163,8 @@ def esi_entries() -> list[dict[str, Any]]:
                 t("rho", "word", False, "documented", "rho", src="w11-forces"),
                 t("pRef", "scalar", False, "documented", "0", src="w11-forces"),
                 t("porosity", "switch", False, "documented", "no", src="w11-forces"),
-                t("writeFields", "switch", False, "documented", "yes", src="w11-forces")],
-               ["w11-forces"]),
+                t("writeFields", "switch", False, "documented", "no", src="src-2312-forces")],
+               ["w11-forces", "src-2312-forces"]),
         _entry(e, r, "functionObject", "forceCoeffs", "system/functions", "forceCoeffs",
                [t("type", "word", True, "documented", "forceCoeffs", src="w11-forcecoeffs"),
                 t("libs", "list", True, "documented", '("libforces.so")', src="w11-forcecoeffs"),
@@ -168,9 +175,9 @@ def esi_entries() -> list[dict[str, Any]]:
                 t("magUInf", "scalar", True, src="w11-forcecoeffs"),
                 t("lRef", "scalar", True, src="w11-forcecoeffs"),
                 t("Aref", "scalar", True, src="w11-forcecoeffs"),
-                t("liftDir", "vector", False, "documented", "(0 0 1)", src="w11-forcecoeffs"),
-                t("dragDir", "vector", False, "documented", "(1 0 0)", src="w11-forcecoeffs")],
-               ["w11-forcecoeffs"]),
+                t("liftDir", "vector", True, src="src-2312-forces-axes"),
+                t("dragDir", "vector", True, src="src-2312-forces-axes")],
+               ["w11-forcecoeffs", "src-2312-forces-axes"]),
         _entry(e, r, "functionObject", "fieldAverage", "system/functions", "fieldAverage",
                [t("type", "word", True, "documented", "fieldAverage", src="w11-fieldaverage"),
                 t("libs", "list", True, "documented", "(fieldFunctionObjects)", src="w11-fieldaverage"),
@@ -354,11 +361,11 @@ def _write(edition: str, release: str, additions: list[dict[str, Any]],
             declared.add(source_id)
     manifest["entry_count"] = len(entries)
     (pack_dir / "entries.json").write_text(
-        json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     manifest["files"]["entries.json"] = hashlib.sha256(
         (pack_dir / "entries.json").read_bytes()).hexdigest()
     (pack_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{edition}.{release}: {len(entries)} entries, {len(manifest['provenance'])} sources")
 
 

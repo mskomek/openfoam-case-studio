@@ -196,6 +196,7 @@
   "dialog.insert_title": "Düzenleyerek Ekle",
   "label.parameters": "Parametreler",
   "label.insert_preview": "Ekleme önizlemesi",
+  "choice.switch_unset": "(yazılmasın)",
   "checkbox.draft": "Taslak yorum olarak ekle (// draft)",
   "message.edition_mismatch": "Seçilen kayıt, etkin vakadan farklı bir dağıtım veya sürüme ait.",
   "message.target_mismatch": "Seçilen sözlük kaydı etkin dosyayla eşleşmiyor.",

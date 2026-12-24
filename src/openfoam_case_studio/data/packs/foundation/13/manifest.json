@@ -5,7 +5,7 @@
   "release": "13",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "1a6cf966a308967187f04faf383a1f743be655b904058c34efe6ee1458ae268f"
+    "entries.json": "435cf060b4577e198dbc10e3ced522d4e0b8ddd4555851eff2d14ba05f795460"
   },
   "entry_count": 6,
   "provenance": [
@@ -62,6 +62,15 @@
       "edition": "foundation",
       "release": "13",
       "summary": "Foundation 13 tutorial controlDict uses solver incompressibleFluid without a version field in FoamFile."
+    },
+    {
+      "source_id": "src-f13-viscosity-model",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-13/master/src/physicalProperties/viscosityModels/viscosityModel/viscosityModelNew.C",
+      "locator": "viscosityModel::New",
+      "accessed_utc": "2026-12-24",
+      "edition": "foundation",
+      "release": "13",
+      "summary": "physicalProperties viscosityModel is looked up without a fallback value."
     }
   ]
 }

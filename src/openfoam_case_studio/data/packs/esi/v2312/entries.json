@@ -3261,25 +3261,25 @@
       {
         "name": "liftDir",
         "value_type": "vector",
-        "required": false,
-        "default_status": "documented",
-        "default_value": "(0 0 1)",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
         "choices": [],
         "dimensions": null,
         "source_ids": [
-          "w11-forcecoeffs"
+          "src-2312-forces-axes"
         ]
       },
       {
         "name": "dragDir",
         "value_type": "vector",
-        "required": false,
-        "default_status": "documented",
-        "default_value": "(1 0 0)",
+        "required": true,
+        "default_status": "unknown",
+        "default_value": null,
         "choices": [],
         "dimensions": null,
         "source_ids": [
-          "w11-forcecoeffs"
+          "src-2312-forces-axes"
         ]
       }
     ],
@@ -3292,6 +3292,12 @@
         "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/forces/forceCoeffs/",
         "locator": "Usage",
         "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "src-2312-forces-axes",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/src/functionObjects/forces/forces/forces.C",
+        "locator": "forces::setCoordinateSystem",
+        "accessed_utc": "2026-12-24"
       }
     ],
     "value_type": "subdict"
@@ -3405,11 +3411,11 @@
         "value_type": "switch",
         "required": false,
         "default_status": "documented",
-        "default_value": "yes",
+        "default_value": "no",
         "choices": [],
         "dimensions": null,
         "source_ids": [
-          "w11-forces"
+          "src-2312-forces"
         ]
       }
     ],
@@ -3422,6 +3428,12 @@
         "url": "https://doc.openfoam.com/2312/tools/post-processing/function-objects/forces/forces/",
         "locator": "Usage",
         "accessed_utc": "2026-12-23"
+      },
+      {
+        "source_id": "src-2312-forces",
+        "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/src/functionObjects/forces/forces/forces.C",
+        "locator": "forces::read",
+        "accessed_utc": "2026-12-24"
       }
     ],
     "value_type": "subdict"

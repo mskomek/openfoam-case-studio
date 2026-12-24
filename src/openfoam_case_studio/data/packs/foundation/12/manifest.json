@@ -5,7 +5,7 @@
   "release": "12",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "bf99e50479925fe0043e69d784246c1661930a02bc87a835e3c3a4598be8d85b"
+    "entries.json": "ebd4307aede42b93a3415d27a3ab284c302d7ad2232ee22552815c60afc05ad5"
   },
   "entry_count": 39,
   "provenance": [
@@ -152,6 +152,15 @@
       "edition": "foundation",
       "release": "12",
       "summary": "Foundation 12 mesh boundary types: patch, wall, symmetryPlane, cyclic, processor."
+    },
+    {
+      "source_id": "src-f12-viscosity-model",
+      "url": "https://raw.githubusercontent.com/OpenFOAM/OpenFOAM-12/master/src/physicalProperties/viscosityModels/viscosityModel/viscosityModelNew.C",
+      "locator": "viscosityModel::New",
+      "accessed_utc": "2026-12-24",
+      "edition": "foundation",
+      "release": "12",
+      "summary": "physicalProperties viscosityModel is looked up without a fallback value."
     }
   ]
 }

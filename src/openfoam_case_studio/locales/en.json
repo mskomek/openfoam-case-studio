@@ -196,6 +196,7 @@
   "dialog.insert_title": "Insert with Edit",
   "label.parameters": "Parameters",
   "label.insert_preview": "Insertion preview",
+  "choice.switch_unset": "(not written)",
   "checkbox.draft": "Insert as draft comment (// draft)",
   "message.edition_mismatch": "The selected entry belongs to a different distribution or release than the active case.",
   "message.target_mismatch": "The selected dictionary entry does not match the active file.",

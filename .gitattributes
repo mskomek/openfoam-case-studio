@@ -1,0 +1,2 @@
+# Pack checksums cover the raw bytes, so every checkout must use the same line endings.
+src/openfoam_case_studio/data/packs/**/*.json text eol=lf

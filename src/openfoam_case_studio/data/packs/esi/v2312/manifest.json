@@ -5,7 +5,7 @@
   "release": "v2312",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "098222e992f1809aecd1cf9c804a4a184b74dc642838c2cc4f42c6771091684f"
+    "entries.json": "a6b14bd4a7f7c6e697c238e5db054e955cee11290800388d1cc723e5f6655d28"
   },
   "entry_count": 72,
   "provenance": [
@@ -530,6 +530,24 @@
       "edition": "esi",
       "release": "v2312",
       "summary": "Case directories: system, constant and initial time fields."
+    },
+    {
+      "source_id": "src-2312-forces",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/src/functionObjects/forces/forces/forces.C",
+      "locator": "forces::read",
+      "accessed_utc": "2026-12-24",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "forces reads writeFields with false as the fallback."
+    },
+    {
+      "source_id": "src-2312-forces-axes",
+      "url": "https://gitlab.com/openfoam/core/openfoam/-/raw/OpenFOAM-v2312/src/functionObjects/forces/forces/forces.C",
+      "locator": "forces::setCoordinateSystem",
+      "accessed_utc": "2026-12-24",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "liftDir and dragDir are mandatory with CofR and have no fallback value."
     }
   ]
 }
