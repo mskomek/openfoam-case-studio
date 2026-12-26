@@ -5,6 +5,7 @@ from __future__ import annotations
 import wx
 
 from . import i18n
+from .diagnostic_i18n import localize_fix, localize_message
 from .reports import allowed_documentation_url
 
 
@@ -37,6 +38,8 @@ class RuleDetailsPane(wx.Panel):
         self.docs_button = wx.Button(self.card, label=i18n.text("button.open_docs"))
         for button in (self.copy_button, self.apply_button, self.docs_button):
             button.SetName(button.GetLabel())
+        if self._diagnostic is not None:
+            self.show_diagnostic(self._diagnostic)
         for button in (self.copy_button, self.apply_button, self.docs_button):
             actions.Add(button, 0, wx.EXPAND | wx.BOTTOM, self.FromDIP(4))
         card.Add(actions, 0, wx.ALL, self.FromDIP(5))
@@ -86,7 +89,7 @@ class RuleDetailsPane(wx.Panel):
         severity = getattr(item, "severity", "info")
         severity = getattr(severity, "value", severity)
         code = getattr(item, "rule_id", getattr(item, "code", ""))
-        message = getattr(item, "message", "")
+        message = localize_message(getattr(item, "message", ""))
         source = getattr(item, "source_url", "")
         self.badge.SetLabel(i18n.text(f"severity.{severity}"))
         self.badge.SetForegroundColour(_severity_colour(severity))
@@ -100,7 +103,7 @@ class RuleDetailsPane(wx.Panel):
         self.message.SetLabel(message)
         self.explanation.SetLabel(i18n.text(f"rule.{code}.summary")
                                   or getattr(item, "explanation", "") or message)
-        fix_text = getattr(item, "suggested_fix", "") or ""
+        fix_text = localize_fix(getattr(item, "suggested_fix", "") or "")
         self.fix.ChangeValue(fix_text)
         self.fix.SetMinSize(wx.Size(-1, self.FromDIP(56)))
         self.fix.SetMaxSize(wx.Size(-1, self.FromDIP(180)))
@@ -128,6 +131,8 @@ class RuleDetailsPane(wx.Panel):
         self.docs_button.SetLabel(i18n.text("button.open_docs"))
         for button in (self.copy_button, self.apply_button, self.docs_button):
             button.SetName(button.GetLabel())
+        if self._diagnostic is not None:
+            self.show_diagnostic(self._diagnostic)
 
     def copy_fix(self, _event=None):
         if self.fix.GetValue() and wx.TheClipboard.Open():

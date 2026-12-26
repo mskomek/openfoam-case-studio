@@ -8,6 +8,7 @@ import wx
 
 from . import i18n
 from .details import _severity_colour
+from .diagnostic_i18n import localize_message
 from .reports import to_json, to_markdown, to_sarif
 
 WIDTHS = (82, 180, 150, 62, 520)
@@ -109,14 +110,15 @@ class DiagnosticsPane(wx.Panel):
         query = self.search.GetValue().casefold()
         self._visible = [item for item in self._items
                          if (selected not in levels or item.severity == levels[selected])
-                         and (not query or query in item.message.casefold()
+                         and (not query or query in localize_message(item.message).casefold()
+                              or query in item.message.casefold()
                               or query in item.rule_id.casefold() or query in item.file.casefold())]
         self._visible.sort(key=lambda item: _sort_value(item, self._sort_column),
                            reverse=not self._ascending)
         self.list.DeleteAllItems()
         for row, item in enumerate(self._visible):
             values = (i18n.text(f"severity.{item.severity}"), Path(item.file).name,
-                      item.rule_id, str(item.line), item.message)
+                      item.rule_id, str(item.line), localize_message(item.message))
             index = self.list.InsertItem(row, values[0], self._severity_icons.get(item.severity, -1))
             for column, value in enumerate(values[1:], 1):
                 self.list.SetItem(index, column, value)
@@ -168,7 +170,7 @@ class DiagnosticsPane(wx.Panel):
         if 0 <= row < len(self._visible) and 0 <= column < 5:
             item = self._visible[row]
             texts = (i18n.text(f"severity.{item.severity}"), Path(item.file).name,
-                     item.rule_id, str(item.line), item.message)
+                     item.rule_id, str(item.line), localize_message(item.message))
             self.list.SetToolTip(wx.ToolTip(texts[column]))
         else:
             self.list.SetToolTip(None)
@@ -198,7 +200,8 @@ class DiagnosticsPane(wx.Panel):
     def copy_selected(self, _event=None):
         item = self.selected()
         if item and wx.TheClipboard.Open():
-            wx.TheClipboard.SetData(wx.TextDataObject(f"{item.rule_id}: {item.message}"))
+            wx.TheClipboard.SetData(wx.TextDataObject(
+                f"{item.rule_id}: {localize_message(item.message)}"))
             wx.TheClipboard.Close()
 
     def export_report(self, _event=None):
@@ -217,4 +220,4 @@ class DiagnosticsPane(wx.Panel):
 
 def _sort_value(item, column):
     return (item.severity, Path(item.file).name, item.rule_id,
-            int(item.line or 0), item.message.casefold())[column]
+            int(item.line or 0), localize_message(item.message).casefold())[column]

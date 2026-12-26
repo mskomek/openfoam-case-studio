@@ -1,5 +1,11 @@
 # Wave durum defteri (OpenFOAM Case Studio)
 
+## G8 diagnostic i18n & plugin export check (2026-12-25)
+- Status: PARTIAL — implemented G8 Turkish localization for generated linter finding messages and suggested fixes (`src/openfoam_case_studio/gui/diagnostic_i18n.py`, wired into `gui/diagnostics.py` and `gui/details.py`, 69 matched `diag_msg.*` / `diag_fix.*` keys added to both `locales/en.json` and `locales/tr.json`, plus core + native wx tests in `tests/test_diagnostic_i18n.py`). Core linter output stays English and wx-independent for CLI/JSON/SARIF.
+- Local static checks: `ruff check .` PASS (`All checks passed!`); `git diff --check` PASS; Python <=450-line limit PASS (150 files across `src/` and `tests/`, max 439 lines).
+- Plugin API v1 dry-run export: `python -m openfoam_case_studio.plugin_export --out d:\Projeler\hpc-client-gui-plugins\.tmp\openfoam-export` PASS. Verified both `openfoam-linter` (`org.hpcclient.openfoamlint` 0.3.0, `plugin_api: 1`) and `openfoam-case-studio` (`org.hpcclient.openfoamcasestudio` 0.4.0, `plugin_api: 1`) are strictly declarative (0 Python files, `ruff check` clean, SHA-256 checksums present).
+- VM tests: NOT_RUN — submitted full pytest job (`202425-36520.req`) to `D:\Projeler\studio-loop-worktrees\_loop\openfoam\vmq\`; no pickup after 45s. `Windows11` Hyper-V VM is `Running` (uptime 00:17:27), but host watcher `D:\Projeler\studio-loop-worktrees\_loop\watch.ps1` is not running. Stale `.req` removed; no local pytest fallback was run. Commit deferred until VM full suite passes.
+
 ## Checksum fix pass (2026-12-24)
 - Status: PASS for the reported registry checksum failure — the corrected ESI v2312 `pressureInletOutletVelocity` provenance URL and access date are synchronized in `entries.json` and `manifest.json`, and the manifest SHA-256 now matches the catalog bytes.
 - Evidence: `bash D:/Projeler/studio-loop-worktrees/_loop/vmtest.sh tests/test_render_engine.py tests/test_registry_v2.py tests/test_w08_esi_versions.py tests/test_w10_w12_catalog.py` passed 37 tests in the Windows11 VM. This focused result does not establish the full gate.
