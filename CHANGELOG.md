@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
+- Added Case Builder W00–W18 features: New Case/Dictionary lifecycle, tree context menus, verified ESI/Foundation v2 registry packs, evidence-gated render engine, Insert with Edit GUI, workflow ontology, cross-file linter checks, and indexed search.
+- Added Turkish localization for generated diagnostic messages and suggested fixes (G8).
 - Added a deterministic offline registry scope report and LF-only unresolved-record export.
-- Strengthened declarative API v1 checks for both OpenFOAM plugin payloads and their file manifests.
+- Strengthened declarative API v1 checks for both OpenFOAM plugin payloads (`org.hpcclient.openfoamlint` 0.4.0 and `org.hpcclient.openfoamcasestudio` 0.5.0) and their file manifests.
+- Real OpenFOAM execution was not performed: runtime status is `NOT_RUN`.
 
 ## 0.4.1
 
