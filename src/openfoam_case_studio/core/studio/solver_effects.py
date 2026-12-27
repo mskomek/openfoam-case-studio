@@ -21,9 +21,11 @@ from openfoam_case_studio.core.openfoam_core.release_support import release_prof
 SOLVER_BINARIES = {"icoFoam": "laminar", "simpleFoam": "rans-steady",
                    "pimpleFoam": "transient", "pisoFoam": "transient",
                    "chtMultiRegionSimpleFoam": "cht", "chtMultiRegionFoam": "cht",
-                   "buoyantSimpleFoam": "buoyant", "rhoSimpleFoam": "compressible",
-                   "rhoPimpleFoam": "compressible", "interFoam": "multiphase",
-                   "reactingFoam": "reacting", "potentialFoam": "potential"}
+                   "buoyantSimpleFoam": "buoyant", "buoyantPimpleFoam": "buoyant",
+                   "rhoSimpleFoam": "compressible", "rhoPimpleFoam": "compressible",
+                   "interFoam": "multiphase", "reactingFoam": "reacting",
+                   "potentialFoam": "potential", "laplacianFoam": "laminar",
+                   "scalarTransportFoam": "laminar", "foamRun": "transient"}
 
 #: Families that add a single constant/thermophysicalProperties file.
 SINGLE_THERMO_FAMILIES = frozenset({"compressible", "buoyant", "multiphase"})

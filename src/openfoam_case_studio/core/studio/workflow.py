@@ -94,6 +94,8 @@ VERIFY_ONLY_TOOLS = frozenset({
     "checkMesh", "cadGate", "sftpStage", "lifecycleGate",
     "meshIntake", "surfaceIntake", "meshConverter",
     "postProcess", "foamToVTK", "reconstructPar",
+    "setFields", "topoSet", "createPatch", "renumberMesh",
+    "surfaceFeatureExtract",
 })
 
 SOLVER_TRIPLE = ["system/controlDict", "system/fvSchemes", "system/fvSolution"]
@@ -101,7 +103,10 @@ SOLVER_TRIPLE = ["system/controlDict", "system/fvSchemes", "system/fvSolution"]
 
 def solver_before_mesh(dag: WorkflowDAG) -> bool:
     tools = [n.tool for n in dag.nodes]
-    first_solver = next((i for i, t in enumerate(tools) if "Foam" in t), None)
+    first_solver = next(
+        (i for i, t in enumerate(tools) if t in SOLVER_TOOLS or "Foam" in t),
+        None,
+    )
     first_mesh = next((i for i, t in enumerate(tools) if t in MESH_PRODUCERS), None)
     return first_solver is not None and (first_mesh is None or first_solver < first_mesh)
 

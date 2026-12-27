@@ -56,9 +56,9 @@ def release_docs_url(edition: str, release: str) -> str:
 
 def solver_spec(name: str, *, edition: str = "esi",
                 release: str = "v2312") -> dict[str, Any] | None:
-    """Return the documented solver contract for ESI v2312 or a Foundation solver module."""
+    """Return the documented solver contract for ESI (v2312-v2506) or a Foundation solver module."""
     facts = load_version_facts()
-    if edition == "esi" and release == "v2312":
+    if edition == "esi" and release in ESI_ORDER:
         return facts["esi_v2312_solvers"].get(name)
     if edition == "foundation" and release in FOUNDATION_ORDER:
         modules = {

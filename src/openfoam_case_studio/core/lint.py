@@ -232,10 +232,12 @@ def lint_case(case_path: str | Path, *, release: str = "v2312", cancel_event=Non
                     turb_text = read_dictionary(turb_path)
                 except (OSError, ValueError):
                     pass
-            model_match = re.search(r"\b(?:RASModel|model)\s+(\S+)\s*;", turb_text)
-            model = model_match.group(1) if model_match else "kEpsilon"
-            extra = ("k", "epsilon") if model == "kEpsilon" else ("k", "omega")
-            needed.extend(item for item in extra if item not in needed)
+            is_laminar = bool(re.search(r"(?m)^\s*simulationType\s+laminar\s*;", turb_text))
+            if not is_laminar:
+                model_match = re.search(r"\b(?:RASModel|model)\s+(\S+)\s*;", turb_text)
+                model = model_match.group(1) if model_match else "kEpsilon"
+                extra = ("k", "epsilon") if model == "kEpsilon" else ("k", "omega")
+                needed.extend(item for item in extra if item not in needed)
             if turb_rel not in relative:
                 run.files.append(FileResult(turb_rel, [_diag(
                     "OF-CROSS-001", f"controlDict selects {solver}, but {turb_rel} is missing.",
