@@ -48,7 +48,7 @@ def test_w06_esi_v2312_pack_render_and_inventory():
     assert set(comparison["documented"]) == {
         "blockMesh", "snappyHexMesh", "topoSet", "surfaceTransformPoints"}
     assert not comparison["missing_from_local"]
-    assert registry.get("esi.v2312.utility.createPatch")["verification_status"] == "unverified"
+    assert registry.get("esi.v2312.utility.createPatch")["verification_status"] == "documented"
 
 
 def test_insert_entry_dialog_typed_controls_preview_validation_and_draft(wx_app):
@@ -69,10 +69,27 @@ def test_insert_entry_dialog_typed_controls_preview_validation_and_draft(wx_app)
         assert dialog.result()[1] is True
         assert dialog.result()[0].startswith("// draft: blockMesh")
 
-    check = registry.require("esi.v2312.utility.checkMesh", edition="esi", release="v2312")
-    with InsertEntryDialog(frame, check, registry, edition="esi", release="v2312") as dialog:
+    synthetic_unverified = {
+        "entry_id": "esi.v2312.utility.syntheticDraftTool",
+        "edition": "esi",
+        "release": "v2312",
+        "kind": "utility",
+        "target_file": "",
+        "key_path": "syntheticDraftTool",
+        "parameters": [],
+        "verification_status": "unverified",
+        "parameter_status": "unknown",
+        "field_evidence": [],
+        "sources": [],
+    }
+    with InsertEntryDialog(frame, synthetic_unverified, registry, edition="esi", release="v2312") as dialog:
         assert not dialog.draft_checkbox.GetValue()
         assert dialog.result()[0].startswith("// draft:")
+
+    sfe = registry.require("esi.v2312.utility.surfaceFeatureExtract", edition="esi", release="v2312")
+    with InsertEntryDialog(frame, sfe, registry, edition="esi", release="v2312") as dialog:
+        assert not dialog.draft_checkbox.GetValue()
+        assert dialog.result() == ("surfaceFeatureExtract\n", False)
     frame._confirm_discard_changes = lambda: True
     frame.Close()
     wx_app.Yield()

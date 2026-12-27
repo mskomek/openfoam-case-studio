@@ -5,7 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from openfoam_case_studio.core.registry import EditionMismatchError, load_registry
+from openfoam_case_studio.core.registry import (
+    EditionMismatchError,
+    Pack,
+    Registry,
+    load_registry,
+)
 from openfoam_case_studio.core.registry_cli import main as registry_main
 from openfoam_case_studio.core.render import (
     MissingEvidenceError,
@@ -128,8 +133,27 @@ def test_golden_cli_and_allrun_render_and_provenance():
 
 
 def test_cli_and_allrun_fail_closed_on_unverified_or_unsafe_inputs():
+    synthetic_unverified = {
+        "entry_id": "esi.v2312.utility.syntheticDraftTool",
+        "edition": "esi",
+        "release": "v2312",
+        "kind": "utility",
+        "target_file": "",
+        "key_path": "syntheticDraftTool",
+        "parameters": [],
+        "verification_status": "unverified",
+        "parameter_status": "unknown",
+        "field_evidence": [],
+        "sources": [],
+    }
+    synthetic_registry = Registry([Pack("esi", "v2312", (synthetic_unverified,), {}, ROOT)])
     with pytest.raises(MissingEvidenceError, match="no documented command-line evidence"):
-        render_cli_command("esi", "v2312", "createPatch", REGISTRY)
+        render_cli_command("esi", "v2312", "syntheticDraftTool", synthetic_registry)
+    sfe = render_cli_command(
+        "esi", "v2312", "surfaceFeatureExtract", REGISTRY,
+        options={"-dict": "system/surfaceFeatureExtractDict"},
+    )
+    assert sfe.text == "surfaceFeatureExtract -dict system/surfaceFeatureExtractDict"
     with pytest.raises(MissingEvidenceError, match="not documented"):
         render_cli_command("foundation", "12", "foamRun", REGISTRY,
                            options={"-unknownFlag": "value"})
@@ -156,5 +180,5 @@ def test_registry_cli_render_outputs_and_failure_codes(capsys):
     assert payload["provenance"]
     assert registry_main([
         "render-cli", "--edition", "esi", "--release", "v2312",
-        "--command", "createPatch",
+        "--command", "nonexistentDraftTool",
     ]) == 1

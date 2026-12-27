@@ -266,16 +266,18 @@
     "target_file": "",
     "key_path": "chtMultiRegionSimpleFoam",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Solver",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
-    }
+    "sources": [
+      {
+        "source_id": "api-2312-chtmultiregionsimplefoam",
+        "url": "https://api.openfoam.com/2312/chtMultiRegionSimpleFoam_8C.html",
+        "locator": "chtMultiRegionSimpleFoam.C File Reference (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "default_status": "unknown"
   },
   {
     "entry_id": "esi.v2312.solver.icoFoam",
@@ -447,15 +449,109 @@
     "target_file": "",
     "key_path": "checkMesh",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-checkmesh",
+        "url": "https://api.openfoam.com/2312/checkMesh_8C.html",
+        "locator": "checkMesh.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-noTopology",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-allGeometry",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-allTopology",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-meshQuality",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-allRegions",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-writeSets",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-writeAllFields",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-writeAllSurfaceFields",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-writeFields",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ],
+          "value_type": "list"
+        },
+        {
+          "flag": "-write-edges",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ]
+        },
+        {
+          "flag": "-writeChecks",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-checkmesh"
+          ],
+          "value_type": "word"
+        }
+      ]
     }
   },
   {
@@ -466,15 +562,58 @@
     "target_file": "",
     "key_path": "createPatch",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-createpatch",
+        "url": "https://api.openfoam.com/2312/createPatch_8C.html",
+        "locator": "createPatch.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-overwrite",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-createpatch"
+          ]
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-createpatch"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-allRegions",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-createpatch"
+          ]
+        },
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-createpatch"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-writeObj",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-createpatch"
+          ]
+        }
+      ]
     }
   },
   {
@@ -520,15 +659,37 @@
     "target_file": "",
     "key_path": "extrudeMesh",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-extrudemesh",
+        "url": "https://api.openfoam.com/2312/extrudeMesh_8C.html",
+        "locator": "extrudeMesh.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-extrudemesh"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-extrudemesh"
+          ],
+          "value_type": "path"
+        }
+      ]
     }
   },
   {
@@ -539,15 +700,52 @@
     "target_file": "",
     "key_path": "mergeMeshes",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-mergemeshes",
+        "url": "https://api.openfoam.com/2312/mergeMeshes_8C.html",
+        "locator": "mergeMeshes.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-overwrite",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-mergemeshes"
+          ]
+        },
+        {
+          "flag": "-masterRegion",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-mergemeshes"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-addRegion",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-mergemeshes"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-resultTime",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-mergemeshes"
+          ],
+          "value_type": "word"
+        }
+      ]
     }
   },
   {
@@ -627,15 +825,95 @@
     "target_file": "",
     "key_path": "renumberMesh",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-renumbermesh",
+        "url": "https://api.openfoam.com/2312/renumberMesh_8C.html",
+        "locator": "renumberMesh.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-frontWidth",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ]
+        },
+        {
+          "flag": "-overwrite",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ]
+        },
+        {
+          "flag": "-allRegions",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ]
+        },
+        {
+          "flag": "-regions",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-constant",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ]
+        },
+        {
+          "flag": "-latestTime",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ]
+        },
+        {
+          "flag": "-noZero",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ]
+        },
+        {
+          "flag": "-time",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-renumbermesh"
+          ],
+          "value_type": "word"
+        }
+      ]
     }
   },
   {
@@ -646,15 +924,44 @@
     "target_file": "",
     "key_path": "setFields",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Field",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-setfields",
+        "url": "https://api.openfoam.com/2312/setFields_8C.html",
+        "locator": "setFields.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-setfields"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-no-finite-area",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-setfields"
+          ]
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-setfields"
+          ],
+          "value_type": "word"
+        }
+      ]
     }
   },
   {
@@ -799,15 +1106,132 @@
     "target_file": "",
     "key_path": "splitMeshRegions",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-splitmeshregions",
+        "url": "https://api.openfoam.com/2312/splitMeshRegions_8C.html",
+        "locator": "splitMeshRegions.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-overwrite",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-cellZones",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-cellZonesOnly",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-cellZonesFileOnly",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ],
+          "value_type": "path"
+        },
+        {
+          "flag": "-combineZones",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ],
+          "value_type": "list"
+        },
+        {
+          "flag": "-addZones",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ],
+          "value_type": "list"
+        },
+        {
+          "flag": "-blockedFaces",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-makeCellZones",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-largestOnly",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-insidePoint",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-detectOnly",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-sloppyCellZones",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-useFaceZones",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        },
+        {
+          "flag": "-prefixRegion",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-splitmeshregions"
+          ]
+        }
+      ]
     }
   },
   {
@@ -818,15 +1242,29 @@
     "target_file": "",
     "key_path": "surfaceFeatureExtract",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-surfacefeatureextract",
+        "url": "https://api.openfoam.com/2312/surfaceFeatureExtract_8C.html",
+        "locator": "surfaceFeatureExtract.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-dict",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-surfacefeatureextract"
+          ],
+          "value_type": "path"
+        }
+      ]
     }
   },
   {
@@ -1121,15 +1559,153 @@
     "target_file": "",
     "key_path": "transformPoints",
     "parameters": [],
-    "verification_status": "unverified",
-    "parameter_status": "unknown",
+    "verification_status": "documented",
+    "parameter_status": "partial",
     "field_evidence": [],
-    "sources": [],
-    "legacy": {
-      "file": "command_catalog.json",
-      "category": "Mesh",
-      "source": "OpenFOAM.com / ESI v2312 source inventory",
-      "execution": "draft-only"
+    "sources": [
+      {
+        "source_id": "api-2312-transformpoints",
+        "url": "https://api.openfoam.com/2312/transformPoints_8C.html",
+        "locator": "transformPoints.C File Reference & argList options (v2312)",
+        "accessed_utc": "2026-12-27"
+      }
+    ],
+    "command_line": {
+      "arguments": [],
+      "options": [
+        {
+          "flag": "-time",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-recentre",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ]
+        },
+        {
+          "flag": "-translate",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-auto-centre",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ]
+        },
+        {
+          "flag": "-centre",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-rotate",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "list"
+        },
+        {
+          "flag": "-rotate-angle",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "list"
+        },
+        {
+          "flag": "-rotate-x",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "scalar"
+        },
+        {
+          "flag": "-rotate-y",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "scalar"
+        },
+        {
+          "flag": "-rotate-z",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "scalar"
+        },
+        {
+          "flag": "-rollPitchYaw",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-yawPitchRoll",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "vector"
+        },
+        {
+          "flag": "-rotateFields",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ]
+        },
+        {
+          "flag": "-scale",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-allRegions",
+          "takes_value": false,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ]
+        },
+        {
+          "flag": "-regions",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "word"
+        },
+        {
+          "flag": "-region",
+          "takes_value": true,
+          "source_ids": [
+            "api-2312-transformpoints"
+          ],
+          "value_type": "word"
+        }
+      ]
     }
   },
   {

@@ -58,7 +58,11 @@ def test_all_shipped_packs_verify_and_stay_edition_isolated():
     assert esi["verification_status"] == "documented"
     assert esi["sources"] and all("doc.openfoam.com/2312/" in s["url"] for s in esi["sources"])
     assert registry.require("esi.v2312.utility.createPatch", edition="esi",
-                            release="v2312")["verification_status"] == "unverified"
+                            release="v2312")["verification_status"] == "documented"
+    assert not [
+        entry for entry in registry.find(edition="esi", release="v2312")
+        if entry["verification_status"] == "unverified"
+    ]
 
 
 def test_manifest_checksum_rejects_corrupted_and_extra_files(tmp_path):

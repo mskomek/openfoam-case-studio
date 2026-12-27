@@ -5,7 +5,7 @@
   "release": "v2312",
   "algorithm": "sha256",
   "files": {
-    "entries.json": "a6b14bd4a7f7c6e697c238e5db054e955cee11290800388d1cc723e5f6655d28"
+    "entries.json": "b6fd3ec73ff4bcd3898650cf9e3c010c225915d1537bd815158d83aa676b9f5a"
   },
   "entry_count": 72,
   "provenance": [
@@ -548,6 +548,96 @@
       "edition": "esi",
       "release": "v2312",
       "summary": "liftDir and dragDir are mandatory with CofR and have no fallback value."
+    },
+    {
+      "source_id": "api-2312-chtmultiregionsimplefoam",
+      "url": "https://api.openfoam.com/2312/chtMultiRegionSimpleFoam_8C.html",
+      "locator": "chtMultiRegionSimpleFoam.C File Reference (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Steady-state conjugate heat transfer solver coupling buoyant fluid flow with solid heat conduction across regions."
+    },
+    {
+      "source_id": "api-2312-checkmesh",
+      "url": "https://api.openfoam.com/2312/checkMesh_8C.html",
+      "locator": "checkMesh.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Mesh diagnostic utility checking topological and geometric validity with optional quality criteria and field/set outputs."
+    },
+    {
+      "source_id": "api-2312-createpatch",
+      "url": "https://api.openfoam.com/2312/createPatch_8C.html",
+      "locator": "createPatch.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Builds new boundary patches from selected boundary faces or faceSets using system/createPatchDict."
+    },
+    {
+      "source_id": "api-2312-extrudemesh",
+      "url": "https://api.openfoam.com/2312/extrudeMesh_8C.html",
+      "locator": "extrudeMesh.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Extrudes a mesh from an existing patch or surface file according to system/extrudeMeshDict."
+    },
+    {
+      "source_id": "api-2312-mergemeshes",
+      "url": "https://api.openfoam.com/2312/mergeMeshes_8C.html",
+      "locator": "mergeMeshes.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Merges two separate meshes (masterCase and addCase) into a single mesh with optional region and result time controls."
+    },
+    {
+      "source_id": "api-2312-renumbermesh",
+      "url": "https://api.openfoam.com/2312/renumberMesh_8C.html",
+      "locator": "renumberMesh.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Reorders mesh cell indices to reduce matrix bandwidth and updates fields across selected time directories."
+    },
+    {
+      "source_id": "api-2312-setfields",
+      "url": "https://api.openfoam.com/2312/setFields_8C.html",
+      "locator": "setFields.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Assigns default and region-specific values to volume and patch-face fields from system/setFieldsDict."
+    },
+    {
+      "source_id": "api-2312-splitmeshregions",
+      "url": "https://api.openfoam.com/2312/splitMeshRegions_8C.html",
+      "locator": "splitMeshRegions.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Splits a mesh into disconnected or cellZone-based sub-regions with mapped interface patches or detection fields."
+    },
+    {
+      "source_id": "api-2312-surfacefeatureextract",
+      "url": "https://api.openfoam.com/2312/surfaceFeatureExtract_8C.html",
+      "locator": "surfaceFeatureExtract.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Extracts sharp feature edges and points from manifold surface geometries according to system/surfaceFeatureExtractDict."
+    },
+    {
+      "source_id": "api-2312-transformpoints",
+      "url": "https://api.openfoam.com/2312/transformPoints_8C.html",
+      "locator": "transformPoints.C File Reference & argList options (v2312)",
+      "accessed_utc": "2026-12-27",
+      "edition": "esi",
+      "release": "v2312",
+      "summary": "Applies geometric transformations (recentring, translation, rotation, scaling) to polyMesh points and optional vector/tensor fields."
     }
   ]
 }
