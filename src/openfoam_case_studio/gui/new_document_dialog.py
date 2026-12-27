@@ -21,12 +21,14 @@ class NewDocumentDialog(wx.Dialog):
         self.kind_choice.SetSelection(1 if kind == "case" else 0)
         self.name_field = wx.TextCtrl(self)
         self.name_field.SetName(i18n.text("dialog.new_name"))
+        self.name_field.SetHint("myCase" if kind == "case" else "myDict")
         self.location_field = wx.TextCtrl(self)
         self.location_field.SetName(i18n.text("dialog.new_location"))
         root = getattr(parent, "_root", None)
         self.location_field.SetValue(str(root) if root else "")
         browse = wx.Button(self, label=i18n.text("label.browse"))
         ok_button = wx.Button(self, wx.ID_OK, i18n.text("button.create"))
+        ok_button.SetDefault()
         cancel_button = wx.Button(self, wx.ID_CANCEL, i18n.text("button.close"))
         grid = wx.FlexGridSizer(3, 2, self.FromDIP(6), self.FromDIP(8))
         grid.AddGrowableCol(1)
@@ -47,8 +49,13 @@ class NewDocumentDialog(wx.Dialog):
         layout.Add(grid, 0, wx.EXPAND | wx.ALL, self.FromDIP(10))
         layout.Add(buttons, 0, wx.ALIGN_RIGHT | wx.ALL, self.FromDIP(10))
         self.SetSizer(layout)
+        self.kind_choice.Bind(wx.EVT_CHOICE, self._kind_changed)
         browse.Bind(wx.EVT_BUTTON, self._browse)
         ok_button.Bind(wx.EVT_BUTTON, self._accept)
+        self.name_field.SetFocus()
+
+    def _kind_changed(self, _event):
+        self.name_field.SetHint("myCase" if self.kind() == "case" else "myDict")
 
     def kind(self) -> str:
         return "case" if self.kind_choice.GetSelection() == 1 else "dictionary"
