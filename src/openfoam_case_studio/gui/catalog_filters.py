@@ -6,6 +6,16 @@ import wx
 
 from openfoam_case_studio.core.version_facts import ESI_ORDER, FOUNDATION_ORDER
 from . import i18n
+from .catalog_helpers import format_catalog_count, is_record_verified
+
+__all__ = [
+    "CatalogFilterBar",
+    "EDITIONS",
+    "RELEASES",
+    "VIEWS",
+    "format_catalog_count",
+    "is_record_verified",
+]
 
 VIEWS = ("workflow", "dictionary", "az")
 EDITIONS = ("", "esi", "foundation")

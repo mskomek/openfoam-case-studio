@@ -9,6 +9,7 @@ from openfoam_case_studio.core.ontology import (
 )
 from . import i18n
 from .catalog_filters import CatalogFilterBar
+from .catalog_helpers import format_catalog_count, is_record_verified
 from .tree_support import TreeContextMenu, TreeExpansionMemory, tree_path
 
 
@@ -33,9 +34,14 @@ class CatalogPane(wx.Panel):
         if initial_state:
             self.filters.set_state(initial_state)
         self.search = wx.SearchCtrl(self, style=wx.TE_PROCESS_ENTER)
+        self.search.ShowCancelButton(True)
         self._search_timer = wx.Timer(self)
         self.search.SetName(i18n.text("field.command_search"))
         self.search.SetDescriptiveText(i18n.text("field.command_search"))
+        self.verified_only = wx.CheckBox(self, label=i18n.text("catalog.verified_only"))
+        self.verified_only.SetValue(False)
+        self.verified_only.SetName(i18n.text("access.catalog_verified_only"))
+        self.count_label = wx.StaticText(self, label="")
         self.tree = wx.TreeCtrl(self, style=wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT)
         self.tree.SetName(i18n.text("access.catalog_tree"))
         self.context_menu = TreeContextMenu(self.tree)
@@ -54,9 +60,14 @@ class CatalogPane(wx.Panel):
         buttons.AddStretchSpacer(1)
         buttons.Add(self.insert_button, 0, wx.RIGHT, self.FromDIP(6))
         buttons.Add(self.insert_edit_button)
+        filter_row = wx.BoxSizer(wx.HORIZONTAL)
+        filter_row.Add(self.verified_only, 0, wx.ALIGN_CENTER_VERTICAL)
+        filter_row.AddStretchSpacer(1)
+        filter_row.Add(self.count_label, 0, wx.ALIGN_CENTER_VERTICAL)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.filters, 0, wx.EXPAND | wx.TOP | wx.LEFT | wx.RIGHT, self.FromDIP(6))
         layout.Add(self.search, 0, wx.EXPAND | wx.ALL, self.FromDIP(6))
+        layout.Add(filter_row, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, self.FromDIP(6))
         layout.Add(self.tree, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, self.FromDIP(6))
         layout.Add(self.detail_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(6))
         layout.Add(self.list, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, self.FromDIP(6))
@@ -65,6 +76,8 @@ class CatalogPane(wx.Panel):
         self.SetSizer(layout)
         self.search.Bind(wx.EVT_TEXT, self._queue_filter)
         self.search.Bind(wx.EVT_TEXT_ENTER, self._filter)
+        self.search.Bind(wx.EVT_SEARCHCTRL_CANCEL_BTN, self._clear_search)
+        self.verified_only.Bind(wx.EVT_CHECKBOX, self._filter)
         self.Bind(wx.EVT_TIMER, self._filter, self._search_timer)
         self.tree.Bind(wx.EVT_TREE_SEL_CHANGED, self._tree_selected)
         self.tree.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self._tree_activated)
@@ -114,6 +127,8 @@ class CatalogPane(wx.Panel):
         self.filters.set_state(state)
         self.search.SetName(i18n.text("field.command_search"))
         self.search.SetDescriptiveText(i18n.text("field.command_search"))
+        self.verified_only.SetLabel(i18n.text("catalog.verified_only"))
+        self.verified_only.SetName(i18n.text("access.catalog_verified_only"))
         self.tree.SetName(i18n.text("access.catalog_tree"))
         self.list.SetName(i18n.text("access.catalog"))
         for index, key in enumerate(("catalog.command", "catalog.category", "catalog.edition_release")):
@@ -161,6 +176,11 @@ class CatalogPane(wx.Panel):
         self._search_timer.Stop()
         self._refresh(select_name=self.selected_name())
 
+    def _clear_search(self, _event=None):
+        self.search.SetValue("")
+        self._search_timer.Stop()
+        self._refresh(select_name=self.selected_name())
+
     def _rebuild_search_index(self):
         self._search_index = build_search_index(self._records)
         self._filtered_cache.clear()
@@ -177,12 +197,22 @@ class CatalogPane(wx.Panel):
         state = self.filters.state()
         view = state["view"]
         query = self.search.GetValue().casefold()
-        cache_key = (view, state["edition"], state["release"], state["category"], query)
+        verified_only = self.verified_only.GetValue()
+        cache_key = (
+            view,
+            state["edition"],
+            state["release"],
+            state["category"],
+            query,
+            verified_only,
+        )
         cached = self._filtered_cache.get(cache_key)
         if cached is None:
             cached = filter_index(self._search_index, view=view, edition=state["edition"],
                                   release=state["release"], category=state["category"],
                                   query=query)
+            if verified_only:
+                cached = [item for item in cached if is_record_verified(item)]
             if len(self._filtered_cache) >= 32:
                 self._filtered_cache.clear()
             self._filtered_cache[cache_key] = cached
@@ -198,6 +228,13 @@ class CatalogPane(wx.Panel):
         self._visible = [item for item in self._filtered
                          if self._group_filter is None
                          or self._group_field(view, item) == self._group_filter]
+        self.count_label.SetLabel(
+            format_catalog_count(
+                len(self._visible),
+                len(self._records),
+                i18n.text("catalog.match_count"),
+            )
+        )
         self.list.DeleteAllItems()
         for row, item in enumerate(self._visible):
             index = self.list.InsertItem(row, str(item.get("name", "")))
