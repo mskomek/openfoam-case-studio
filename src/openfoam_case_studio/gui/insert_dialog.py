@@ -8,6 +8,15 @@ from openfoam_case_studio.core.render.cli import render_cli_command
 from openfoam_case_studio.core.render.dictionary import RenderError, render_dictionary
 from openfoam_case_studio.core.render.safety import ValidationError, validate_value
 from . import i18n
+from .insert_dialog_model import (
+    build_entry_header,
+    can_copy_preview,
+    default_choice_index,
+    format_spec_hint,
+    initial_control_value,
+    placeholder_for_type,
+    spec_tooltip,
+)
 
 
 _SWITCH_VALUES = ("yes", "no")
@@ -18,7 +27,8 @@ class InsertEntryDialog(wx.Dialog):
 
     def __init__(self, parent, entry: dict, registry, *, edition: str, release: str,
                  target_file: str = ""):
-        super().__init__(parent, title=i18n.text("dialog.insert_title"))
+        super().__init__(parent, title=i18n.text("dialog.insert_title"),
+                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.SetName(i18n.text("dialog.insert_title"))
         self.entry, self.registry = entry, registry
         self.edition, self.release, self.target_file = edition, release, target_file
@@ -28,30 +38,61 @@ class InsertEntryDialog(wx.Dialog):
         self._draft = False
         self._validation_error = ""
 
+        header_info = build_entry_header(entry, edition=edition, release=release,
+                                         target_file=target_file)
+        self.header_label = wx.StaticText(self, label=header_info.title)
+        header_font = self.header_label.GetFont()
+        header_font.MakeBold()
+        self.header_label.SetFont(header_font)
+        context_text = header_info.context_text(target_label=i18n.text("label.target_file"))
+        self.context_label = wx.StaticText(self, label=context_text)
+        if context_text:
+            self.context_label.Wrap(self.FromDIP(460))
+        else:
+            self.context_label.Hide()
+
         self.parameter_label = wx.StaticText(self, label=i18n.text("label.parameters"))
-        self.parameters_panel = wx.Panel(self)
-        self.parameters_sizer = wx.FlexGridSizer(0, 2, self.FromDIP(4), self.FromDIP(8))
+        self.parameters_panel = wx.ScrolledWindow(self, style=wx.VSCROLL)
+        self.parameters_panel.SetScrollRate(0, 12)
+        self.parameters_sizer = wx.FlexGridSizer(0, 2, self.FromDIP(6), self.FromDIP(8))
         self.parameters_sizer.AddGrowableCol(1, 1)
         self.parameters_panel.SetSizer(self.parameters_sizer)
         self.draft_checkbox = wx.CheckBox(self, label=i18n.text("checkbox.draft"))
         self.preview_label = wx.StaticText(self, label=i18n.text("label.insert_preview"))
         self.preview = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY)
+        self.preview.SetFont(wx.Font(wx.FontInfo(10).Family(wx.FONTFAMILY_TELETYPE)))
         self.status = wx.StaticText(self, label="")
+
+        self.reset_button = wx.Button(self, label=i18n.text("button.reset"))
+        self.copy_button = wx.Button(self, label=i18n.text("button.copy"))
         buttons = self.CreateStdDialogButtonSizer(wx.OK | wx.CANCEL)
         self.ok_button = self.FindWindowById(wx.ID_OK)
+        if self.ok_button is not None:
+            self.ok_button.SetDefault()
+
+        action_bar = wx.BoxSizer(wx.HORIZONTAL)
+        action_bar.Add(self.reset_button, 0, wx.RIGHT, self.FromDIP(6))
+        action_bar.Add(self.copy_button, 0, wx.RIGHT, self.FromDIP(6))
+        action_bar.AddStretchSpacer(1)
+        action_bar.Add(buttons, 0)
 
         layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(self.header_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(8))
+        if context_text:
+            layout.Add(self.context_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(4))
         layout.Add(self.parameter_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(8))
-        layout.Add(self.parameters_panel, 0, wx.EXPAND | wx.ALL, self.FromDIP(8))
+        layout.Add(self.parameters_panel, 1, wx.EXPAND | wx.ALL, self.FromDIP(8))
         layout.Add(self.draft_checkbox, 0, wx.ALL, self.FromDIP(8))
         layout.Add(self.preview_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(8))
         layout.Add(self.preview, 1, wx.EXPAND | wx.ALL, self.FromDIP(8))
         layout.Add(self.status, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, self.FromDIP(8))
-        layout.Add(buttons, 0, wx.EXPAND | wx.ALL, self.FromDIP(8))
+        layout.Add(action_bar, 0, wx.EXPAND | wx.ALL, self.FromDIP(8))
         self.SetSizer(layout)
         self._build_controls()
         self.draft_checkbox.Bind(wx.EVT_CHECKBOX, lambda _event: self._revalidate())
-        self.SetMinSize(self.FromDIP(wx.Size(460, 360)))
+        self.reset_button.Bind(wx.EVT_BUTTON, self._on_reset)
+        self.copy_button.Bind(wx.EVT_BUTTON, self._on_copy)
+        self.SetMinSize(self.FromDIP(wx.Size(500, 400)))
         self.SetSizerAndFit(layout)
         self._revalidate()
 
@@ -70,11 +111,24 @@ class InsertEntryDialog(wx.Dialog):
                 self._add_row(param["name"], param)
         if not self._specs:
             self.parameter_label.Hide()
+            self.parameters_panel.Hide()
+            self.reset_button.Enable(False)
+        else:
+            self.parameters_panel.FitInside()
+            self.parameters_panel.SetMinSize(self.FromDIP(wx.Size(-1, 120)))
 
     def _add_row(self, name: str, spec: dict):
         label = wx.StaticText(self.parameters_panel, label=name)
         value_type = spec.get("value_type", "word")
         choices = spec.get("choices") or []
+        hint_text = format_spec_hint(
+            spec,
+            required_text=i18n.text("hint.required"),
+            optional_text=i18n.text("hint.optional"),
+            default_label=i18n.text("hint.default"),
+            units_label=i18n.text("hint.units"),
+        )
+        tooltip = spec_tooltip(spec, hint=hint_text)
         if value_type == "switch" and self.entry["kind"] == "keyword":
             # Three states: a plain check box could never write an explicit "no".
             control = wx.Choice(self.parameters_panel, choices=[
@@ -86,16 +140,70 @@ class InsertEntryDialog(wx.Dialog):
             control.Bind(wx.EVT_CHECKBOX, lambda _event, key=name: self._revalidate())
         elif choices:
             control = wx.Choice(self.parameters_panel, choices=choices)
+            default_idx = default_choice_index(choices, spec)
+            if default_idx is not None:
+                control.SetSelection(default_idx)
             control.Bind(wx.EVT_CHOICE, lambda _event, key=name: self._revalidate())
         else:
             control = wx.TextCtrl(self.parameters_panel)
+            placeholder = placeholder_for_type(value_type, spec)
+            if placeholder:
+                control.SetHint(placeholder)
             control.Bind(wx.EVT_TEXT, lambda _event, key=name: self._revalidate())
             if spec.get("default_value") is not None:
                 control.SetValue(str(spec["default_value"]))
         control.SetName(name)
-        self.parameters_sizer.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
-        self.parameters_sizer.Add(control, 1, wx.EXPAND)
+        if tooltip:
+            label.SetToolTip(tooltip)
+            control.SetToolTip(tooltip)
+        field_box = wx.BoxSizer(wx.VERTICAL)
+        field_box.Add(control, 0, wx.EXPAND)
+        if hint_text:
+            hint_label = wx.StaticText(self.parameters_panel, label=hint_text)
+            hint_font = hint_label.GetFont()
+            if hint_font.GetPointSize() > 8:
+                hint_font.SetPointSize(hint_font.GetPointSize() - 1)
+                hint_label.SetFont(hint_font)
+            hint_label.SetForegroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_GRAYTEXT))
+            field_box.Add(hint_label, 0, wx.TOP, self.FromDIP(2))
+        self.parameters_sizer.Add(label, 0, wx.ALIGN_TOP | wx.TOP, self.FromDIP(3))
+        self.parameters_sizer.Add(field_box, 1, wx.EXPAND)
         self._controls[name] = (control, value_type)
+
+    def _on_reset(self, _event=None):
+        self.reset_controls()
+
+    def reset_controls(self):
+        """Restore all parameter controls to their initial documented defaults or unset state."""
+        spec_map = dict(self._specs)
+        for name, (control, value_type) in self._controls.items():
+            initial = initial_control_value(spec_map[name], entry_kind=self.entry["kind"])
+            if value_type == "switch" and isinstance(control, wx.Choice):
+                control.SetSelection(int(initial))
+            elif value_type == "switch":
+                control.SetValue(bool(initial))
+            elif isinstance(control, wx.Choice):
+                control.SetSelection(wx.NOT_FOUND if initial is None else int(initial))
+            else:
+                control.SetValue(str(initial))
+        self.draft_checkbox.SetValue(False)
+        self._revalidate()
+
+    def _on_copy(self, _event=None):
+        self.copy_preview()
+
+    def copy_preview(self) -> bool:
+        """Copy the current valid preview text to the system clipboard."""
+        if not can_copy_preview(self._rendered, self._validation_error):
+            return False
+        if wx.TheClipboard.Open():
+            try:
+                wx.TheClipboard.SetData(wx.TextDataObject(self._rendered))
+            finally:
+                wx.TheClipboard.Close()
+            self.status.SetLabel(i18n.text("status.preview_copied"))
+            return True
+        return False
 
     def _values(self) -> dict[str, str]:
         values: dict[str, str] = {}
@@ -151,6 +259,7 @@ class InsertEntryDialog(wx.Dialog):
             self.preview.SetValue(self._rendered)
             self.status.SetLabel("")
             self.ok_button.Enable(True)
+            self.copy_button.Enable(can_copy_preview(self._rendered, self._validation_error))
             return
         try:
             text = self._render()
@@ -159,11 +268,13 @@ class InsertEntryDialog(wx.Dialog):
             self.preview.SetValue("")
             self.status.SetLabel(self._validation_error)
             self.ok_button.Enable(False)
+            self.copy_button.Enable(False)
             return
         self._rendered = text
         self.preview.SetValue(text)
         self.status.SetLabel("")
         self.ok_button.Enable(True)
+        self.copy_button.Enable(can_copy_preview(self._rendered, self._validation_error))
 
     def result(self) -> tuple[str, bool]:
         self._revalidate()

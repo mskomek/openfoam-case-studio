@@ -1,0 +1,128 @@
+"""Pure, wx-independent view-model helpers for InsertEntryDialog."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+_TYPE_PLACEHOLDERS: dict[str, str] = {
+    "vector": "(0 0 0)",
+    "tensor": "(0 0 0 0 0 0 0 0 0)",
+    "dimensionSet": "[0 0 0 0 0 0 0]",
+    "dimensionedScalar": "name [0 0 0 0 0 0 0] 0.0",
+    "dimensionedVector": "name [0 0 0 0 0 0 0] (0 0 0)",
+    "scalar": "0.0",
+    "label": "1",
+    "int": "1",
+    "integer": "1",
+    "path": "path/to/file",
+    "word": "value",
+}
+
+
+@dataclass(frozen=True)
+class EntryHeaderInfo:
+    """Structured header and context text for an entry in InsertEntryDialog."""
+
+    title: str
+    target: str
+    description: str
+
+    def context_text(self, *, target_label: str = "") -> str:
+        parts: list[str] = []
+        if self.target:
+            parts.append(f"{target_label}: {self.target}" if target_label else self.target)
+        if self.description:
+            parts.append(self.description)
+        return " · ".join(parts)
+
+
+def build_entry_header(entry: dict, *, edition: str, release: str,
+                       target_file: str = "") -> EntryHeaderInfo:
+    """Build title, target file, and description without inventing missing metadata."""
+    key_path = str(entry.get("key_path") or "").strip()
+    title = f"{key_path} ({edition} {release})".strip()
+    raw_target = (target_file or entry.get("target_file") or "").strip()
+    target = "" if raw_target == "*" else raw_target
+    description = str(entry.get("summary") or entry.get("description") or "").strip()
+    return EntryHeaderInfo(title=title, target=target, description=description)
+
+
+def format_spec_hint(spec: dict, *, required_text: str = "required",
+                     optional_text: str = "optional", default_label: str = "default",
+                     units_label: str = "units") -> str:
+    """Format a concise human-readable hint from documented spec fields only."""
+    value_type = str(spec.get("value_type") or "word").strip()
+    parts = [value_type, required_text if spec.get("required") else optional_text]
+    units = spec.get("units")
+    if units is not None and str(units).strip():
+        parts.append(f"{units_label}: {str(units).strip()}")
+    dimensions = spec.get("dimensions")
+    if dimensions is not None and str(dimensions).strip():
+        parts.append(str(dimensions).strip())
+    default_value = spec.get("default_value")
+    if default_value is not None and str(default_value).strip() != "":
+        parts.append(f"{default_label}: {str(default_value).strip()}")
+    return " · ".join(parts)
+
+
+def placeholder_for_type(value_type: str, spec: dict | None = None) -> str:
+    """Return a non-intrusive format hint for TextCtrl.SetHint (never sets a value)."""
+    if spec is not None:
+        default_value = spec.get("default_value")
+        if default_value is not None and str(default_value).strip() != "":
+            return str(default_value).strip()
+    return _TYPE_PLACEHOLDERS.get(str(value_type or "").strip(), "")
+
+
+def default_choice_index(choices: list[str] | tuple[str, ...], spec: dict) -> int | None:
+    """Return the index of spec['default_value'] in choices, or None if undocumented."""
+    if not choices:
+        return None
+    default_value = spec.get("default_value")
+    if default_value is None:
+        return None
+    target = str(default_value)
+    for idx, choice in enumerate(choices):
+        if str(choice) == target:
+            return idx
+    return None
+
+
+def spec_tooltip(spec: dict, *, hint: str = "") -> str:
+    """Combine documented parameter description/summary with its formatted hint."""
+    desc = str(spec.get("description") or spec.get("summary") or "").strip()
+    hint_text = hint.strip()
+    if desc and hint_text:
+        return f"{desc}\n{hint_text}"
+    return desc or hint_text
+
+
+def initial_control_value(spec: dict, *, entry_kind: str):
+    """Compute the initial/reset state for a parameter control from documented spec only."""
+    value_type = spec.get("value_type", "word")
+    choices = spec.get("choices") or []
+    if value_type == "switch" and entry_kind == "keyword":
+        return 0
+    if value_type == "switch":
+        return False
+    if choices:
+        return default_choice_index(choices, spec)
+    default_value = spec.get("default_value")
+    return str(default_value) if default_value is not None else ""
+
+
+def can_copy_preview(rendered: str, validation_error: str) -> bool:
+    """Preview can be copied only when valid and non-empty."""
+    return not validation_error and bool(rendered and rendered.strip())
+
+
+__all__ = [
+    "EntryHeaderInfo",
+    "build_entry_header",
+    "can_copy_preview",
+    "default_choice_index",
+    "format_spec_hint",
+    "initial_control_value",
+    "placeholder_for_type",
+    "spec_tooltip",
+]
