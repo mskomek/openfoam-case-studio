@@ -45,7 +45,7 @@ class WorkflowPane(WorkflowBatchMixin, wx.ScrolledWindow):
         self._mesh_patches: list | None = None
         self.steps = wx.ListBox(self)
         self.steps.SetName(i18n.text("access.workflow_steps"))
-        self.steps.SetMinSize(self.FromDIP(wx.Size(205, 180)))
+        self.steps.SetMinSize(self.FromDIP(wx.Size(160, 180)))
         self.steps.SetMaxSize(self.FromDIP(wx.Size(260, -1)))
         self.path = wx.TextCtrl(self)
         self.form_panel = wx.Panel(self)
