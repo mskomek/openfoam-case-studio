@@ -75,10 +75,10 @@ class WorkflowPane(WorkflowBatchMixin, wx.ScrolledWindow):
         right.Add(self.path_label, 0, wx.LEFT | wx.RIGHT | wx.TOP, self.FromDIP(5))
         right.Add(self.path, 0, wx.EXPAND | wx.ALL, self.FromDIP(5))
         right.Add(self.form_panel, 0, wx.EXPAND | wx.ALL, self.FromDIP(5))
-        form_buttons = wx.BoxSizer(wx.HORIZONTAL)
-        form_buttons.Add(self.starter_button, 0, wx.RIGHT, self.FromDIP(6))
-        form_buttons.Add(self.apply_fields_button, 0)
-        right.Add(form_buttons, 0, wx.ALIGN_RIGHT | wx.ALL, self.FromDIP(5))
+        form_buttons = wx.WrapSizer(wx.HORIZONTAL)
+        form_buttons.Add(self.starter_button, 0, wx.RIGHT | wx.BOTTOM, self.FromDIP(6))
+        form_buttons.Add(self.apply_fields_button, 0, wx.BOTTOM, self.FromDIP(6))
+        right.Add(form_buttons, 0, wx.EXPAND | wx.ALL, self.FromDIP(5))
         right.Add(self.hint, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, self.FromDIP(5))
         for label_key, control in (("workflow.contents", self.content),
                                    ("workflow.preview", self.preview_text)):
