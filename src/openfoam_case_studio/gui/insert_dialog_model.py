@@ -3,6 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import shlex
+
+from openfoam_case_studio.core.render.safety import (
+    ValidationError,
+    reject_unsafe_text,
+    validate_cli_token,
+    validate_value,
+    validate_word,
+)
 
 _TYPE_PLACEHOLDERS: dict[str, str] = {
     "vector": "(0 0 0)",
@@ -116,13 +125,80 @@ def can_copy_preview(rendered: str, validation_error: str) -> bool:
     return not validation_error and bool(rendered and rendered.strip())
 
 
+def is_custom_choice_value(value: str, spec: dict) -> bool:
+    """Return True when spec defines stock choices and value is a non-empty value outside them."""
+    choices = spec.get("choices") or []
+    return bool(choices) and bool(value) and value not in choices
+
+
+def format_custom_dictionary_entry(
+    key_path: str,
+    value: str,
+    *,
+    value_type: str = "word",
+) -> str:
+    """Validate and format a dictionary entry when the user enters a custom value outside choices."""
+    safe_key = validate_word(str(key_path), label="key_path")
+    if ".." in safe_key:
+        raise ValidationError(f"key_path must not contain path traversal ('..'): {key_path!r}")
+    safe_value = validate_value(str(value), value_type, choices=None, label=safe_key)
+    if value_type != "path" and ".." in safe_value:
+        raise ValidationError(f"{safe_key} must not contain path traversal ('..'): {value!r}")
+    width = max(16, len(safe_key) + 2)
+    return f"{safe_key:<{width}}{safe_value};\n"
+
+
+def validate_custom_cli_args(raw_args: str, *, label: str = "custom_args") -> str:
+    """Validate optional space-separated CLI flags/arguments safely."""
+    if not isinstance(raw_args, str):
+        raise ValidationError(f"{label} must be a string")
+    if not raw_args:
+        return ""
+    reject_unsafe_text(raw_args, label)
+    stripped = raw_args.strip()
+    if not stripped:
+        return ""
+    tokens: list[str] = []
+    for token in stripped.split():
+        if ".." in token:
+            raise ValidationError(f"{label} must not contain path traversal ('..'): {token!r}")
+        tokens.append(validate_cli_token(token, label=label))
+    return " ".join(tokens)
+
+
+def format_custom_cli_command(key_path: str, raw_args: str = "") -> str:
+    """Render a solver/utility command with optional validated custom CLI arguments."""
+    safe_cmd = validate_word(str(key_path), label="command")
+    safe_args = validate_custom_cli_args(raw_args)
+    if safe_args:
+        return f"{safe_cmd} {safe_args}\n"
+    return f"{safe_cmd}\n"
+
+
+def format_custom_cli_options(key_path: str, options: dict[str, str | None]) -> str:
+    """Render a CLI command with validated options when a custom choice value is used."""
+    tokens = [validate_word(str(key_path), label="command")]
+    for flag, value in options.items():
+        tokens.append(validate_cli_token(flag, label="option"))
+        if value is not None:
+            if ".." in value:
+                raise ValidationError(f"{flag} must not contain path traversal ('..'): {value!r}")
+            tokens.append(validate_cli_token(value, label=flag))
+    return " ".join(shlex.quote(token) for token in tokens) + "\n"
+
+
 __all__ = [
     "EntryHeaderInfo",
     "build_entry_header",
     "can_copy_preview",
     "default_choice_index",
+    "format_custom_cli_command",
+    "format_custom_cli_options",
+    "format_custom_dictionary_entry",
     "format_spec_hint",
     "initial_control_value",
+    "is_custom_choice_value",
     "placeholder_for_type",
     "spec_tooltip",
+    "validate_custom_cli_args",
 ]

@@ -12,8 +12,12 @@ from .insert_dialog_model import (
     build_entry_header,
     can_copy_preview,
     default_choice_index,
+    format_custom_cli_command,
+    format_custom_cli_options,
+    format_custom_dictionary_entry,
     format_spec_hint,
     initial_control_value,
+    is_custom_choice_value,
     placeholder_for_type,
     spec_tooltip,
 )
@@ -34,9 +38,11 @@ class InsertEntryDialog(wx.Dialog):
         self.edition, self.release, self.target_file = edition, release, target_file
         self._specs: list[tuple[str, dict]] = []
         self._controls: dict[str, tuple] = {}
+        self.custom_args: wx.TextCtrl | None = None
         self._rendered = ""
         self._draft = False
         self._validation_error = ""
+        self._custom_value_used = False
 
         header_info = build_entry_header(entry, edition=edition, release=release,
                                          target_file=target_file)
@@ -110,12 +116,27 @@ class InsertEntryDialog(wx.Dialog):
                 self._specs.append((param["name"], param))
                 self._add_row(param["name"], param)
         if not self._specs:
-            self.parameter_label.Hide()
-            self.parameters_panel.Hide()
-            self.reset_button.Enable(False)
+            if self._evidenced() and self.entry["kind"] in {"solver", "utility"}:
+                self._add_custom_args_row()
+                self.parameters_panel.FitInside()
+                self.parameters_panel.SetMinSize(self.FromDIP(wx.Size(-1, 64)))
+            else:
+                self.parameter_label.Hide()
+                self.parameters_panel.Hide()
+                self.reset_button.Enable(False)
         else:
             self.parameters_panel.FitInside()
             self.parameters_panel.SetMinSize(self.FromDIP(wx.Size(-1, 120)))
+
+    def _add_custom_args_row(self):
+        label = wx.StaticText(self.parameters_panel, label=i18n.text("label.custom_args"))
+        control = wx.TextCtrl(self.parameters_panel)
+        control.SetName("custom_args")
+        control.SetHint(i18n.text("hint.custom_args"))
+        control.Bind(wx.EVT_TEXT, lambda _event: self._revalidate())
+        self.parameters_sizer.Add(label, 0, wx.ALIGN_TOP | wx.TOP, self.FromDIP(3))
+        self.parameters_sizer.Add(control, 1, wx.EXPAND)
+        self.custom_args = control
 
     def _add_row(self, name: str, spec: dict):
         label = wx.StaticText(self.parameters_panel, label=name)
@@ -139,11 +160,12 @@ class InsertEntryDialog(wx.Dialog):
             control = wx.CheckBox(self.parameters_panel)
             control.Bind(wx.EVT_CHECKBOX, lambda _event, key=name: self._revalidate())
         elif choices:
-            control = wx.Choice(self.parameters_panel, choices=choices)
+            control = wx.ComboBox(self.parameters_panel, choices=choices, style=wx.CB_DROPDOWN)
             default_idx = default_choice_index(choices, spec)
             if default_idx is not None:
                 control.SetSelection(default_idx)
-            control.Bind(wx.EVT_CHOICE, lambda _event, key=name: self._revalidate())
+            control.Bind(wx.EVT_COMBOBOX, lambda _event, key=name: self._revalidate())
+            control.Bind(wx.EVT_TEXT, lambda _event, key=name: self._revalidate())
         else:
             control = wx.TextCtrl(self.parameters_panel)
             placeholder = placeholder_for_type(value_type, spec)
@@ -182,10 +204,17 @@ class InsertEntryDialog(wx.Dialog):
                 control.SetSelection(int(initial))
             elif value_type == "switch":
                 control.SetValue(bool(initial))
+            elif isinstance(control, wx.ComboBox):
+                if initial is None:
+                    control.SetValue("")
+                else:
+                    control.SetSelection(int(initial))
             elif isinstance(control, wx.Choice):
                 control.SetSelection(wx.NOT_FOUND if initial is None else int(initial))
             else:
                 control.SetValue(str(initial))
+        if self.custom_args is not None:
+            self.custom_args.SetValue("")
         self.draft_checkbox.SetValue(False)
         self._revalidate()
 
@@ -214,6 +243,10 @@ class InsertEntryDialog(wx.Dialog):
             elif value_type == "switch":
                 if control.GetValue():
                     values[name] = "true"
+            elif isinstance(control, wx.ComboBox):
+                text = control.GetValue().strip()
+                if text:
+                    values[name] = text
             elif isinstance(control, wx.Choice):
                 selection = control.GetSelection()
                 if selection >= 0:
@@ -229,21 +262,45 @@ class InsertEntryDialog(wx.Dialog):
                 f"({self.edition} {self.release}) - no exact-version evidence\n")
 
     def _render(self) -> str:
+        self._custom_value_used = False
+        if self.custom_args is not None:
+            return format_custom_cli_command(self.entry["key_path"], self.custom_args.GetValue())
         values = self._values()
+        spec_map = dict(self._specs)
+        validated: dict[str, str] = {}
         for name, value in values.items():
-            spec = dict(self._specs)[name]
-            validate_value(value, spec.get("value_type", "word"),
-                           choices=spec.get("choices") or None, label=name)
+            spec = spec_map[name]
+            value_type = spec.get("value_type", "word")
+            if is_custom_choice_value(value, spec):
+                validated[name] = validate_value(value, value_type, choices=None, label=name)
+                if value_type != "path" and ".." in validated[name]:
+                    raise ValidationError(
+                        f"{name} must not contain path traversal ('..'): {value!r}"
+                    )
+                self._custom_value_used = True
+            else:
+                validated[name] = validate_value(value, value_type,
+                                                 choices=spec.get("choices") or None, label=name)
         if self.entry["kind"] in {"solver", "utility"} and self.entry.get("command_line"):
             options: dict[str, str | None] = {}
             for flag, spec in self._specs:
-                if flag not in values:
+                if flag not in validated:
                     continue
-                options[flag] = values[flag] if spec.get("takes_value") else None
+                options[flag] = validated[flag] if spec.get("takes_value") else None
+            if self._custom_value_used:
+                return format_custom_cli_options(self.entry["key_path"], options)
             return render_cli_command(self.edition, self.release, self.entry["key_path"],
                                       self.registry, options=options).text + "\n"
+        if self._custom_value_used:
+            return "".join(
+                format_custom_dictionary_entry(
+                    name, validated[name], value_type=spec_map[name].get("value_type", "word")
+                )
+                for name, _spec in self._specs
+                if name in validated
+            )
         return render_dictionary(self.edition, self.release, self.target_file,
-                                 values, self.registry, include_header=False,
+                                 validated, self.registry, include_header=False,
                                  include_defaults=False).text
 
     def _evidenced(self) -> bool:
@@ -253,6 +310,7 @@ class InsertEntryDialog(wx.Dialog):
     def _revalidate(self):
         draft = self.draft_checkbox.GetValue() or not self._evidenced()
         self._draft, self._rendered, self._validation_error = False, "", ""
+        self._custom_value_used = False
         if draft:
             self._draft = True
             self._rendered = self._draft_text()
@@ -272,7 +330,9 @@ class InsertEntryDialog(wx.Dialog):
             return
         self._rendered = text
         self.preview.SetValue(text)
-        self.status.SetLabel("")
+        self.status.SetLabel(
+            i18n.text("status.custom_value_hint") if self._custom_value_used else ""
+        )
         self.ok_button.Enable(True)
         self.copy_button.Enable(can_copy_preview(self._rendered, self._validation_error))
 
