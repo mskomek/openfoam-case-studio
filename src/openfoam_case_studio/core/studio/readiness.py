@@ -203,9 +203,9 @@ def _numerics_step(root: Path, spec: dict) -> StepReadiness:
         if algo not in entries:
             reasons.append(f"fvSolution is missing the '{algo}' algorithm block.")
         solvers_body = _value(entries, "solvers")
-        for field in spec["fields"]:
-            if field != "p_rgh" and not re.search(rf"\b{re.escape(field)}\b|\(\S*\|{re.escape(field)}", solvers_body):
-                reasons.append(f"fvSolution has no solver entry covering '{field}'.")
+        for field_name in spec["fields"]:
+            if field_name != "p_rgh" and not re.search(rf"\b{re.escape(field_name)}\b|\(\S*\|{re.escape(field_name)}", solvers_body):
+                reasons.append(f"fvSolution has no solver entry covering '{field_name}'.")
     return StepReadiness("ready" if not reasons else "warning", reasons)
 
 
