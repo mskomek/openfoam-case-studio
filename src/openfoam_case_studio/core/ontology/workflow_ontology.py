@@ -146,6 +146,10 @@ def classify_entry(entry: dict[str, Any]) -> dict[str, str]:
             stages = ["physics"]
     elif not stages and kind == "boundaryCondition":
         stages = ["fields"]
+    elif not stages and kind == "solver":
+        stages = ["solve"]
+    elif not stages and kind == "dictionary" and (name == "FoamFile" or target == "*"):
+        stages = ["physics"]
     return {
         "stage_id": stages[0] if stages else "Unclassified",
         "branch": tree_branch(entry),

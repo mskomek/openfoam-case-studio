@@ -78,6 +78,7 @@ def build_toolbar(frame):
     frame.release_choice.SetName(i18n.text("access.release_choice"))
     frame.release_choice.SetSelection(0)
     frame.release_choice.SetToolTip(i18n.text("tooltip.release_family"))
+    frame.release_choice.Bind(wx.EVT_COMBOBOX, lambda _event: frame.on_release_changed())
     toolbar.AddControl(frame.release_choice)
     toolbar.Realize()
 

@@ -188,7 +188,8 @@
       "tr": "Geometri ve hazırlık",
       "requires": [],
       "commands": [
-        "surfaceFeatureExtract"
+        "surfaceFeatureExtract",
+        "surfaceTransformPoints"
       ],
       "files": [
         "constant/triSurface",
@@ -211,7 +212,13 @@
         "blockMesh",
         "snappyHexMesh",
         "topoSet",
-        "checkMesh"
+        "checkMesh",
+        "createPatch",
+        "extrudeMesh",
+        "mergeMeshes",
+        "renumberMesh",
+        "splitMeshRegions",
+        "transformPoints"
       ],
       "files": [
         "system/blockMeshDict",
@@ -236,7 +243,9 @@
         "geometry",
         "mesh"
       ],
-      "commands": [],
+      "commands": [
+        "setFields"
+      ],
       "files": [
         "0/U",
         "0/p",
@@ -259,7 +268,9 @@
         "mesh",
         "fields"
       ],
-      "commands": [],
+      "commands": [
+        "createViewFactors"
+      ],
       "files": [
         "system/controlDict",
         "system/fvSchemes",
@@ -294,7 +305,8 @@
         "physics"
       ],
       "commands": [
-        "decomposePar"
+        "decomposePar",
+        "redistributePar"
       ],
       "files": [
         "system/decomposeParDict"
@@ -321,7 +333,16 @@
         "icoFoam",
         "pimpleFoam",
         "interFoam",
-        "foamRun"
+        "foamRun",
+        "chtMultiRegionSimpleFoam",
+        "rhoSimpleFoam",
+        "rhoPimpleFoam",
+        "buoyantSimpleFoam",
+        "buoyantPimpleFoam",
+        "chtMultiRegionFoam",
+        "potentialFoam",
+        "laplacianFoam",
+        "scalarTransportFoam"
       ],
       "files": [
         "system/controlDict"

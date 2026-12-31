@@ -3,12 +3,12 @@
 ## G8 diagnostic i18n & plugin export check (2026-12-25)
 - Status: PARTIAL — implemented G8 Turkish localization for generated linter finding messages and suggested fixes (`src/openfoam_case_studio/gui/diagnostic_i18n.py`, wired into `gui/diagnostics.py` and `gui/details.py`, 69 matched `diag_msg.*` / `diag_fix.*` keys added to both `locales/en.json` and `locales/tr.json`, plus core + native wx tests in `tests/test_diagnostic_i18n.py`). Core linter output stays English and wx-independent for CLI/JSON/SARIF.
 - Local static checks: `ruff check .` PASS (`All checks passed!`); `git diff --check` PASS; Python <=450-line limit PASS (150 files across `src/` and `tests/`, max 439 lines).
-- Plugin API v1 dry-run export: `python -m openfoam_case_studio.plugin_export --out d:\Projeler\hpc-client-gui-plugins\.tmp\openfoam-export` PASS. Verified both `openfoam-linter` (`org.hpcclient.openfoamlint` 0.3.0, `plugin_api: 1`) and `openfoam-case-studio` (`org.hpcclient.openfoamcasestudio` 0.4.0, `plugin_api: 1`) are strictly declarative (0 Python files, `ruff check` clean, SHA-256 checksums present).
-- VM tests: NOT_RUN — submitted full pytest job (`202425-36520.req`) to `D:\Projeler\studio-loop-worktrees\_loop\openfoam\vmq\`; no pickup after 45s. `Windows11` Hyper-V VM is `Running` (uptime 00:17:27), but host watcher `D:\Projeler\studio-loop-worktrees\_loop\watch.ps1` is not running. Stale `.req` removed; no local pytest fallback was run. Commit deferred until VM full suite passes.
+- Plugin API v1 dry-run export: `python -m openfoam_case_studio.plugin_export --out <export-dir>` PASS. Verified both `openfoam-linter` (`org.hpcclient.openfoamlint` 0.3.0, `plugin_api: 1`) and `openfoam-case-studio` (`org.hpcclient.openfoamcasestudio` 0.4.0, `plugin_api: 1`) are strictly declarative (0 Python files, `ruff check` clean, SHA-256 checksums present).
+- VM tests: NOT_RUN — submitted full pytest job (`202425-36520.req`) to `<local-tmp>/openfoam/vmq/`; no pickup after 45s. `Windows11` Hyper-V VM is `Running` (uptime 00:17:27), but host watcher `<local-tmp>/watch.ps1` is not running. Stale `.req` removed; no local pytest fallback was run. Commit deferred until VM full suite passes.
 
 ## Checksum fix pass (2026-12-24)
 - Status: PASS for the reported registry checksum failure — the corrected ESI v2312 `pressureInletOutletVelocity` provenance URL and access date are synchronized in `entries.json` and `manifest.json`, and the manifest SHA-256 now matches the catalog bytes.
-- Evidence: `bash D:/Projeler/studio-loop-worktrees/_loop/vmtest.sh tests/test_render_engine.py tests/test_registry_v2.py tests/test_w08_esi_versions.py tests/test_w10_w12_catalog.py` passed 37 tests in the Windows11 VM. This focused result does not establish the full gate.
+- Evidence: `bash <local-tmp>/vmtest.sh tests/test_render_engine.py tests/test_registry_v2.py tests/test_w08_esi_versions.py tests/test_w10_w12_catalog.py` passed 37 tests in the Windows11 VM. This focused result does not establish the full gate.
 - Source opened this pass: https://doc.openfoam.com/2312/tools/processing/boundary-conditions/rtm/derived/inletOutlet/pressureInletOutletVelocity/ — official ESI v2312 documentation for the corrected record.
 - Open: full gate remains for the loop; W10–W16 wave completion remains partial/unverified as indicated below.
 
@@ -32,7 +32,7 @@
 ## GUI gate repair pass (2026-12-24)
 - Status: PARTIAL — fixed lazy evaluation of the diagnostics severity fallback so known severities do not require an active wx system colour lookup. Starter case generation now reruns synchronous lint so workflow step statuses use diagnostics for the newly written files. The smoke-test fixture explicitly registers its wx app before the FileConfig round trip.
 - Local verification: Ruff passed for the three changed Python files; `git diff --check` passed. Python files remain below the 450-line limit (`details.py` 152, `workflow_pane.py` 393).
-- VM tests: NOT_RUN — `bash D:/Projeler/studio-loop-worktrees/_loop/vmtest.sh tests/test_gui_documents_and_trees.py tests/test_gui_smoke.py tests/test_ho2_ho3_readiness_starter.py` failed before pytest started: Git Bash `CreateFileMapping ... Win32 error 5`. No GUI test result is claimed.
+- VM tests: NOT_RUN — `bash <local-tmp>/vmtest.sh tests/test_gui_documents_and_trees.py tests/test_gui_smoke.py tests/test_ho2_ho3_readiness_starter.py` failed before pytest started: Git Bash `CreateFileMapping ... Win32 error 5`. No GUI test result is claimed.
 - Sources: none; no catalog facts or provenance records changed.
 - Open: all four gate failures still require confirmation through the Windows11 VM runner.
 

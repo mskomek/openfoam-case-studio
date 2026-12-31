@@ -6,9 +6,14 @@ legacy entries; no command, keyword or default is invented here.
 
 from __future__ import annotations
 
+import re
 from typing import Any, Iterable
+from urllib.parse import urlsplit
 
-from .workflow_ontology import classify_entry, stage_ids
+from .workflow_ontology import classify_entry, stage_ids, stage_label
+
+_CAMEL_BOUNDARY_RE = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+_SEPARATOR_RE = re.compile(r"[_/\-.:?\s]+")
 
 
 def build_records(registry: Any, legacy_commands: list[dict] | None = None) -> list[dict]:
@@ -75,25 +80,107 @@ def _stage_order(stage_id: str) -> int:
     return order.index(stage_id) + 1 if stage_id in order else 99
 
 
+def _normalize_search_text(text: str) -> str:
+    """Split camelCase boundaries and replace common separators with spaces."""
+    if not text:
+        return ""
+    spaced = _CAMEL_BOUNDARY_RE.sub(" ", text)
+    return _SEPARATOR_RE.sub(" ", spaced).strip().casefold()
+
+
+def _tokenize_query(query: str) -> tuple[str, ...]:
+    """Normalize a user query into separator- and camelCase-aware lowercase tokens."""
+    normalized = _normalize_search_text(query)
+    return tuple(token for token in normalized.split() if token)
+
+
+def _extract_parameter_terms(params: Any) -> list[str]:
+    """Collect parameter names and descriptions from list/dict record representations."""
+    terms: list[str] = []
+    if isinstance(params, list):
+        for entry in params:
+            if isinstance(entry, dict):
+                for key in ("name", "description", "summary", "label"):
+                    val = entry.get(key)
+                    if val:
+                        terms.append(str(val))
+            elif entry:
+                terms.append(str(entry))
+    elif isinstance(params, dict):
+        for key, value in params.items():
+            if key:
+                terms.append(str(key))
+            if isinstance(value, dict):
+                for subkey in ("name", "description", "summary", "label"):
+                    val = value.get(subkey)
+                    if val:
+                        terms.append(str(val))
+            elif value:
+                terms.append(str(value))
+    return terms
+
+
+def _record_search_text(item: dict, stage_labels: dict[str, str]) -> str:
+    """Build combined raw + normalized searchable text for one catalog record."""
+    parts: list[str] = []
+    for key in (
+        "name",
+        "command",
+        "entry_id",
+        "category",
+        "stage_id",
+        "stage_label",
+        "target_file",
+        "description",
+        "edition",
+        "release",
+    ):
+        val = item.get(key)
+        if val:
+            parts.append(str(val))
+    stage_id = str(item.get("stage_id", "") or "")
+    if stage_id and stage_id in stage_labels:
+        parts.append(stage_labels[stage_id])
+    source_url = str(item.get("source_url") or "")
+    if source_url:
+        url_path = urlsplit(source_url).path
+        if url_path and url_path != "/":
+            parts.append(url_path)
+    parts.extend(_extract_parameter_terms(item.get("parameters")))
+    raw = " ".join(parts)
+    normalized = _normalize_search_text(raw)
+    return f"{raw.casefold()} {normalized}".strip()
+
+
 def build_search_index(records: Iterable[dict]) -> tuple[tuple[dict, str], ...]:
     """Cache the searchable projection so keystrokes do not rebuild record text."""
-    fields = ("name", "category", "target_file", "edition", "release", "description")
-    return tuple((item, " ".join(str(item.get(key, "")) for key in fields).casefold())
-                 for item in records)
+    stage_labels = {
+        sid: f"{stage_label(sid, 'en')} {stage_label(sid, 'tr')}"
+        for sid in stage_ids()
+    }
+    return tuple((item, _record_search_text(item, stage_labels)) for item in records)
 
 
 def filter_index(index: Iterable[tuple[dict, str]], *, view: str = "workflow",
                  edition: str = "", release: str = "", category: str = "",
                  query: str = "") -> list[dict]:
     """Apply filters to an indexed catalog projection."""
-    needle = query.casefold().strip()
+    raw_query = query.strip()
+    needle = raw_query.casefold()
+    tokens = _tokenize_query(raw_query) if raw_query else ()
+    rel_edition, rel_token = ("", release)
+    if ":" in release:
+        rel_edition, rel_token = release.split(":", 1)
     result = []
     for item, search_text in index:
         if needle and needle not in search_text:
-            continue
+            if not tokens or not all(token in search_text for token in tokens):
+                continue
         if edition and item.get("edition", "") and item["edition"] != edition:
             continue
-        if release and item.get("release", "") and item["release"] != release:
+        if rel_edition and item.get("edition", "") and item["edition"] != rel_edition:
+            continue
+        if rel_token and item.get("release", "") and item["release"] != rel_token:
             continue
         if category and item.get("category", "") and item["category"] != category:
             continue

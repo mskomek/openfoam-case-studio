@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openfoam-case-studio"
-version = "0.5.0"
+version = "0.6.0"
 description = "An unofficial offline OpenFOAM case editor and linter"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -15,6 +15,12 @@ dependencies = []
 [project.optional-dependencies]
 gui = ["wxPython>=4.3.1"]
 dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[project.urls]
+Homepage = "https://github.com/mskomek/openfoam-case-studio"
+Repository = "https://github.com/mskomek/openfoam-case-studio"
+Documentation = "https://github.com/mskomek/openfoam-case-studio/wiki"
+Issues = "https://github.com/mskomek/openfoam-case-studio/issues"
 
 [project.scripts]
 openfoam-case-studio-lint = "openfoam_case_studio.cli:main"

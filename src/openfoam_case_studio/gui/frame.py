@@ -73,6 +73,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self._restore_layout()
         build_menus(self)
         build_toolbar(self)
+        self.sync_catalog_release()
         self.set_language(self._language)
         self.Bind(wx.EVT_CLOSE, self._on_close)
         if initial_path:
@@ -195,6 +196,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self._root = Path(folder).resolve()
         self.case_tree.scan(self._root)
         self.workflow_pane.set_case(self._root)
+        self.sync_catalog_release()
         self._remember(self._root)
         self.SetStatusText(f"{self._root.name} · {i18n.text('status.case')}", 1)
 
@@ -230,6 +232,7 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
             self._root = file_path.parent
             self.case_tree.scan(self._root)
             self.workflow_pane.set_case(self._root)
+            self.sync_catalog_release()
         self._remember(file_path)
         self._update_context(editor)
         if info.read_only:
@@ -407,6 +410,19 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self.workflow_pane.set_case(self._root)
         self.toggle_pane("details", False)
         self.toggle_pane("workflow", True)
+
+    def sync_catalog_release(self, *, force: bool = False) -> bool:
+        """Keep the Command Catalog filters aligned with the active toolbar release."""
+        if not hasattr(self, "catalog_pane") or not hasattr(self, "release_choice"):
+            return False
+        return self.catalog_pane.sync_release(
+            self.active_edition(), self.active_release(), force=force)
+
+    def on_release_changed(self):
+        """Propagate toolbar OpenFOAM release changes to status, workflow, and catalog."""
+        self._update_context(self._active_editor())
+        self.workflow_pane.refresh_status()
+        self.sync_catalog_release()
 
     def _save_catalog_state(self, state):
         write_catalog_preferences(self._config, state)

@@ -1,3 +1,7 @@
+// ============================================================================
+// OpenFOAM Foundation (v12) — Simulation Run Control Dictionary
+// Transient laminar lid-driven cavity flow using the modular foamRun solver.
+// ============================================================================
 FoamFile
 {
     format      ascii;
@@ -5,32 +9,52 @@ FoamFile
     object      controlDict;
 }
 
+// Modular solver module for OpenFOAM Foundation v11+ (run with "foamRun").
+// Note: OpenFOAM ESI releases use "application icoFoam;" or "simpleFoam;" instead.
 solver          incompressibleFluid;
 
+// Where to begin the run: "startTime" starts from startTime below;
+// change to "latestTime" to restart from the latest saved time directory.
 startFrom       startTime;
 
+// Initial simulation time in seconds (0 for a fresh run).
 startTime       0;
 
+// Stopping criterion: stop when simulation time reaches endTime below.
 stopAt          endTime;
 
+// Final simulation time in seconds (increase to observe longer transient evolution).
 endTime         0.5;
 
+// Physical time step in seconds. Keep small enough that the Courant number
+// stays <= 1 for stability on your mesh resolution.
 deltaT          0.005;
 
+// Output write schedule: "timeStep" writes every N steps; use "runTime" to
+// write at fixed physical time intervals in seconds.
 writeControl    timeStep;
 
+// Write field results every 20 time steps (every 0.1 s at deltaT = 0.005 s).
 writeInterval   20;
 
+// Maximum number of time directories kept on disk (0 = keep all saved times).
 purgeWrite      0;
 
+// Output format: "ascii" is human-readable; switch to "binary" for large cases.
 writeFormat     ascii;
 
+// Number of significant digits written in ASCII output files.
 writePrecision  6;
 
+// Set to "on" to gzip-compress saved field files.
 writeCompression off;
 
+// Naming format for time directories ("general", "fixed", or "scientific").
 timeFormat      general;
 
+// Significant digits used in time directory names.
 timePrecision   6;
 
+// Re-read dictionaries at run time so endTime or writeInterval can be adjusted
+// without stopping the solver.
 runTimeModifiable true;

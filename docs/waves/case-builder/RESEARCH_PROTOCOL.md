@@ -5,7 +5,7 @@ Luna araştırma sorusunu ve resmî public kaynak listesini hazırlar, `opencode
 
 ## Yerel kurulum doğrulaması
 - `opencode --version` ve `opencode models` ile kurulu sürümü ve tam `opencode-go/hy4-flash` model kimliğini doğrula. Başka modele sessiz geçiş yok; erişilemiyorsa `BLOCKED`.
-- Ayrı, repo dışı temiz research sandbox (`D:\Projeler\.tmp\openfoam-case-studio\case-builder\...`) kullan; repo path'i, shell, edit, write, patch, external dirs ve gereksiz MCP erişimlerini engelle. Yalnız web search/fetch izni ver.
+- Ayrı, repo dışı temiz research sandbox (`<local-tmp>/openfoam-case-studio/case-builder/...`) kullan; repo path'i, shell, edit, write, patch, external dirs ve gereksiz MCP erişimlerini engelle. Yalnız web search/fetch izni ver.
 
 ## Dağıtım (Edition) ayrımı — KRİTİK KURAL
 OpenFOAM iki ayrı ana dağıtım ailesine sahiptir ve **birbirinin yerine kullanılamaz**:

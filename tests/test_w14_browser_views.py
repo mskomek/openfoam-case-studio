@@ -121,3 +121,72 @@ def test_w14_native_browser_views_filters_and_preference_persistence(wx_app, tmp
     assert read_catalog_preferences(restored) == pane.filters.state()
     pane.Destroy()
     frame.Destroy()
+
+
+def test_catalog_release_filter_matches_edition_qualified_release():
+    records = build_records(load_registry())
+    esi_v2312 = filter_records(records, release="esi:v2312")
+    assert len(esi_v2312) > 0
+    assert all(item["edition"] == "esi" and item["release"] == "v2312" for item in esi_v2312)
+    f12 = filter_records(records, release="foundation:12")
+    assert len(f12) > 0
+    assert all(item["edition"] == "foundation" and item["release"] == "12" for item in f12)
+
+
+def test_catalog_filter_bar_fits_within_350px_pane(wx_app):
+    import wx
+
+    frame = wx.Frame(None, size=wx.Size(350, 480))
+    pane = CatalogPane(frame, lambda _name: None)
+    pane.set_records(build_records(load_registry()))
+    frame.SetClientSize(wx.Size(350, 480))
+    pane.SetSize(frame.GetClientSize())
+    pane.Layout()
+    pane.filters.Layout()
+    bar_width = pane.filters.GetClientSize().width
+    assert bar_width > 0
+    for key in ("view", "edition", "release", "category"):
+        label = pane.filters.labels[key]
+        choice = pane.filters.choices[key]
+        assert label.GetSize().width >= label.GetBestSize().width
+        assert label.GetPosition().x + label.GetSize().width <= bar_width
+        assert choice.GetPosition().x + choice.GetSize().width <= bar_width
+    pane.Destroy()
+    frame.Destroy()
+
+
+def test_catalog_auto_syncs_to_toolbar_release_unless_user_overrides(wx_app, tmp_path, monkeypatch):
+    import wx
+    import openfoam_case_studio.gui.frame as frame_module
+
+    cfg_path = str(tmp_path / "autosync.ini")
+    monkeypatch.setattr(
+        frame_module.wx,
+        "Config",
+        lambda *_a, **_k: wx.FileConfig("AutoSyncTest", "Test", cfg_path, "",
+                                        wx.CONFIG_USE_LOCAL_FILE),
+    )
+    frame = frame_module.OpenFoamFrame()
+    try:
+        assert frame.catalog_pane.filters.state()["edition"] == "esi"
+        assert frame.catalog_pane.filters.state()["release"] == "esi:v2312"
+
+        frame.release_choice.SetStringSelection("Foundation 12")
+        frame.on_release_changed()
+        assert frame.catalog_pane.filters.state()["edition"] == "foundation"
+        assert frame.catalog_pane.filters.state()["release"] == "foundation:12"
+
+        # Explicit user filter choice is preserved on subsequent toolbar changes.
+        explicit = frame.catalog_pane.filters.state()
+        explicit["edition"] = "esi"
+        explicit["release"] = "esi:v2406"
+        frame.catalog_pane.filters.set_state(explicit)
+        frame.catalog_pane._on_filters_changed(frame.catalog_pane.filters.state())
+
+        frame.release_choice.SetStringSelection("ESI v2312")
+        frame.on_release_changed()
+        assert frame.catalog_pane.filters.state()["edition"] == "esi"
+        assert frame.catalog_pane.filters.state()["release"] == "esi:v2406"
+    finally:
+        frame.Destroy()
+        wx_app.ProcessPendingEvents()

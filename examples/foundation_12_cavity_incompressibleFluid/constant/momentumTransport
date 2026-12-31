@@ -1,3 +1,8 @@
+// ============================================================================
+// OpenFOAM Foundation (v12) — Momentum Transport / Turbulence Dictionary
+// File: constant/momentumTransport
+// Note: OpenFOAM ESI releases use constant/turbulenceProperties instead.
+// ============================================================================
 FoamFile
 {
     format      ascii;
@@ -5,4 +10,8 @@ FoamFile
     object      momentumTransport;
 }
 
+// Flow modeling regime:
+//   - "laminar" : direct laminar viscosity (suitable for low-Re cavity flow)
+//   - "RAS"     : Reynolds-Averaged Simulation (add a RAS { model ...; } block)
+//   - "LES"     : Large Eddy Simulation (add an LES { model ...; } block)
 simulationType  laminar;

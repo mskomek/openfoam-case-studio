@@ -1,3 +1,7 @@
+// ============================================================================
+// OpenFOAM ESI (v2312) — Simulation Run Control Dictionary (system/controlDict)
+// Steady-state incompressible turbulent pipe flow using simpleFoam.
+// ============================================================================
 FoamFile
 {
     version     2.0;
@@ -6,32 +10,57 @@ FoamFile
     object      controlDict;
 }
 
+// Solver executable name (ESI syntax uses "application").
+// Note: OpenFOAM Foundation v11+ uses "solver incompressibleFluid;" instead.
+// Swap to "pimpleFoam" for transient incompressible flow.
 application     simpleFoam;
 
+// Where to begin the run: "startTime" uses startTime below, "latestTime"
+// resumes from the most recent saved time directory.
 startFrom       startTime;
 
+// Initial time or iteration index (0 for a fresh steady-state run).
 startTime       0;
 
+// Stopping criterion: "endTime" stops at endTime below; "writeNow" stops
+// immediately after writing the next step.
 stopAt          endTime;
 
+// Final iteration count for steady simpleFoam (increase if residuals have not
+// yet converged, or set to physical seconds for transient solvers).
 endTime         500;
 
+// Pseudo-time step per iteration (keep at 1 for steady-state simpleFoam;
+// reduce to a physical time step in seconds for transient solvers).
 deltaT          1;
 
+// Output write schedule: "timeStep" writes every N iterations/steps;
+// use "runTime" or "adjustableRunTime" for fixed physical time intervals.
 writeControl    timeStep;
 
+// Write field results every 100 iterations (5 saved directories over 500 steps).
 writeInterval   100;
 
+// Maximum number of time directories to keep on disk (0 = keep all saved times;
+// set to e.g. 2 to retain only the latest 2 snapshots and save disk space).
 purgeWrite      0;
 
+// Output file format: "ascii" is human-readable; switch to "binary" for faster
+// I/O and smaller files on large meshes.
 writeFormat     ascii;
 
+// Number of significant digits written in ASCII output files.
 writePrecision  6;
 
+// Enable "on" (gzip) to reduce disk usage for large cases.
 writeCompression off;
 
+// Formatting style for time directory names ("general", "fixed", or "scientific").
 timeFormat      general;
 
+// Significant digits used in time directory names.
 timePrecision   6;
 
+// Allow OpenFOAM to re-read dictionaries (such as controlDict or fvSolution)
+// while the solver is running so you can adjust endTime or writeInterval live.
 runTimeModifiable true;

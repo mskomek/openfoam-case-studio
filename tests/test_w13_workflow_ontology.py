@@ -89,3 +89,28 @@ def test_w13_classify_entry_maps_registry_records_to_stage_and_branch():
     assert classify_entry({"kind": "functionObject", "key_path": "probes",
                            "target_file": "system/functions"})["stage_id"] == "post"
     assert classify_entry({"key_path": "mystery"})["stage_id"] == "Unclassified"
+
+
+def test_registry_has_zero_unclassified_records():
+    from openfoam_case_studio.core.ontology import build_records
+    from openfoam_case_studio.core.registry import load_registry
+
+    records = build_records(load_registry())
+    assert records
+    assert sum(1 for item in records if item.get("unclassified")) == 0
+    valid_stages = set(stage_ids())
+    for item in records:
+        assert item["stage_id"] in valid_stages
+        assert 1 <= item["stage_order"] <= len(valid_stages)
+    by_name = {item["name"]: item["stage_id"] for item in records}
+    assert by_name["surfaceTransformPoints"] == "geometry"
+    assert by_name["createPatch"] == "mesh"
+    assert by_name["renumberMesh"] == "mesh"
+    assert by_name["transformPoints"] == "mesh"
+    assert by_name["setFields"] == "fields"
+    assert by_name["createViewFactors"] == "physics"
+    assert by_name["FoamFile"] == "physics"
+    assert by_name["redistributePar"] == "parallel"
+    assert by_name["rhoSimpleFoam"] == "solve"
+    assert by_name["potentialFoam"] == "solve"
+    assert by_name["chtMultiRegionFoam"] == "solve"

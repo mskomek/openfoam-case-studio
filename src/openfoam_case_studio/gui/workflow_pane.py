@@ -45,8 +45,9 @@ class WorkflowPane(WorkflowBatchMixin, wx.ScrolledWindow):
         self._mesh_patches: list | None = None
         self.steps = wx.ListBox(self)
         self.steps.SetName(i18n.text("access.workflow_steps"))
-        self.steps.SetMinSize(self.FromDIP(wx.Size(160, 180)))
-        self.steps.SetMaxSize(self.FromDIP(wx.Size(260, -1)))
+        self._steps_ideal_width = self.FromDIP(210)
+        self.steps.SetMinSize(self.FromDIP(wx.Size(180, 180)))
+        self.steps.SetMaxSize(self.FromDIP(wx.Size(270, -1)))
         self.path = wx.TextCtrl(self)
         self.form_panel = wx.Panel(self)
         self.form_sizer = wx.FlexGridSizer(0, 2, self.FromDIP(4), self.FromDIP(8))
@@ -156,6 +157,12 @@ class WorkflowPane(WorkflowBatchMixin, wx.ScrolledWindow):
             return
         for _pass in range(2):  # the scrollbar may appear and take some of the width
             width, height = self.GetClientSize()
+            if width > 0:
+                target_steps = min(
+                    self._steps_ideal_width,
+                    max(self.FromDIP(160), width - self.FromDIP(240)),
+                )
+                self.steps.SetMinSize(wx.Size(target_steps, self.FromDIP(180)))
             self.SetVirtualSize(width, max(height, sizer.GetMinSize().height))
             sizer.SetDimension(self.CalcScrolledPosition(0, 0), self.GetVirtualSize())
 
@@ -197,8 +204,14 @@ class WorkflowPane(WorkflowBatchMixin, wx.ScrolledWindow):
         for key, relative in STEPS:
             state = self._step_state(relative)
             status = f"{icons[state]} {i18n.text('workflow.status.' + state)}"
-            labels.append(f"{i18n.text(key)}  ·  {status}")
+            labels.append(f"{i18n.text(key)} · {status}")
         self.steps.Set(labels)
+        widest = max((self.steps.GetTextExtent(label)[0] for label in labels), default=0)
+        self._steps_ideal_width = max(
+            self.FromDIP(180),
+            min(self.FromDIP(265), widest + self.FromDIP(26)),
+        )
+        self._fit_contents()
 
     def _step_state(self, relative: str) -> str:
         if self.case_root is None:

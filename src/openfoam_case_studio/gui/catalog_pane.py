@@ -30,6 +30,10 @@ class CatalogPane(wx.Panel):
         self._tree_commands: dict = {}
         self._tree_groups: dict = {}
         self._updating_tree = False
+        self._synced_context: tuple[str, str] | None = None
+        self._user_filter_override = bool(
+            initial_state and (initial_state.get("edition") or initial_state.get("release"))
+        )
         self.filters = CatalogFilterBar(self, self._on_filters_changed)
         if initial_state:
             self.filters.set_state(initial_state)
@@ -163,7 +167,27 @@ class CatalogPane(wx.Panel):
         index = self.list.GetFirstSelected()
         return self._visible[index] if 0 <= index < len(self._visible) else None
 
+    def sync_release(self, edition: str, release: str, *, force: bool = False) -> bool:
+        """Align Distribution and Release filters with the active case/toolbar release."""
+        if self._user_filter_override and not force:
+            return False
+        target_release = f"{edition}:{release}" if edition and release else ""
+        state = self.filters.state()
+        state["edition"] = edition
+        state["release"] = target_release
+        self.filters.set_state(state)
+        self._synced_context = (edition, target_release)
+        self._group_filter = None
+        self._refresh(select_name=self.selected_name())
+        return True
+
     def _on_filters_changed(self, state):
+        pair = (state.get("edition", ""), state.get("release", ""))
+        if self._synced_context is not None:
+            if pair != self._synced_context:
+                self._user_filter_override = True
+        elif any(pair):
+            self._user_filter_override = True
         self._group_filter = None
         if self._on_state_change:
             self._on_state_change(state)
@@ -196,7 +220,7 @@ class CatalogPane(wx.Panel):
     def _refresh(self, select_name: str | None = None):
         state = self.filters.state()
         view = state["view"]
-        query = self.search.GetValue().casefold()
+        query = self.search.GetValue().strip()
         verified_only = self.verified_only.GetValue()
         cache_key = (
             view,

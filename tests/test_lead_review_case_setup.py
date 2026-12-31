@@ -76,6 +76,15 @@ def test_text_areas_and_buttons_stay_usable_in_a_small_window(starter, wx_app):
         assert button.GetSize().width >= button.GetBestSize().width
 
 
+def test_workflow_steps_do_not_clip_status_at_1280x720(starter, wx_app):
+    starter.SetSize(1280, 720)
+    _wait(wx_app, lambda: False, 0.3)
+    pane = starter.workflow_pane
+    steps_width = pane.steps.GetClientSize().width
+    widest = max(pane.steps.GetTextExtent(label)[0] for label in pane.steps.GetStrings())
+    assert steps_width >= widest
+
+
 def test_catalog_pane_fills_however_it_was_opened(wx_app):
     frame = OpenFoamFrame()
     try:

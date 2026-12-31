@@ -1,3 +1,8 @@
+// ============================================================================
+// OpenFOAM ESI (v2312) — Turbulence Modeling Dictionary
+// File: constant/turbulenceProperties
+// Note: OpenFOAM Foundation v11+ replaces this file with constant/momentumTransport.
+// ============================================================================
 FoamFile
 {
     version     2.0;
@@ -6,11 +11,22 @@ FoamFile
     object      turbulenceProperties;
 }
 
+// Turbulence modeling regime:
+//   - "laminar" : no turbulence model
+//   - "RAS"     : Reynolds-Averaged Simulation (steady or URANS)
+//   - "LES"     : Large Eddy Simulation
 simulationType  RAS;
 
+// RAS sub-dictionary (active when simulationType is set to RAS).
 RAS
 {
+    // Turbulence closure model: "kEpsilon" is standard for high-Re internal
+    // flows; switch to "kOmegaSST" for better boundary-layer separation accuracy.
     RASModel        kEpsilon;
+
+    // Switch turbulence modeling on/off without removing the RAS block.
     turbulence      on;
+
+    // Print model coefficients to the solver log at startup for verification.
     printCoeffs     on;
 }

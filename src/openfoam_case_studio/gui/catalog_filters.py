@@ -28,15 +28,18 @@ class CatalogFilterBar(wx.Panel):
         super().__init__(parent)
         self._on_change = on_change
         self._categories: list[str] = []
-        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer = wx.FlexGridSizer(2, 4, self.FromDIP(4), self.FromDIP(6))
+        sizer.AddGrowableCol(1, 1)
+        sizer.AddGrowableCol(3, 1)
         self.labels: dict[str, wx.StaticText] = {}
         self.choices: dict[str, wx.Choice] = {}
         for key in ("view", "edition", "release", "category"):
             self.labels[key] = wx.StaticText(self)
             self.choices[key] = wx.Choice(self, style=wx.CB_SORT if key == "category" else 0)
+            self.choices[key].SetMinSize(self.FromDIP(wx.Size(60, -1)))
             self.choices[key].SetName(i18n.text(f"access.catalog_filter_{key}"))
-            sizer.Add(self.labels[key], 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, self.FromDIP(4))
-            sizer.Add(self.choices[key], 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, self.FromDIP(10))
+            sizer.Add(self.labels[key], 0, wx.ALIGN_CENTER_VERTICAL)
+            sizer.Add(self.choices[key], 1, wx.EXPAND | wx.ALIGN_CENTER_VERTICAL)
             self.choices[key].Bind(wx.EVT_CHOICE, self._changed)
         self.SetSizer(sizer)
         self.set_language()
