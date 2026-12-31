@@ -83,12 +83,36 @@ jobs:
           $lines | Out-File -FilePath "release-assets/SHA256SUMS.txt" -Encoding ascii
           Get-Content "release-assets/SHA256SUMS.txt"
 
+      - name: Extract changelog release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $ver = $tag.TrimStart('v')
+          $body = "# $tag`n`n## Changes`n"
+          if (Test-Path "CHANGELOG.md") {
+            $lines = Get-Content "CHANGELOG.md"
+            $capture = $false
+            $section = @()
+            foreach ($line in $lines) {
+              if ($line -match "^##\s+\[?$([regex]::Escape($ver))\]?") { $capture = $true; continue }
+              if ($capture -and $line -match "^##\s+") { break }
+              if ($capture) { $section += $line }
+            }
+            if ($section.Count -gt 0) {
+              $body = "# $tag`n`n## Changes`n`n" + ($section -join "`n").Trim() + "`n"
+            }
+          }
+          Set-Content -Path "release-notes.md" -Value $body -Encoding utf8
+
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          generate_release_notes: true
+          name: ${{ steps.meta.outputs.tag }}
+          generate_release_notes: false
+          body_path: release-notes.md
           files: |
             release-assets/*.whl
             release-assets/*.tar.gz

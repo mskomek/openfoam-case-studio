@@ -35,7 +35,7 @@ class CatalogFilterBar(wx.Panel):
         self.choices: dict[str, wx.Choice] = {}
         for key in ("view", "edition", "release", "category"):
             self.labels[key] = wx.StaticText(self)
-            self.choices[key] = wx.Choice(self, style=wx.CB_SORT if key == "category" else 0)
+            self.choices[key] = wx.Choice(self)
             self.choices[key].SetMinSize(self.FromDIP(wx.Size(60, -1)))
             self.choices[key].SetName(i18n.text(f"access.catalog_filter_{key}"))
             sizer.Add(self.labels[key], 0, wx.ALIGN_CENTER_VERTICAL)
