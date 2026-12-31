@@ -77,6 +77,19 @@ class FramePreferencesMixin:
         if self._aui.GetPane("catalog").IsShown() and not self._catalog_requested:
             self.command_catalog()
 
+    def sync_catalog_release(self, *, force: bool = False) -> bool:
+        """Keep the Command Catalog filters aligned with the active toolbar release."""
+        if not hasattr(self, "catalog_pane") or not hasattr(self, "release_choice"):
+            return False
+        return self.catalog_pane.sync_release(
+            self.active_edition(), self.active_release(), force=force)
+
+    def on_release_changed(self):
+        """Propagate toolbar OpenFOAM release changes to status, workflow, and catalog."""
+        self._update_context(self._active_editor())
+        self.workflow_pane.refresh_status()
+        self.sync_catalog_release()
+
     def toggle_pane(self, name, visible=None):
         pane = self._aui.GetPane(name)
         pane.Show(not pane.IsShown() if visible is None else visible)

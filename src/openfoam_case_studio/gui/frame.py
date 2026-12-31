@@ -411,19 +411,6 @@ class OpenFoamFrame(FramePreferencesMixin, FrameDocumentsMixin, FrameEditingMixi
         self.toggle_pane("details", False)
         self.toggle_pane("workflow", True)
 
-    def sync_catalog_release(self, *, force: bool = False) -> bool:
-        """Keep the Command Catalog filters aligned with the active toolbar release."""
-        if not hasattr(self, "catalog_pane") or not hasattr(self, "release_choice"):
-            return False
-        return self.catalog_pane.sync_release(
-            self.active_edition(), self.active_release(), force=force)
-
-    def on_release_changed(self):
-        """Propagate toolbar OpenFOAM release changes to status, workflow, and catalog."""
-        self._update_context(self._active_editor())
-        self.workflow_pane.refresh_status()
-        self.sync_catalog_release()
-
     def _save_catalog_state(self, state):
         write_catalog_preferences(self._config, state)
         self._config.Flush()

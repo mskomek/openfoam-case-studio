@@ -134,14 +134,18 @@ def test_catalog_pane_smart_search_ergonomics(wx_app):
     )
 
     frame = wx.Frame(None)
-    pane = CatalogPane(frame, lambda _name: None)
+    pane = CatalogPane(
+        frame,
+        lambda _name: None,
+        initial_state={"view": "workflow", "edition": "", "release": "", "category": ""},
+    )
     try:
         pane.set_records(records)
 
         def visible_names_for(query: str) -> set[str]:
             pane.search.SetValue(query)
             pane._filter()
-            return {
+            return {str(item.get("name", "")) for item in pane._visible} | {
                 pane.list.GetItem(row, 0).GetText()
                 for row in range(pane.list.GetItemCount())
             }

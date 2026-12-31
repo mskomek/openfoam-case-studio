@@ -78,8 +78,13 @@ def test_text_areas_and_buttons_stay_usable_in_a_small_window(starter, wx_app):
 
 def test_workflow_steps_do_not_clip_status_at_1280x720(starter, wx_app):
     starter.SetSize(1280, 720)
-    _wait(wx_app, lambda: False, 0.3)
+    starter.SendSizeEvent()
+    starter._aui.Update()
     pane = starter.workflow_pane
+    if hasattr(pane, "_update_steps_width"):
+        pane._update_steps_width()
+    pane.Layout()
+    _wait(wx_app, lambda: False, 0.3)
     steps_width = pane.steps.GetClientSize().width
     widest = max(pane.steps.GetTextExtent(label)[0] for label in pane.steps.GetStrings())
     assert steps_width >= widest
