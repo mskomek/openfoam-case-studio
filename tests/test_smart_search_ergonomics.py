@@ -137,7 +137,7 @@ def test_catalog_pane_smart_search_ergonomics(wx_app):
     pane = CatalogPane(
         frame,
         lambda _name: None,
-        initial_state={"view": "workflow", "edition": "", "release": "", "category": ""},
+        initial_state={"view": "workflow", "edition": "all", "release": "all", "category": "all"},
     )
     try:
         pane.set_records(records)
